@@ -327,6 +327,9 @@ def _classify_catalyst(headline: str) -> str | None:
     return None
 
 
+_DIRECTION_ALIASES = {"LONG": "LONG", "BULLISH": "LONG", "SHORT": "SHORT", "BEARISH": "SHORT"}
+
+
 def _llm_extract_catalysts(ticker: str, articles: list[dict]) -> list[dict]:
     """Use GPT to extract catalysts from raw headlines when keyword matching yields nothing."""
     if not articles:
@@ -354,12 +357,13 @@ Return JSON only:
       "headline_index": <1-based integer>,
       "catalyst_type": "<FDA/regulatory|earnings|M&A|regulatory_risk|analyst_action|management_change|contract/partnership|corporate_action|operational_event>",
       "catalyst": "<short description of the specific event>",
-      "direction": "<BULLISH|BEARISH|NEUTRAL>",
+      "direction": "<LONG|SHORT>",
       "reasoning": "<why this matters for {ticker} — 1 sentence>"
     }}
   ]
 }}
 
+direction is LONG if the catalyst is good for {ticker}'s stock, SHORT if bad. Skip catalysts with no clear direction.
 Only include headlines with real, specific catalysts. Return empty list if none qualify."""
 
     try:
@@ -374,6 +378,11 @@ Only include headlines with real, specific catalysts. Return empty list if none 
         parsed = json.loads(resp.choices[0].message.content or "{}")
         results = []
         for c in parsed.get("catalysts", []):
+            # Every reader expects LONG/SHORT (the committee counts anything else as bearish),
+            # so map the older BULLISH/BEARISH wording and drop catalysts with no clear direction.
+            direction = _DIRECTION_ALIASES.get(str(c.get("direction", "")).strip().upper())
+            if direction is None:
+                continue
             idx = c.get("headline_index", 1) - 1
             if 0 <= idx < len(articles):
                 art = articles[idx]
@@ -384,7 +393,7 @@ Only include headlines with real, specific catalysts. Return empty list if none 
                     "headline": art.get("headline", art.get("title", "")),
                     "catalyst_type": c.get("catalyst_type", "general"),
                     "catalyst": c.get("catalyst", ""),
-                    "direction": c.get("direction", "NEUTRAL"),
+                    "direction": direction,
                     "reasoning": c.get("reasoning", ""),
                     "source": "finnhub_llm",
                     "published": pub_str,

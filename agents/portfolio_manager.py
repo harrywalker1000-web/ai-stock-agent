@@ -576,6 +576,17 @@ def run_phase_a() -> dict:
     logger.info("Phase A: running News Agent (catching overnight catalysts)...")
     results["news"] = _safe_run("Phase A: News Agent", news_agent.run)
 
+    # --- Experimental: agentic News agent on every held position (NEWS_AGENTIC_MODE, default off).
+    # Runs before the review committee so "on" mode can inform today's decisions on held names.
+    _agentic_mode = os.environ.get("NEWS_AGENTIC_MODE", "off").strip().lower()
+    if _agentic_mode in ("shadow", "on") and held_tickers:
+        from agents import news_agent_agentic
+        logger.info("Phase A: Agentic News Agent (%s mode) on %d held tickers...", _agentic_mode, len(held_tickers))
+        results["news_agentic"] = _safe_run(
+            "Phase A: Agentic News Agent", news_agent_agentic.run,
+            held=held_tickers, mode=_agentic_mode, phase="A", fallback={},
+        )
+
     # --- Candidate Generator: portfolio_review fast-path (just passes held tickers through) ---
     from agents import candidate_generator
     _safe_run("Phase A: Candidate Generator", candidate_generator.run, mode="portfolio_review", held_tickers=held_tickers)
@@ -716,6 +727,19 @@ def run_phase_b(
     )
     n_candidates = results["candidates"].get("total_candidates", 0)
     logger.info("Phase B: %d candidates selected", n_candidates)
+
+    # --- Experimental: agentic News agent on the top candidates not already researched in Phase A
+    # (NEWS_AGENTIC_MODE, default off). shadow = writes news_report_agentic.json only; on = merges
+    # into news_report.json. Shares Phase A's spend cap. Self-contained fallbacks + _safe_run:
+    # it can never stop the pipeline.
+    _agentic_mode = os.environ.get("NEWS_AGENTIC_MODE", "off").strip().lower()
+    if n_candidates > 0 and _agentic_mode in ("shadow", "on"):
+        from agents import news_agent_agentic
+        logger.info("Phase B: Agentic News Agent (%s mode) on top candidates...", _agentic_mode)
+        results["news_agentic"] = _safe_run(
+            "Phase B: Agentic News Agent", news_agent_agentic.run,
+            candidates=results["candidates"].get("candidates", []), mode=_agentic_mode, phase="B", fallback={},
+        )
 
     if n_candidates == 0:
         # Still size the existing book — Phase A deferred all capital-spending moves

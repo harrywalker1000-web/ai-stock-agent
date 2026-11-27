@@ -108,11 +108,16 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          # Experimental agentic News agent: unset/off (default) | shadow | on.
+          # Switch with: gh variable set NEWS_AGENTIC_MODE --body shadow
+          NEWS_AGENTIC_MODE: ${{ vars.NEWS_AGENTIC_MODE }}
           # Pipeline config
           PHASE_A_MODE: ${{ github.event.inputs.phase_a_mode || '' }}
           SKIP_PHASE_A: ${{ github.event.inputs.skip_phase_a || 'false' }}
           SKIP_PHASE_B: ${{ github.event.inputs.phase_a_only || 'false' }}
-          ALLOW_LIVE_TRADING: 'true'
+          # Live trading stays off unless the repo variable is explicitly set to 'true'
+          # (and even then trade_executor also requires ALPACA_BASE_URL to be the live URL).
+          ALLOW_LIVE_TRADING: ${{ vars.ALLOW_LIVE_TRADING || 'false' }}
         run: python main.py
 
       - name: Sync reports to dashboard
@@ -126,6 +131,7 @@ jobs:
           name: pipeline-report-${{ github.run_id }}
           path: |
             data/reports/pipeline_result.json
+            data/reports/news_report_agentic.json
             logs/
           retention-days: 30
           if-no-files-found: warn
