@@ -129,6 +129,20 @@ def main() -> int:
     except Exception as exc:
         logger.error("Failed to print pipeline summary: %s", exc, exc_info=True)
 
+    # Measured LLM spend for this run (rows written by utils.llm_client.record_usage)
+    try:
+        from utils.llm_client import RUN_ID, usage_summary
+        usage = usage_summary(run_id=RUN_ID)
+        logger.info(
+            "LLM usage this run: %d calls, %d in / %d out tokens, $%.4f%s",
+            usage["calls"], usage["input_tokens"], usage["output_tokens"], usage["cost_usd"],
+            f" (+{usage['unpriced_calls']} unpriced calls)" if usage["unpriced_calls"] else "",
+        )
+        for agent, a in sorted(usage["by_agent"].items(), key=lambda kv: -kv[1]["cost_usd"]):
+            logger.info("  %-40s %4d calls  $%.4f", agent, a["calls"], a["cost_usd"])
+    except Exception as exc:
+        logger.warning("Could not summarise LLM usage: %s", exc)
+
     # Save full pipeline result for debugging
     result_path = ROOT / "data" / "reports" / "pipeline_result.json"
     try:

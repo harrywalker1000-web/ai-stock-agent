@@ -24,8 +24,167 @@ Model mapping (Anthropic path only — OpenAI path uses the model name as-is):
 """
 
 from __future__ import annotations
+import json
+import logging
 import os
 import re
+import sys
+import threading
+from datetime import datetime, timezone
+from pathlib import Path
+
+_usage_logger = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------------------------
+# Usage + cost logging — measured spend instead of estimates.
+# One JSON line per LLM call → logs/llm_usage_YYYY-MM-DD.jsonl (logs/ is
+# gitignored and uploaded as a CI artifact by daily_run.yml).
+# ---------------------------------------------------------------------------
+
+USAGE_LOG_DIR = Path(__file__).resolve().parent.parent / "logs"
+
+# USD per million tokens (input, output). Source: platform.claude.com/docs/en/about-claude/pricing,
+# checked 2026-11-27. Matched by longest model-ID prefix, so dated snapshots
+# (e.g. claude-haiku-4-5-20251001) resolve too. Models not listed (incl. all
+# OpenAI models) are logged with cost_usd=None — never a guessed price.
+# Haiku 5.5 is the ≤100k-token-prompt rate; over 100k it is 5x (handled below).
+_PRICES: dict[str, tuple[float, float]] = {
+    "claude-haiku-4-5":  (1.00, 5.00),
+    "claude-haiku-5-5":  (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-sonnet-5":   (2.00, 10.00),
+}
+_CACHE_WRITE_MULT = 1.25                       # 5-minute cache write
+_CACHE_READ_MULT = {"claude-sonnet-5-5": 0.05}  # default 0.10 for the rest
+_WEB_SEARCH_USD = 0.01                          # $10 per 1,000 searches
+
+# One id per process, so a run's rows can be summed even if the day's file
+# holds several runs (e.g. local ad-hoc runs).
+RUN_ID = f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{os.getpid()}"
+_usage_lock = threading.Lock()
+
+
+def _price_for(model: str | None) -> tuple[str, tuple[float, float]] | None:
+    if not model:
+        return None
+    for key in sorted(_PRICES, key=len, reverse=True):
+        if model.startswith(key):
+            return key, _PRICES[key]
+    return None
+
+
+def _field(obj, name: str, default=0):
+    if obj is None:
+        return default
+    if isinstance(obj, dict):
+        val = obj.get(name, default)
+    else:
+        val = getattr(obj, name, default)
+    return default if val is None else val
+
+
+def _calling_agent() -> str:
+    """Module name of the nearest caller under agents/ (e.g. 'agents.quant_agent')."""
+    frame = sys._getframe(1)
+    while frame is not None:
+        name = frame.f_globals.get("__name__", "")
+        if name.startswith("agents.") or "/agents/" in frame.f_code.co_filename:
+            return name or frame.f_code.co_filename
+        frame = frame.f_back
+    return "unknown"
+
+
+def _cost_usd(model: str | None, inp: int, out: int, cache_w: int, cache_r: int, searches: int) -> float | None:
+    priced = _price_for(model)
+    if priced is None:
+        return None
+    key, (p_in, p_out) = priced
+    if key == "claude-haiku-5-5" and (inp + cache_w + cache_r) > 100_000:
+        p_in, p_out = p_in * 5, p_out * 5
+    read_mult = _CACHE_READ_MULT.get(key, 0.10)
+    cost = (
+        inp * p_in
+        + out * p_out
+        + cache_w * p_in * _CACHE_WRITE_MULT
+        + cache_r * p_in * read_mult
+    ) / 1_000_000 + searches * _WEB_SEARCH_USD
+    return round(cost, 6)
+
+
+def record_usage(provider: str, model: str | None, usage, caller: str | None = None,
+                 extra: dict | None = None) -> dict | None:
+    """Append one usage row for an LLM call. Accepts an Anthropic `usage`, an
+    OpenAI `usage` (prompt_tokens/completion_tokens) or a plain dict. Never
+    raises — a logging failure must not break the call that produced it."""
+    try:
+        if provider == "openai":
+            inp = int(_field(usage, "prompt_tokens"))
+            out = int(_field(usage, "completion_tokens"))
+            cache_w = cache_r = searches = 0
+        else:
+            inp = int(_field(usage, "input_tokens"))
+            out = int(_field(usage, "output_tokens"))
+            cache_w = int(_field(usage, "cache_creation_input_tokens"))
+            cache_r = int(_field(usage, "cache_read_input_tokens"))
+            searches = int(_field(_field(usage, "server_tool_use", None), "web_search_requests"))
+        cost = None if provider == "openai" else _cost_usd(model, inp, out, cache_w, cache_r, searches)
+        row = {
+            "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "run_id": RUN_ID,
+            "caller": caller or _calling_agent(),
+            "provider": provider,
+            "model": model,
+            "input_tokens": inp,
+            "output_tokens": out,
+            "cache_write_tokens": cache_w,
+            "cache_read_tokens": cache_r,
+            "web_search_requests": searches,
+            "cost_usd": cost,
+        }
+        if extra:
+            row["extra"] = extra
+        USAGE_LOG_DIR.mkdir(parents=True, exist_ok=True)
+        path = USAGE_LOG_DIR / f"llm_usage_{datetime.now(timezone.utc):%Y-%m-%d}.jsonl"
+        with _usage_lock, open(path, "a") as f:
+            f.write(json.dumps(row) + "\n")
+        return row
+    except Exception as exc:  # pragma: no cover - defensive
+        _usage_logger.warning("LLM usage logging failed (call itself was fine): %s", exc)
+        return None
+
+
+def usage_summary(date: str | None = None, run_id: str | None = None) -> dict:
+    """Totals per agent from a day's usage file (UTC date, default today),
+    optionally limited to one run. Unpriced calls are counted separately so a
+    total is never silently understated."""
+    day = date or f"{datetime.now(timezone.utc):%Y-%m-%d}"
+    path = USAGE_LOG_DIR / f"llm_usage_{day}.jsonl"
+    summary = {"date": day, "run_id": run_id, "calls": 0, "input_tokens": 0, "output_tokens": 0,
+               "cost_usd": 0.0, "unpriced_calls": 0, "by_agent": {}}
+    if not path.exists():
+        return summary
+    with open(path) as f:
+        for line in f:
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if run_id and row.get("run_id") != run_id:
+                continue
+            agent = summary["by_agent"].setdefault(
+                row.get("caller", "unknown"),
+                {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "unpriced_calls": 0},
+            )
+            for bucket in (summary, agent):
+                bucket["calls"] += 1
+                bucket["input_tokens"] += row.get("input_tokens", 0)
+                bucket["output_tokens"] += row.get("output_tokens", 0)
+                if row.get("cost_usd") is None:
+                    bucket["unpriced_calls"] += 1
+                else:
+                    bucket["cost_usd"] = round(bucket["cost_usd"] + row["cost_usd"], 6)
+    return summary
 
 
 def _strip_json_fence(text: str) -> str:
@@ -116,6 +275,7 @@ class _AnthropicCompletions:
                 raise
             create_kwargs.pop("temperature", None)
             result = ac.messages.create(**create_kwargs)
+        record_usage("anthropic", getattr(result, "model", None) or claude_model, getattr(result, "usage", None))
         # Newer models can return a thinking block ahead of the answer — take the text block(s).
         text = "".join(b.text for b in result.content if getattr(b, "type", None) == "text")
         # Claude sometimes wraps JSON in ```json fences despite being told not to.
@@ -226,9 +386,45 @@ class FallbackCompatClient:
 # Public factory
 # ---------------------------------------------------------------------------
 
+class _LoggedOpenAICompletions:
+    """Pass-through to OpenAI's chat.completions that records token usage."""
+
+    def __init__(self, inner) -> None:
+        self._inner = inner
+
+    def create(self, **kwargs):
+        resp = self._inner.create(**kwargs)
+        record_usage("openai", getattr(resp, "model", None) or kwargs.get("model"), getattr(resp, "usage", None))
+        return resp
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+class _LoggedOpenAIChat:
+    def __init__(self, inner) -> None:
+        self._inner = inner
+        self.completions = _LoggedOpenAICompletions(inner.completions)
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+class _LoggedOpenAI:
+    """OpenAI client wrapper: identical interface, plus usage logging on
+    chat.completions.create. Every other attribute passes straight through."""
+
+    def __init__(self, inner) -> None:
+        self._inner = inner
+        self.chat = _LoggedOpenAIChat(inner.chat)
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
 def _openai_client(key: str):
     from openai import OpenAI  # only import if actually needed
-    return OpenAI(api_key=key)
+    return _LoggedOpenAI(OpenAI(api_key=key))
 
 
 def get_llm_client() -> AnthropicCompatClient | FallbackCompatClient | object:

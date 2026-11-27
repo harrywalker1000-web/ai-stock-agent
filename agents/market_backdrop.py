@@ -100,6 +100,8 @@ def _with_web_search(today: str, holdings: list[dict]) -> dict:
         tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 6}],
         messages=[{"role": "user", "content": _prompt(today, holdings)}],
     )
+    from utils.llm_client import record_usage
+    record_usage("anthropic", getattr(resp, "model", SEARCH_MODEL), getattr(resp, "usage", None))
     text = "".join(b.text for b in resp.content if getattr(b, "type", None) == "text")
     data = _parse_json(text)
     data["source"] = "web_search"
