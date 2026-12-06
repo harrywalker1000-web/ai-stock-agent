@@ -97,7 +97,8 @@ def _with_web_search(today: str, holdings: list[dict]) -> dict:
     resp = client.messages.create(
         model=SEARCH_MODEL,
         max_tokens=4000,
-        tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 6}],
+        # 3 searches (was 6): each costs $0.01 plus its result tokens, the largest part of this call's bill.
+        tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 3}],
         messages=[{"role": "user", "content": _prompt(today, holdings)}],
     )
     from utils.llm_client import record_usage
@@ -120,7 +121,7 @@ def _from_headlines(today: str, holdings: list[dict]) -> dict:
     if not headlines:
         raise RuntimeError("no market headlines available")
     resp = get_llm_client().chat.completions.create(
-        model="gpt-4o",
+        model="gpt-4o-mini",  # → Claude Haiku 5.5 (was gpt-4o → Sonnet 5: ~20x the price for a summary)
         messages=[{"role": "user", "content": _prompt(today, holdings, headlines)}],
         max_tokens=2500,
         response_format={"type": "json_object"},
@@ -134,7 +135,10 @@ def run() -> dict:
     today = datetime.utcnow().strftime("%Y-%m-%d")
     holdings = _holdings_summary()
     data: dict = {}
-    if os.environ.get("ANTHROPIC_API_KEY"):
+    # The paid web-search path (Sonnet 5.5 + searches, ~$0.20/run) is off by default: in Nov 2026 its
+    # JSON failed to parse on every run checked, so it was paid for and then discarded. The headline
+    # path below is what the pipeline actually used. Opt back in with MARKET_BACKDROP_WEB_SEARCH=true.
+    if os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("MARKET_BACKDROP_WEB_SEARCH", "").lower() == "true":
         try:
             data = _with_web_search(today, holdings)
         except Exception as exc:

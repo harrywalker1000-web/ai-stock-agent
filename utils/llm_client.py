@@ -18,9 +18,13 @@ Provider selection (set LLM_PROVIDER to switch — no code changes needed):
   unset (one key present)   → use whichever key is set
 
 Model mapping (Anthropic path only — OpenAI path uses the model name as-is):
-  gpt-4o-mini  → claude-haiku-4-5-20251001
+  gpt-4o-mini  → claude-haiku-5-5   ($0.10/$0.50 per MTok — a tenth of Haiku 4.5)
   gpt-4o       → claude-sonnet-5
-  anything else → claude-haiku-4-5-20251001
+  anything else → claude-haiku-5-5
+Sampling params (temperature) are never sent to Anthropic: anthropic SDK ≥1.0
+raises TypeError for them and 5.x models reject them. Thinking is adaptive by
+default on 5.x, so calls run at effort "low" with extra max_tokens headroom
+(thinking counts toward max_tokens; billing is per token actually produced).
 """
 
 from __future__ import annotations
@@ -227,10 +231,14 @@ _MODEL_MAP: dict[str, str] = {
     "gpt-4o":            "claude-sonnet-5",
     "gpt-4-turbo":       "claude-sonnet-5",
     "gpt-4":             "claude-sonnet-5",
-    "gpt-4o-mini":       "claude-haiku-4-5-20251001",
-    "gpt-3.5-turbo":     "claude-haiku-4-5-20251001",
+    "gpt-4o-mini":       "claude-haiku-5-5",
+    "gpt-3.5-turbo":     "claude-haiku-5-5",
 }
-_DEFAULT_CLAUDE = "claude-haiku-4-5-20251001"
+_DEFAULT_CLAUDE = "claude-haiku-5-5"
+# Adaptive-thinking models: effort per model (env override LLM_EFFORT) and the
+# extra max_tokens room thinking needs so small answers aren't cut off.
+_EFFORT = {"claude-haiku-5-5": "low", "claude-sonnet-5": "medium"}
+_THINKING_HEADROOM = 2048
 
 
 class _AnthropicCompletions:
@@ -239,13 +247,14 @@ class _AnthropicCompletions:
         model: str = "gpt-4o-mini",
         messages: list | None = None,
         max_tokens: int = 4096,
-        temperature: float = 0.2,
+        temperature: float | None = None,  # accepted for OpenAI-style callers; never sent to Anthropic
         response_format: dict | None = None,  # ignored — Claude follows JSON prompts
         **kwargs,
     ) -> _CompatResponse:
         import anthropic
 
         claude_model = _MODEL_MAP.get(model, _DEFAULT_CLAUDE)
+        effort = _EFFORT.get(claude_model)
 
         # Anthropic separates system messages from the conversation array
         system = ""
@@ -258,24 +267,19 @@ class _AnthropicCompletions:
 
         create_kwargs: dict = {
             "model": claude_model,
-            "max_tokens": max_tokens or 1024,
-            "temperature": temperature,
+            "max_tokens": (max_tokens or 1024) + (_THINKING_HEADROOM if effort else 0),
             "messages": user_messages,
         }
+        if effort:
+            create_kwargs["output_config"] = {"effort": os.environ.get("LLM_EFFORT", effort)}
         if system:
             create_kwargs["system"] = system
 
         ac = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-        try:
-            result = ac.messages.create(**create_kwargs)
-        except anthropic.BadRequestError as exc:
-            # Newer Claude models reject `temperature` outright. Without this retry,
-            # every call mapped to them failed and silently fell back to OpenAI.
-            if "temperature" not in str(exc):
-                raise
-            create_kwargs.pop("temperature", None)
-            result = ac.messages.create(**create_kwargs)
+        result = ac.messages.create(**create_kwargs)
         record_usage("anthropic", getattr(result, "model", None) or claude_model, getattr(result, "usage", None))
+        if getattr(result, "stop_reason", None) == "refusal":
+            raise RuntimeError(f"Claude declined the request ({getattr(result, 'stop_details', None)})")
         # Newer models can return a thinking block ahead of the answer — take the text block(s).
         text = "".join(b.text for b in result.content if getattr(b, "type", None) == "text")
         # Claude sometimes wraps JSON in ```json fences despite being told not to.
@@ -315,8 +319,16 @@ def _anthropic_durable_failure_reason(exc: Exception) -> str | None:
         return "authentication failed — check ANTHROPIC_API_KEY"
     if isinstance(exc, anthropic.PermissionDeniedError):
         return "permission denied on Anthropic account"
-    if isinstance(exc, anthropic.BadRequestError) and "credit balance" in str(exc).lower():
-        return "credit balance too low"
+    msg = str(exc).lower()
+    # Out of credit arrives as 400 "credit balance is too low" or, now, 429 "no credits remaining".
+    # Both are durable — retrying every call just burns time (seen on the 30 Nov 2026 run).
+    if isinstance(exc, (anthropic.BadRequestError, anthropic.RateLimitError)) and (
+            "credit balance" in msg or "no credits remaining" in msg):
+        return "out of API credit"
+    # A TypeError from the SDK itself (e.g. an argument a newer SDK no longer accepts) fails
+    # identically on every call — this is what silently sent every call to OpenAI in Nov 2026.
+    if isinstance(exc, TypeError):
+        return f"SDK rejected the call before sending it ({exc}) — code/SDK version mismatch"
     return None
 
 

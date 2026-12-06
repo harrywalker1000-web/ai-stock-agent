@@ -37,17 +37,20 @@ def _active_provider() -> str:
 # underlying model for whichever provider LLM_PROVIDER selects. Always use these
 # two values (not a literal Claude/GPT model name) when calling _call_llm().
 _HAIKU_ROUTE  = "gpt-4o-mini"
-_SONNET_ROUTE = "gpt-4o"
+# The "Sonnet" section (S16 committee write-up) now runs on the same cheap model as the rest
+# (cost cut, Dec 2026). Set back to "gpt-4o" to restore the premium model for that section.
+_SONNET_ROUTE = "gpt-4o-mini"
 
 # Display-only labels for "source" tags shown in the report — resolved once at
 # import time to whichever model will actually serve the request, so the report
 # never claims a vendor that isn't the one that ran.
-if _active_provider() == "openai":
-    HAIKU_MODEL  = "gpt-4o-mini"
-    SONNET_MODEL = "gpt-4o"
-else:
-    HAIKU_MODEL  = "claude-haiku-4-5-20251001"
-    SONNET_MODEL = "claude-sonnet-5"
+_ROUTE_LABELS = {
+    "openai":    {"gpt-4o-mini": "gpt-4o-mini", "gpt-4o": "gpt-4o"},
+    "anthropic": {"gpt-4o-mini": "claude-haiku-5-5", "gpt-4o": "claude-sonnet-5"},
+}
+_labels = _ROUTE_LABELS["openai" if _active_provider() == "openai" else "anthropic"]
+HAIKU_MODEL  = _labels[_HAIKU_ROUTE]
+SONNET_MODEL = _labels[_SONNET_ROUTE]
 
 # ---------------------------------------------------------------------------
 # Per-pipeline API error tracking (thread-safe, reset at pipeline start)
@@ -195,7 +198,7 @@ def synthesize_company_overview(data: dict) -> dict:
     """
     Calls Haiku to write a 3-paragraph company overview for a hedge fund pitch.
     Input: structured data only — model cannot access external information.
-    Output: {value: str, source: "claude-haiku-4-5-20251001 [AI narrative]"}
+    Output: {value: str, source: "<HAIKU_MODEL> [AI narrative]"}
     """
     fmp     = data.get("fmp_profile") or {}
     yf_info = (data.get("yfinance") or {}).get("info") or {}

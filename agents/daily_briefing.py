@@ -309,7 +309,7 @@ Return ONLY JSON:
     last_exc: Exception | None = None
     for _ in range(2):  # one retry if the reply comes back cut off or malformed
         resp = get_llm_client().chat.completions.create(
-            model="gpt-4o",
+            model="gpt-4o-mini",  # → Claude Haiku 5.5; was gpt-4o → Sonnet 5 (cost cut, Dec 2026)
             messages=[{"role": "user", "content": prompt}],
             temperature=0.3,
             max_tokens=4000,

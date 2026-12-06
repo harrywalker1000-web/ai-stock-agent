@@ -140,6 +140,12 @@ def main() -> int:
         )
         for agent, a in sorted(usage["by_agent"].items(), key=lambda kv: -kv[1]["cost_usd"]):
             logger.info("  %-40s %4d calls  $%.4f", agent, a["calls"], a["cost_usd"])
+        from utils.llm_client import anthropic_status
+        if anthropic_status():
+            logger.critical(
+                "Anthropic was unavailable this run (%s) — calls went to OpenAI, or failed if OpenAI "
+                "is also out of credit. Fix before the next scheduled run.", anthropic_status(),
+            )
     except Exception as exc:
         logger.warning("Could not summarise LLM usage: %s", exc)
 
