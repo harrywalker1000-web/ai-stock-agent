@@ -1,158 +1,22 @@
 {
   "quant_analyses": [
     {
-      "ticker": "V",
-      "quant_score": 50,
+      "ticker": "COIN",
+      "quant_score": 58,
       "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "price_action",
-          "momentum_oscillators"
-        ],
-        "conflicts": [
-          "volume diverging from price direction"
-        ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: volume diverging from price direction"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 346.556,
-      "current_price": 434.47,
-      "pnl_pct": 25.37,
-      "ret_1m": 0.03,
-      "ret_3m": 0.1808,
-      "ret_6m": 0.3642,
-      "week52_high": 441.41,
-      "week52_low": 292.2,
-      "pct_from_52w_high": -1.6,
-      "high_52w": 441.41,
-      "low_52w": 292.2,
-      "indicators": {
-        "rsi_14": 62.6,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 94.8,
-        "bb_pct": 0.863,
-        "volume_ratio": 0.14,
-        "obv_trend": "down",
-        "sma_50": 404.38,
-        "sma_200": 352.64,
-        "cross_signal": null,
-        "current_price": 434.47,
-        "ret_1w": 0.0133,
-        "ret_1m": 0.03,
-        "ret_3m": 0.1808,
-        "ret_6m": 0.3642,
-        "week52_high": 441.41,
-        "week52_low": 292.2,
-        "pct_from_52w_high": -1.6,
-        "atr_14": 8.6,
-        "atr_pct": 1.98
-      },
-      "key_levels": {
-        "support": 400.74,
-        "resistance": 430.99,
-        "support_levels": [
-          400.74,
-          393.27,
-          364.84
-        ],
-        "resistance_levels": [
-          430.99,
-          441.41
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "JNJ",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bullish but MACD bearish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bullish but MACD bearish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 15,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Declining volume on selloff \u2014 selling exhaustion"
+      "trade_type": "mean_reversion",
+      "forward_bias": "bullish",
+      "mean_reversion_score": 80,
+      "trend": "downtrend",
+      "rsi_14": 32.7,
+      "macd_signal": "bullish",
+      "volume_trend": "neutral",
+      "support": 94.88,
+      "resistance": 155.4,
+      "key_patterns": [
+        "bearish_ma_stack",
+        "lower_highs_lower_lows"
       ],
-      "entry_price": 267.335,
-      "current_price": 270.64,
-      "pnl_pct": 1.24,
-      "ret_1m": -0.0012,
-      "ret_3m": 0.0107,
-      "ret_6m": 0.1773,
-      "week52_high": 288.81,
-      "week52_low": 195.77,
-      "pct_from_52w_high": -6.3,
-      "high_52w": 288.81,
-      "low_52w": 195.77,
-      "indicators": {
-        "rsi_14": 50.1,
-        "macd_bullish": false,
-        "macd_histogram_expanding": false,
-        "stoch_k": 30.6,
-        "bb_pct": 0.359,
-        "volume_ratio": 0.18,
-        "obv_trend": "down",
-        "sma_50": 266.63,
-        "sma_200": 249.7,
-        "cross_signal": null,
-        "current_price": 270.64,
-        "ret_1w": -0.0012,
-        "ret_1m": -0.0012,
-        "ret_3m": 0.0107,
-        "ret_6m": 0.1773,
-        "week52_high": 288.81,
-        "week52_low": 195.77,
-        "pct_from_52w_high": -6.3,
-        "atr_14": 6.37,
-        "atr_pct": 2.35
-      },
-      "key_levels": {
-        "support": 263.37,
-        "resistance": 273.75,
-        "support_levels": [
-          263.37,
-          262.52,
-          259.39
-        ],
-        "resistance_levels": [
-          273.75,
-          273.86,
-          279.68
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "CVX",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
@@ -165,288 +29,88 @@
         ],
         "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
       },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 217.54,
-      "current_price": 211.33,
-      "pnl_pct": -2.85,
-      "ret_1m": 0.0007,
-      "ret_3m": 0.0157,
-      "ret_6m": 0.1358,
-      "week52_high": 234.53,
-      "week52_low": 141.34,
-      "pct_from_52w_high": -9.9,
-      "high_52w": 234.53,
-      "low_52w": 141.34,
-      "indicators": {
-        "rsi_14": 47.0,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 46.5,
-        "bb_pct": 0.498,
-        "volume_ratio": 0.14,
-        "obv_trend": "up",
-        "sma_50": 214.49,
-        "sma_200": 194.85,
-        "cross_signal": null,
-        "current_price": 211.33,
-        "ret_1w": -0.0031,
-        "ret_1m": 0.0007,
-        "ret_3m": 0.0157,
-        "ret_6m": 0.1358,
-        "week52_high": 234.53,
-        "week52_low": 141.34,
-        "pct_from_52w_high": -9.9,
-        "atr_14": 4.43,
-        "atr_pct": 2.1
-      },
-      "key_levels": {
-        "support": 205.34,
-        "resistance": 207.26,
-        "support_levels": [
-          205.34,
-          204.31,
-          200.3
-        ],
-        "resistance_levels": [
-          207.26,
-          215.99,
-          218.22
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "ORCL",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "high",
-        "sources_count": 3,
-        "sources": [
-          "price_action",
-          "volume",
-          "momentum_oscillators"
-        ],
-        "conflicts": [],
-        "confidence_note": "3/3 signal sources confirming"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 75,
-      "forward_bias": "mean_reversion_long",
+      "data_conflicts": [
+        "RSI (32.7) reads bearish while MACD line sits above its signal line (bullish)",
+        "OBV trend is down, which conflicts with the 'volume confirms price' flag",
+        "Trend is a confirmed downtrend (bearish MA stack, lower highs/lows), while the mean reversion score (80) and forward bias point long",
+        "No fundamental data provided, so the dislocation case cannot be verified as a fundamentally strong setup; the long bias rests on technical exhaustion alone"
+      ],
+      "pattern_learning_note": "No prior history exists for this signal combination in a NEUTRAL regime, so neutral weighting applies and today's outcome will be used to calibrate future weighting.",
+      "quant_summary": "COIN is in a confirmed downtrend, 43% below its SMA200 and about 7% above its 52-week low, with stochastic oversold, price near the lower Bollinger Band, and selling volume drying up (0.61x average), which points to selling exhaustion. Over the next 5-10 days, the more likely path is a relief bounce toward the $105-115 area, provided the $94.88 support holds. A close below $94.88 would invalidate the bounce case and open a continuation move lower, so the long bias should be treated as tactical rather than a trend reversal.",
       "mean_reversion_signals": [
-        "Price 34% below SMA200 \u2014 extreme dislocation",
-        "Within 5% of 52W low \u2014 near floor",
+        "RSI oversold (32.7)",
+        "Price 43% below SMA200 \u2014 extreme dislocation",
+        "Within 15% of 52W low",
         "Declining volume on selloff \u2014 selling exhaustion",
         "Stochastic oversold"
       ],
-      "entry_price": 104.23,
-      "current_price": 99.29,
-      "pnl_pct": -4.74,
-      "ret_1m": -0.1378,
-      "ret_3m": -0.3868,
-      "ret_6m": -0.5279,
-      "week52_high": 248.46,
-      "week52_low": 98.89,
-      "pct_from_52w_high": -60.0,
-      "high_52w": 248.46,
-      "low_52w": 98.89,
+      "current_price": 96.43,
+      "ret_1m": -0.2844,
+      "ret_3m": -0.4481,
+      "ret_6m": -0.3799,
+      "week52_high": 284.74,
+      "week52_low": 90.32,
+      "pct_from_52w_high": -66.1,
+      "high_52w": 284.74,
+      "low_52w": 90.32,
       "indicators": {
-        "rsi_14": 36.2,
-        "macd_bullish": false,
+        "rsi_14": 32.7,
+        "macd_bullish": true,
         "macd_histogram_expanding": false,
-        "stoch_k": 1.7,
-        "bb_pct": 0.064,
-        "volume_ratio": 0.59,
+        "stoch_k": 19.5,
+        "bb_pct": 0.199,
+        "volume_ratio": 0.61,
         "obv_trend": "down",
-        "sma_50": 125.23,
-        "sma_200": 150.11,
+        "sma_50": 146.55,
+        "sma_200": 169.49,
         "cross_signal": null,
-        "current_price": 99.29,
-        "ret_1w": -0.101,
-        "ret_1m": -0.1378,
-        "ret_3m": -0.3868,
-        "ret_6m": -0.5279,
-        "week52_high": 248.46,
-        "week52_low": 98.89,
-        "pct_from_52w_high": -60.0,
-        "atr_14": 7.45,
-        "atr_pct": 7.5
+        "current_price": 96.43,
+        "ret_1w": -0.1201,
+        "ret_1m": -0.2844,
+        "ret_3m": -0.4481,
+        "ret_6m": -0.3799,
+        "week52_high": 284.74,
+        "week52_low": 90.32,
+        "pct_from_52w_high": -66.1,
+        "atr_14": 8.43,
+        "atr_pct": 8.74
       },
       "key_levels": {
-        "support": 99.34,
-        "resistance": 130.77,
+        "support": 94.88,
+        "resistance": 155.4,
         "support_levels": [
-          99.34
+          94.88
         ],
         "resistance_levels": [
-          130.77,
-          146.4,
-          148.48
+          155.4,
+          185.49,
+          195.85
         ]
       },
-      "candidate_score": null,
-      "candidate_signals": [],
+      "candidate_score": 3.5,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "dislocation_screen(-29%_1m)",
+        "macro_tailwind"
+      ],
       "swarm_memory_hits": 0
     },
     {
-      "ticker": "PG",
-      "quant_score": 50,
+      "ticker": "META",
+      "quant_score": 44,
       "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 3,
-        "sources": [
-          "price_action",
-          "volume",
-          "momentum_oscillators"
-        ],
-        "conflicts": [
-          "RSI overbought while in bullish MA stack \u2014 momentum stretched"
-        ],
-        "confidence_note": "3/3 signal sources confirming; conflicts: RSI overbought while in bullish MA stack \u2014 momentum stretched"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
+      "trade_type": "momentum",
+      "forward_bias": "neutral",
       "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 159.285,
-      "current_price": 177.65,
-      "pnl_pct": 11.53,
-      "ret_1m": 0.0631,
-      "ret_3m": 0.2284,
-      "ret_6m": 0.2416,
-      "week52_high": 178.24,
-      "week52_low": 133.74,
-      "pct_from_52w_high": -0.3,
-      "high_52w": 178.24,
-      "low_52w": 133.74,
-      "indicators": {
-        "rsi_14": 72.3,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 94.8,
-        "bb_pct": 1.064,
-        "volume_ratio": 0.22,
-        "obv_trend": "up",
-        "sma_50": 161.23,
-        "sma_200": 149.25,
-        "cross_signal": null,
-        "current_price": 177.65,
-        "ret_1w": 0.0271,
-        "ret_1m": 0.0631,
-        "ret_3m": 0.2284,
-        "ret_6m": 0.2416,
-        "week52_high": 178.24,
-        "week52_low": 133.74,
-        "pct_from_52w_high": -0.3,
-        "atr_14": 2.84,
-        "atr_pct": 1.6
-      },
-      "key_levels": {
-        "support": 166.89,
-        "resistance": null,
-        "support_levels": [
-          166.89,
-          142.46,
-          141.56
-        ],
-        "resistance_levels": []
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "MA",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "price_action",
-          "momentum_oscillators"
-        ],
-        "conflicts": [
-          "volume diverging from price direction"
-        ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: volume diverging from price direction"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 638.855,
-      "current_price": 675.43,
-      "pnl_pct": 5.73,
-      "ret_1m": 0.0297,
-      "ret_3m": 0.1849,
-      "ret_6m": 0.3952,
-      "week52_high": 681.99,
-      "week52_low": 463.04,
-      "pct_from_52w_high": -1.0,
-      "high_52w": 681.99,
-      "low_52w": 463.04,
-      "indicators": {
-        "rsi_14": 63.7,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 97.9,
-        "bb_pct": 0.885,
-        "volume_ratio": 0.11,
-        "obv_trend": "down",
-        "sma_50": 623.97,
-        "sma_200": 548.99,
-        "cross_signal": null,
-        "current_price": 675.43,
-        "ret_1w": 0.0176,
-        "ret_1m": 0.0297,
-        "ret_3m": 0.1849,
-        "ret_6m": 0.3952,
-        "week52_high": 681.99,
-        "week52_low": 463.04,
-        "pct_from_52w_high": -1.0,
-        "atr_14": 13.61,
-        "atr_pct": 2.02
-      },
-      "key_levels": {
-        "support": 624.11,
-        "resistance": 668.31,
-        "support_levels": [
-          624.11,
-          605.0,
-          562.32
-        ],
-        "resistance_levels": [
-          668.31,
-          681.99
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "PEP",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
+      "trend": "sideways",
+      "rsi_14": 55.6,
+      "macd_signal": "bullish",
+      "volume_trend": "neutral",
+      "support": 583.8,
+      "resistance": 648.45,
+      "key_patterns": [
+        "lower_highs_lower_lows"
+      ],
       "signal_confidence": {
         "level": "high",
         "sources_count": 3,
@@ -455,1851 +119,342 @@
           "volume",
           "momentum_oscillators"
         ],
-        "conflicts": [],
-        "confidence_note": "3/3 signal sources confirming"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Within 15% of 52W low",
-        "Declining volume on selloff \u2014 selling exhaustion"
-      ],
-      "entry_price": 144.796,
-      "current_price": 139.84,
-      "pnl_pct": -3.42,
-      "ret_1m": -0.0201,
-      "ret_3m": 0.0101,
-      "ret_6m": 0.0047,
-      "week52_high": 166.41,
-      "week52_low": 123.47,
-      "pct_from_52w_high": -16.0,
-      "high_52w": 166.41,
-      "low_52w": 123.47,
-      "indicators": {
-        "rsi_14": 49.0,
-        "macd_bullish": false,
-        "macd_histogram_expanding": false,
-        "stoch_k": 23.0,
-        "bb_pct": 0.195,
-        "volume_ratio": 0.12,
-        "obv_trend": "down",
-        "sma_50": 135.86,
-        "sma_200": 142.45,
-        "cross_signal": null,
-        "current_price": 139.84,
-        "ret_1w": -0.0165,
-        "ret_1m": -0.0201,
-        "ret_3m": 0.0101,
-        "ret_6m": 0.0047,
-        "week52_high": 166.41,
-        "week52_low": 123.47,
-        "pct_from_52w_high": -16.0,
-        "atr_14": 2.89,
-        "atr_pct": 2.07
-      },
-      "key_levels": {
-        "support": 137.33,
-        "resistance": 139.0,
-        "support_levels": [
-          137.33,
-          135.28,
-          131.85
-        ],
-        "resistance_levels": [
-          139.0,
-          144.36,
-          145.42
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "GOOGL",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
         "conflicts": [
-          "RSI bearish but MACD bullish"
+          "Stochastic overbought vs. neutral RSI",
+          "Volume ratio 0.34x vs. 'volume confirms price' flag"
         ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
+        "confidence_note": "3/3 signal sources flagged as confirming, but volume participation is very thin and stochastic is overbought, so conviction is limited"
       },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 18,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 15% below SMA200",
-        "Within 15% of 52W low"
+      "data_conflicts": [
+        "Price ($652.64) sits slightly above the $648.45 resistance, yet the detected pattern is lower highs/lower lows.",
+        "Price is below SMA50 ($659.68) but above SMA200, so the trend read is mixed.",
+        "Volume ratio of 0.34x is very weak, yet the volume_confirms_price flag is True and OBV trend is up.",
+        "Stochastic is overbought (93.5) while RSI is neutral (55.6) and MACD is bullish."
       ],
-      "entry_price": 287.1925,
-      "current_price": 286.73,
-      "pnl_pct": -0.16,
-      "ret_1m": 0.0147,
-      "ret_3m": -0.1526,
-      "ret_6m": -0.2103,
-      "week52_high": 408.1,
-      "week52_low": 262.73,
-      "pct_from_52w_high": -29.7,
-      "high_52w": 408.1,
-      "low_52w": 262.73,
-      "indicators": {
-        "rsi_14": 46.3,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 61.6,
-        "bb_pct": 0.538,
-        "volume_ratio": 0.2,
-        "obv_trend": "up",
-        "sma_50": 311.38,
-        "sma_200": 335.61,
-        "cross_signal": null,
-        "current_price": 286.73,
-        "ret_1w": -0.0286,
-        "ret_1m": 0.0147,
-        "ret_3m": -0.1526,
-        "ret_6m": -0.2103,
-        "week52_high": 408.1,
-        "week52_low": 262.73,
-        "pct_from_52w_high": -29.7,
-        "atr_14": 11.03,
-        "atr_pct": 3.85
-      },
-      "key_levels": {
-        "support": 276.92,
-        "resistance": 304.97,
-        "support_levels": [
-          276.92,
-          262.73
-        ],
-        "resistance_levels": [
-          304.97,
-          351.37,
-          359.4
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "AMZN",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "momentum_oscillators"
-        ],
-        "conflicts": [
-          "volume diverging from price direction"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: volume diverging from price direction"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
+      "pattern_learning_note": "No prior history exists for this NEUTRAL-regime signal combination, so neutral weighting applies and today's outcome will inform future calibration.",
+      "quant_summary": "META is consolidating just above resistance at $648.45 with a bullish MACD crossover, but stochastic is overbought, volume is very light, and the lower-highs structure remains intact, so the setup is not clean. Over the next 5-10 days, a sustained close above $659.68 (SMA50) would support a long continuation, while failure to hold $648.45 risks a pullback toward the $583.80 support. Momentum continuation is possible, but the weak volume argues against high conviction until participation confirms the move.",
       "mean_reversion_signals": [],
-      "entry_price": 251.925,
-      "current_price": 253.02,
-      "pnl_pct": 0.43,
-      "ret_1m": -0.0276,
-      "ret_3m": -0.0154,
-      "ret_6m": 0.0318,
-      "week52_high": 287.2,
-      "week52_low": 196.0,
-      "pct_from_52w_high": -11.9,
-      "high_52w": 287.2,
-      "low_52w": 196.0,
+      "current_price": 652.64,
+      "ret_1m": 0.0696,
+      "ret_3m": -0.0008,
+      "ret_6m": 0.1183,
+      "week52_high": 779.82,
+      "week52_low": 519.37,
+      "pct_from_52w_high": -16.3,
+      "high_52w": 779.82,
+      "low_52w": 519.37,
       "indicators": {
-        "rsi_14": 47.1,
-        "macd_bullish": false,
+        "rsi_14": 55.6,
+        "macd_bullish": true,
         "macd_histogram_expanding": false,
-        "stoch_k": 44.8,
-        "bb_pct": 0.273,
-        "volume_ratio": 0.27,
+        "stoch_k": 93.5,
+        "bb_pct": 0.836,
+        "volume_ratio": 0.34,
         "obv_trend": "up",
-        "sma_50": 255.77,
-        "sma_200": 247.46,
+        "sma_50": 659.68,
+        "sma_200": 626.52,
         "cross_signal": null,
-        "current_price": 253.02,
-        "ret_1w": -0.0221,
-        "ret_1m": -0.0276,
-        "ret_3m": -0.0154,
-        "ret_6m": 0.0318,
-        "week52_high": 287.2,
-        "week52_low": 196.0,
-        "pct_from_52w_high": -11.9,
-        "atr_14": 9.65,
-        "atr_pct": 3.81
+        "current_price": 652.64,
+        "ret_1w": 0.0072,
+        "ret_1m": 0.0696,
+        "ret_3m": -0.0008,
+        "ret_6m": 0.1183,
+        "week52_high": 779.82,
+        "week52_low": 519.37,
+        "pct_from_52w_high": -16.3,
+        "atr_14": 25.05,
+        "atr_pct": 3.84
       },
       "key_levels": {
-        "support": 244.73,
-        "resistance": 259.49,
+        "support": 583.8,
+        "resistance": 648.45,
         "support_levels": [
-          244.73,
-          244.3,
-          235.96
+          583.8,
+          558.68,
+          555.66
         ],
         "resistance_levels": [
-          259.49,
-          265.34,
-          267.56
+          648.45,
+          771.27,
+          779.82
         ]
       },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "AAPL",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "price_action",
-          "momentum_oscillators"
-        ],
-        "conflicts": [
-          "volume diverging from price direction"
-        ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: volume diverging from price direction"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 331.34,
-      "current_price": 347.22,
-      "pnl_pct": 4.79,
-      "ret_1m": 0.0096,
-      "ret_3m": 0.0989,
-      "ret_6m": 0.1534,
-      "week52_high": 360.83,
-      "week52_low": 242.57,
-      "pct_from_52w_high": -3.8,
-      "high_52w": 360.83,
-      "low_52w": 242.57,
-      "indicators": {
-        "rsi_14": 48.3,
-        "macd_bullish": false,
-        "macd_histogram_expanding": false,
-        "stoch_k": 35.2,
-        "bb_pct": 0.266,
-        "volume_ratio": 0.21,
-        "obv_trend": "down",
-        "sma_50": 344.55,
-        "sma_200": 306.61,
-        "cross_signal": null,
-        "current_price": 347.22,
-        "ret_1w": -0.0192,
-        "ret_1m": 0.0096,
-        "ret_3m": 0.0989,
-        "ret_6m": 0.1534,
-        "week52_high": 360.83,
-        "week52_low": 242.57,
-        "pct_from_52w_high": -3.8,
-        "atr_14": 7.34,
-        "atr_pct": 2.11
-      },
-      "key_levels": {
-        "support": 340.56,
-        "resistance": 345.08,
-        "support_levels": [
-          340.56,
-          338.44,
-          325.56
-        ],
-        "resistance_levels": [
-          345.08,
-          347.89,
-          351.46
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "VST",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 8,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 14% below SMA200"
+      "candidate_score": 2.75,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
       ],
-      "entry_price": 112.245,
-      "current_price": 128.4,
-      "pnl_pct": 14.39,
-      "ret_1m": 0.1374,
-      "ret_3m": -0.1523,
-      "ret_6m": -0.1233,
-      "week52_high": 181.76,
-      "week52_low": 110.89,
-      "pct_from_52w_high": -29.4,
-      "high_52w": 181.76,
-      "low_52w": 110.89,
-      "indicators": {
-        "rsi_14": 47.7,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 61.4,
-        "bb_pct": 0.529,
-        "volume_ratio": 0.1,
-        "obv_trend": "up",
-        "sma_50": 138.29,
-        "sma_200": 149.32,
-        "cross_signal": null,
-        "current_price": 128.4,
-        "ret_1w": 0.0121,
-        "ret_1m": 0.1374,
-        "ret_3m": -0.1523,
-        "ret_6m": -0.1233,
-        "week52_high": 181.76,
-        "week52_low": 110.89,
-        "pct_from_52w_high": -29.4,
-        "atr_14": 6.37,
-        "atr_pct": 4.96
-      },
-      "key_levels": {
-        "support": 114.85,
-        "resistance": 136.73,
-        "support_levels": [
-          114.85,
-          110.89
-        ],
-        "resistance_levels": [
-          136.73,
-          149.93,
-          154.65
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
       "swarm_memory_hits": 0
     },
     {
-      "ticker": "VRT",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 30% below SMA200 \u2014 extreme dislocation"
+      "ticker": "JPM",
+      "quant_score": 68,
+      "direction": "SHORT",
+      "trade_type": "momentum",
+      "forward_bias": "bearish",
+      "mean_reversion_score": 15,
+      "trend": "downtrend",
+      "rsi_14": 38.5,
+      "macd_signal": "bearish",
+      "volume_trend": "distribution",
+      "support": 309.18,
+      "resistance": 344.4,
+      "key_patterns": [
+        "lower_highs_lower_lows"
       ],
-      "entry_price": 175.2426,
-      "current_price": 188.32,
-      "pnl_pct": 7.46,
-      "ret_1m": 0.0662,
-      "ret_3m": -0.352,
-      "ret_6m": -0.3728,
-      "week52_high": 379.56,
-      "week52_low": 147.64,
-      "pct_from_52w_high": -50.4,
-      "high_52w": 379.56,
-      "low_52w": 147.64,
-      "indicators": {
-        "rsi_14": 46.0,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 54.5,
-        "bb_pct": 0.445,
-        "volume_ratio": 0.28,
-        "obv_trend": "up",
-        "sma_50": 212.89,
-        "sma_200": 269.61,
-        "cross_signal": null,
-        "current_price": 188.32,
-        "ret_1w": 0.0031,
-        "ret_1m": 0.0662,
-        "ret_3m": -0.352,
-        "ret_6m": -0.3728,
-        "week52_high": 379.56,
-        "week52_low": 147.64,
-        "pct_from_52w_high": -50.4,
-        "atr_14": 15.92,
-        "atr_pct": 8.45
-      },
-      "key_levels": {
-        "support": 187.14,
-        "resistance": 214.37,
-        "support_levels": [
-          187.14,
-          170.71,
-          160.03
-        ],
-        "resistance_levels": [
-          214.37,
-          254.59,
-          255.26
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "MU",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 8,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 9% below SMA200"
-      ],
-      "entry_price": 687.56,
-      "current_price": 711.48,
-      "pnl_pct": 3.48,
-      "ret_1m": 0.0839,
-      "ret_3m": -0.2886,
-      "ret_6m": -0.2503,
-      "week52_high": 1254.61,
-      "week52_low": 221.44,
-      "pct_from_52w_high": -43.3,
-      "high_52w": 1254.61,
-      "low_52w": 221.44,
-      "indicators": {
-        "rsi_14": 46.6,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 72.1,
-        "bb_pct": 0.516,
-        "volume_ratio": 0.32,
-        "obv_trend": "up",
-        "sma_50": 854.94,
-        "sma_200": 785.25,
-        "cross_signal": null,
-        "current_price": 711.48,
-        "ret_1w": 0.0304,
-        "ret_1m": 0.0839,
-        "ret_3m": -0.2886,
-        "ret_6m": -0.2503,
-        "week52_high": 1254.61,
-        "week52_low": 221.44,
-        "pct_from_52w_high": -43.3,
-        "atr_14": 63.18,
-        "atr_pct": 8.88
-      },
-      "key_levels": {
-        "support": 650.0,
-        "resistance": 990.0,
-        "support_levels": [
-          650.0,
-          548.13
-        ],
-        "resistance_levels": [
-          990.0,
-          1035.97,
-          1042.24
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "WDC",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 27% below SMA200 \u2014 extreme dislocation"
-      ],
-      "entry_price": 261.285,
-      "current_price": 307.21,
-      "pnl_pct": 17.58,
-      "ret_1m": 0.1479,
-      "ret_3m": -0.3564,
-      "ret_6m": -0.4168,
-      "week52_high": 799.61,
-      "week52_low": 152.85,
-      "pct_from_52w_high": -61.6,
-      "high_52w": 799.61,
-      "low_52w": 152.85,
-      "indicators": {
-        "rsi_14": 47.7,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 62.4,
-        "bb_pct": 0.629,
-        "volume_ratio": 0.17,
-        "obv_trend": "up",
-        "sma_50": 349.16,
-        "sma_200": 423.29,
-        "cross_signal": null,
-        "current_price": 307.21,
-        "ret_1w": -0.0448,
-        "ret_1m": 0.1479,
-        "ret_3m": -0.3564,
-        "ret_6m": -0.4168,
-        "week52_high": 799.61,
-        "week52_low": 152.85,
-        "pct_from_52w_high": -61.6,
-        "atr_14": 26.12,
-        "atr_pct": 8.5
-      },
-      "key_levels": {
-        "support": 258.61,
-        "resistance": 402.23,
-        "support_levels": [
-          258.61,
-          244.77
-        ],
-        "resistance_levels": [
-          402.23,
-          475.66,
-          479.7
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "DELL",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 311.94,
-      "current_price": 353.32,
-      "pnl_pct": 13.27,
-      "ret_1m": 0.1149,
-      "ret_3m": -0.3373,
-      "ret_6m": -0.1157,
-      "week52_high": 594.69,
-      "week52_low": 109.55,
-      "pct_from_52w_high": -40.6,
-      "high_52w": 594.69,
-      "low_52w": 109.55,
-      "indicators": {
-        "rsi_14": 48.0,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 72.1,
-        "bb_pct": 0.694,
-        "volume_ratio": 0.24,
-        "obv_trend": "up",
-        "sma_50": 430.94,
-        "sma_200": 357.15,
-        "cross_signal": null,
-        "current_price": 353.32,
-        "ret_1w": 0.0759,
-        "ret_1m": 0.1149,
-        "ret_3m": -0.3373,
-        "ret_6m": -0.1157,
-        "week52_high": 594.69,
-        "week52_low": 109.55,
-        "pct_from_52w_high": -40.6,
-        "atr_14": 33.3,
-        "atr_pct": 9.42
-      },
-      "key_levels": {
-        "support": 315.0,
-        "resistance": 379.03,
-        "support_levels": [
-          315.0,
-          265.0
-        ],
-        "resistance_levels": [
-          379.03,
-          507.39,
-          513.29
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "XOM",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 0,
-        "sources": [],
-        "conflicts": [
-          "volume diverging from price direction",
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "0/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 164.8899,
-      "current_price": 161.71,
-      "pnl_pct": -1.93,
-      "ret_1m": -0.0156,
-      "ret_3m": 0.0129,
-      "ret_6m": 0.0793,
-      "week52_high": 187.32,
-      "week52_low": 111.65,
-      "pct_from_52w_high": -13.7,
-      "high_52w": 187.32,
-      "low_52w": 111.65,
-      "indicators": {
-        "rsi_14": 44.2,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 37.1,
-        "bb_pct": 0.434,
-        "volume_ratio": 0.12,
-        "obv_trend": "up",
-        "sma_50": 168.13,
-        "sma_200": 155.48,
-        "cross_signal": null,
-        "current_price": 161.71,
-        "ret_1w": 0.0013,
-        "ret_1m": -0.0156,
-        "ret_3m": 0.0129,
-        "ret_6m": 0.0793,
-        "week52_high": 187.32,
-        "week52_low": 111.65,
-        "pct_from_52w_high": -13.7,
-        "atr_14": 3.56,
-        "atr_pct": 2.2
-      },
-      "key_levels": {
-        "support": 159.11,
-        "resistance": 163.88,
-        "support_levels": [
-          159.11,
-          156.67,
-          154.87
-        ],
-        "resistance_levels": [
-          163.88,
-          167.58,
-          168.58
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "LRCX",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 31% below SMA200 \u2014 extreme dislocation"
-      ],
-      "entry_price": 210.46,
-      "current_price": 195.12,
-      "pnl_pct": -7.29,
-      "ret_1m": 0.0552,
-      "ret_3m": -0.3894,
-      "ret_6m": -0.3966,
-      "week52_high": 437.34,
-      "week52_low": 152.9,
-      "pct_from_52w_high": -55.4,
-      "high_52w": 437.34,
-      "low_52w": 152.9,
-      "indicators": {
-        "rsi_14": 42.3,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 47.4,
-        "bb_pct": 0.285,
-        "volume_ratio": 0.17,
-        "obv_trend": "up",
-        "sma_50": 250.79,
-        "sma_200": 281.05,
-        "cross_signal": null,
-        "current_price": 195.12,
-        "ret_1w": -0.0134,
-        "ret_1m": 0.0552,
-        "ret_3m": -0.3894,
-        "ret_6m": -0.3966,
-        "week52_high": 437.34,
-        "week52_low": 152.9,
-        "pct_from_52w_high": -55.4,
-        "atr_14": 16.25,
-        "atr_pct": 8.33
-      },
-      "key_levels": {
-        "support": 183.95,
-        "resistance": 241.22,
-        "support_levels": [
-          183.95,
-          171.26
-        ],
-        "resistance_levels": [
-          241.22,
-          260.16,
-          320.56
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "FTNT",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
       "signal_confidence": {
         "level": "medium",
         "sources_count": 3,
         "sources": [
           "price_action",
-          "volume",
-          "momentum_oscillators"
+          "momentum_oscillators",
+          "volume"
         ],
         "conflicts": [
-          "RSI overbought while in bullish MA stack \u2014 momentum stretched"
+          "Volume ratio of 0.13x is implausibly low and does not clearly confirm the selloff, despite the 'volume confirms price' flag and falling OBV"
         ],
-        "confidence_note": "3/3 signal sources confirming; conflicts: RSI overbought while in bullish MA stack \u2014 momentum stretched"
+        "confidence_note": "Price structure, MACD, and the mean-reversion score (15) support continuation, but the volume reading is unreliable and RSI is not oversold."
       },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 128.85,
-      "current_price": 171.81,
-      "pnl_pct": 33.34,
-      "ret_1m": 0.4024,
-      "ret_3m": 0.0911,
-      "ret_6m": 0.2011,
-      "week52_high": 197.13,
-      "week52_low": 73.55,
-      "pct_from_52w_high": -12.8,
-      "high_52w": 197.13,
-      "low_52w": 73.55,
+      "data_conflicts": [
+        "Volume ratio of 0.13x conflicts with 'volume confirms price: True'. The low reading may reflect partial-day data, and the pre-computed 'declining volume = selling exhaustion' interpretation is not reliable at this level.",
+        "Momentum is flagged as 'accelerating' while 1W, 1M, and 3M returns are all approximately 0%, so the acceleration signal is weak.",
+        "Price is below both SMA50 and SMA200 while SMA50 remains above SMA200, so there is no death cross yet and the trend picture is mixed in the longer term."
+      ],
+      "pattern_learning_note": "No prior JPM history exists for this NEUTRAL-regime signal combination, so neutral weighting applies and today's outcome will inform future calibration.",
+      "quant_summary": "JPM is in a confirmed short-term downtrend, trading below both the 50-day and 200-day SMAs with bearish MACD, lower highs and lower lows, and a mean-reversion score of 15 that argues against an imminent bounce. Over the next 5-10 sessions the more likely path is continuation toward the $309.18 support, and a daily close below that level would open further downside. A reclaim of $344.40 would invalidate the bearish setup, and the unreliable volume data means position sizing should be conservative.",
+      "mean_reversion_signals": [
+        "Declining volume on selloff \u2014 selling exhaustion"
+      ],
+      "current_price": 316.26,
+      "ret_1m": -0.0545,
+      "ret_3m": -0.104,
+      "ret_6m": 0.021,
+      "week52_high": 364.68,
+      "week52_low": 275.06,
+      "pct_from_52w_high": -13.3,
+      "high_52w": 364.68,
+      "low_52w": 275.06,
       "indicators": {
-        "rsi_14": 70.7,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 91.5,
-        "bb_pct": 1.179,
-        "volume_ratio": 0.35,
-        "obv_trend": "up",
-        "sma_50": 156.45,
-        "sma_200": 134.66,
+        "rsi_14": 38.5,
+        "macd_bullish": false,
+        "macd_histogram_expanding": false,
+        "stoch_k": 25.6,
+        "bb_pct": 0.255,
+        "volume_ratio": 0.13,
+        "obv_trend": "down",
+        "sma_50": 331.92,
+        "sma_200": 323.54,
         "cross_signal": null,
-        "current_price": 171.81,
-        "ret_1w": 0.1897,
-        "ret_1m": 0.4024,
-        "ret_3m": 0.0911,
-        "ret_6m": 0.2011,
-        "week52_high": 197.13,
-        "week52_low": 73.55,
-        "pct_from_52w_high": -12.8,
-        "atr_14": 8.52,
-        "atr_pct": 4.96
+        "current_price": 316.26,
+        "ret_1w": -0.0242,
+        "ret_1m": -0.0545,
+        "ret_3m": -0.104,
+        "ret_6m": 0.021,
+        "week52_high": 364.68,
+        "week52_low": 275.06,
+        "pct_from_52w_high": -13.3,
+        "atr_14": 7.03,
+        "atr_pct": 2.22
       },
       "key_levels": {
-        "support": 166.22,
-        "resistance": 173.89,
+        "support": 309.18,
+        "resistance": 344.4,
         "support_levels": [
-          166.22,
-          148.25,
-          118.62
+          309.18
         ],
         "resistance_levels": [
-          173.89,
-          181.37,
-          186.32
+          344.4,
+          359.8,
+          361.06
         ]
       },
-      "candidate_score": null,
-      "candidate_signals": [],
+      "candidate_score": 2.5,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "macro_tailwind"
+      ],
       "swarm_memory_hits": 0
     },
     {
-      "ticker": "WMT",
-      "quant_score": 50,
+      "ticker": "LLY",
+      "quant_score": 57,
       "direction": "LONG",
-      "trend": "unknown",
+      "trade_type": "momentum",
+      "forward_bias": "bullish",
+      "mean_reversion_score": 0,
+      "trend": "uptrend",
+      "rsi_14": 59.5,
+      "macd_signal": "bearish",
+      "volume_trend": "accumulation",
+      "support": 1341.46,
+      "resistance": 1475.25,
+      "key_patterns": [
+        "bullish_ma_stack",
+        "higher_highs_higher_lows"
+      ],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "price_action",
+          "volume"
+        ],
+        "conflicts": [
+          "RSI bullish but MACD bearish"
+        ],
+        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bullish but MACD bearish"
+      },
+      "data_conflicts": [
+        "RSI (59.5, neutral-to-bullish) conflicts with MACD (22.31 below signal 25.60, bearish)",
+        "Stochastic K at 84.5 (overbought) while price sits 3.5% below the 52W high, limiting near-term upside room",
+        "Volume ratio of 0.18x vs 20-day average is implausibly low and likely reflects a partial-session reading; OBV uptrend is the more reliable accumulation signal",
+        "1M momentum is flat (0.1%) despite a bullish MA stack, so trend strength is not yet confirmed by recent price progress"
+      ],
+      "pattern_learning_note": "No prior history exists for this signal combination in a NEUTRAL regime, so neutral weighting was applied and today's outcome will be recorded as new learning.",
+      "quant_summary": "LLY is in a confirmed uptrend with price above both the 50- and 200-day SMAs and a bullish MA stack, but it is consolidating just below the $1475 52-week high with bearish MACD and overbought stochastics, which argues against chasing here. The more likely path over the next 5-10 days is continuation toward $1475 supported by OBV accumulation, with a breakout above that level as the trigger for a stronger move and a loss of $1341 support as the invalidation point.",
+      "mean_reversion_signals": [],
+      "current_price": 1423.31,
+      "ret_1m": 0.0525,
+      "ret_3m": 0.2676,
+      "ret_6m": 0.2467,
+      "week52_high": 1475.25,
+      "week52_low": 846.81,
+      "pct_from_52w_high": -3.5,
+      "high_52w": 1475.25,
+      "low_52w": 846.81,
+      "indicators": {
+        "rsi_14": 59.5,
+        "macd_bullish": false,
+        "macd_histogram_expanding": true,
+        "stoch_k": 84.5,
+        "bb_pct": 0.691,
+        "volume_ratio": 0.18,
+        "obv_trend": "up",
+        "sma_50": 1314.03,
+        "sma_200": 1133.62,
+        "cross_signal": null,
+        "current_price": 1423.31,
+        "ret_1w": 0.0337,
+        "ret_1m": 0.0525,
+        "ret_3m": 0.2676,
+        "ret_6m": 0.2467,
+        "week52_high": 1475.25,
+        "week52_low": 846.81,
+        "pct_from_52w_high": -3.5,
+        "atr_14": 41.05,
+        "atr_pct": 2.88
+      },
+      "key_levels": {
+        "support": 1341.46,
+        "resistance": 1475.25,
+        "support_levels": [
+          1341.46,
+          1331.6,
+          1162.09
+        ],
+        "resistance_levels": [
+          1475.25
+        ]
+      },
+      "candidate_score": 2.5,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "macro_tailwind"
+      ],
+      "swarm_memory_hits": 0
+    },
+    {
+      "ticker": "TSLA",
+      "quant_score": 57,
+      "direction": "SHORT",
+      "trade_type": "momentum",
+      "forward_bias": "bearish",
+      "mean_reversion_score": 0,
+      "trend": "downtrend",
+      "rsi_14": 43.1,
+      "macd_signal": "bullish",
+      "volume_trend": "accumulation",
+      "support": 354.05,
+      "resistance": 366.5,
+      "key_patterns": [
+        "golden_cross",
+        "higher_highs_higher_lows"
+      ],
       "signal_confidence": {
         "level": "low",
         "sources_count": 1,
         "sources": [
-          "price_action"
+          "volume"
         ],
         "conflicts": [
-          "volume diverging from price direction",
-          "RSI bullish but MACD bearish"
+          "RSI bearish but MACD bullish"
         ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bullish but MACD bearish"
+        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
       },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
+      "data_conflicts": [
+        "RSI (43.1) and stochastic (27.8) lean bearish while MACD is bullish (6.51 vs signal 6.08)",
+        "Golden cross and higher-highs/higher-lows pattern detected, yet price ($368.28) sits below both SMA50 ($382.2) and SMA200 ($380.94)",
+        "OBV trend is up and volume ratio is 1.12x, which conflicts with flat 1W/1M/3M returns and a price below key moving averages"
+      ],
+      "pattern_learning_note": "No prior history exists for this signal combination in a NEUTRAL regime, so neutral weighting is applied and the outcome will be recorded as new learning.",
+      "quant_summary": "TSLA is trading below both its 50-day and 200-day moving averages with a mean reversion score of 0, so the setup reflects momentum rather than an oversold bounce, and the bias is bearish. Price is pressing against resistance at $366.50, and a failure there opens a move back toward support at $354.05 and then $349.33 over the next 5-10 days. A reclaim of $366.50 on volume would invalidate the short thesis, and the low signal confidence and conflicting MACD argue for reduced position sizing.",
       "mean_reversion_signals": [],
-      "entry_price": 127.945,
-      "current_price": 128.5,
-      "pnl_pct": 0.43,
-      "ret_1m": 0.0061,
-      "ret_3m": 0.2117,
-      "ret_6m": 0.0749,
-      "week52_high": 134.84,
-      "week52_low": 102.15,
-      "pct_from_52w_high": -4.7,
-      "high_52w": 134.84,
-      "low_52w": 102.15,
+      "current_price": 368.28,
+      "ret_1m": 0.0281,
+      "ret_3m": 0.0013,
+      "ret_6m": -0.0716,
+      "week52_high": 498.83,
+      "week52_low": 297.38,
+      "pct_from_52w_high": -26.2,
+      "high_52w": 498.83,
+      "low_52w": 297.38,
       "indicators": {
-        "rsi_14": 56.1,
-        "macd_bullish": false,
+        "rsi_14": 43.1,
+        "macd_bullish": true,
         "macd_histogram_expanding": false,
-        "stoch_k": 52.7,
-        "bb_pct": 0.558,
-        "volume_ratio": 0.14,
-        "obv_trend": "down",
-        "sma_50": 120.48,
-        "sma_200": 118.73,
+        "stoch_k": 27.8,
+        "bb_pct": 0.218,
+        "volume_ratio": 1.12,
+        "obv_trend": "up",
+        "sma_50": 382.2,
+        "sma_200": 380.94,
         "cross_signal": "golden_cross",
-        "current_price": 128.5,
-        "ret_1w": -0.0118,
-        "ret_1m": 0.0061,
-        "ret_3m": 0.2117,
-        "ret_6m": 0.0749,
-        "week52_high": 134.84,
-        "week52_low": 102.15,
-        "pct_from_52w_high": -4.7,
-        "atr_14": 2.79,
-        "atr_pct": 2.17
+        "current_price": 368.28,
+        "ret_1w": -0.1324,
+        "ret_1m": 0.0281,
+        "ret_3m": 0.0013,
+        "ret_6m": -0.0716,
+        "week52_high": 498.83,
+        "week52_low": 297.38,
+        "pct_from_52w_high": -26.2,
+        "atr_14": 20.47,
+        "atr_pct": 5.56
       },
       "key_levels": {
-        "support": 123.27,
-        "resistance": 131.82,
+        "support": 354.05,
+        "resistance": 366.5,
         "support_levels": [
-          123.27,
-          106.08,
-          103.39
+          354.05,
+          349.33,
+          345.88
         ],
         "resistance_levels": [
-          131.82,
-          133.19
+          366.5,
+          384.04,
+          386.83
         ]
       },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "HOOD",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "price_action"
-        ],
-        "conflicts": [
-          "volume diverging from price direction",
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 23% below SMA200",
-        "Within 15% of 52W low"
+      "candidate_score": 2.0,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "macro_tailwind"
       ],
-      "entry_price": 74.035,
-      "current_price": 69.73,
-      "pnl_pct": -5.81,
-      "ret_1m": -0.1105,
-      "ret_3m": -0.4058,
-      "ret_6m": -0.1801,
-      "week52_high": 139.75,
-      "week52_low": 61.26,
-      "pct_from_52w_high": -50.1,
-      "high_52w": 139.75,
-      "low_52w": 61.26,
-      "indicators": {
-        "rsi_14": 39.6,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 57.9,
-        "bb_pct": 0.375,
-        "volume_ratio": 0.25,
-        "obv_trend": "up",
-        "sma_50": 90.03,
-        "sma_200": 90.58,
-        "cross_signal": "death_cross",
-        "current_price": 69.73,
-        "ret_1w": 0.006,
-        "ret_1m": -0.1105,
-        "ret_3m": -0.4058,
-        "ret_6m": -0.1801,
-        "week52_high": 139.75,
-        "week52_low": 61.26,
-        "pct_from_52w_high": -50.1,
-        "atr_14": 4.92,
-        "atr_pct": 7.05
-      },
-      "key_levels": {
-        "support": 61.26,
-        "resistance": 112.45,
-        "support_levels": [
-          61.26
-        ],
-        "resistance_levels": [
-          112.45,
-          125.25,
-          126.74
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "SMCI",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "price_action"
-        ],
-        "conflicts": [
-          "volume diverging from price direction",
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 25% below SMA200 \u2014 extreme dislocation"
-      ],
-      "entry_price": 23.835,
-      "current_price": 23.94,
-      "pnl_pct": 0.44,
-      "ret_1m": -0.1159,
-      "ret_3m": -0.4053,
-      "ret_6m": -0.4558,
-      "week52_high": 51.4,
-      "week52_low": 19.48,
-      "pct_from_52w_high": -53.4,
-      "high_52w": 51.4,
-      "low_52w": 19.48,
-      "indicators": {
-        "rsi_14": 40.2,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 51.1,
-        "bb_pct": 0.337,
-        "volume_ratio": 0.21,
-        "obv_trend": "up",
-        "sma_50": 32.29,
-        "sma_200": 32.04,
-        "cross_signal": null,
-        "current_price": 23.94,
-        "ret_1w": 0.0068,
-        "ret_1m": -0.1159,
-        "ret_3m": -0.4053,
-        "ret_6m": -0.4558,
-        "week52_high": 51.4,
-        "week52_low": 19.48,
-        "pct_from_52w_high": -53.4,
-        "atr_14": 2.18,
-        "atr_pct": 9.1
-      },
-      "key_levels": {
-        "support": 21.02,
-        "resistance": 26.37,
-        "support_levels": [
-          21.02
-        ],
-        "resistance_levels": [
-          26.37,
-          39.47,
-          41.53
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "MCHP",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "price_action"
-        ],
-        "conflicts": [
-          "volume diverging from price direction",
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 15,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 18% below SMA200"
-      ],
-      "entry_price": 59.6,
-      "current_price": 63.31,
-      "pnl_pct": 6.22,
-      "ret_1m": -0.0157,
-      "ret_3m": -0.1301,
-      "ret_6m": -0.2972,
-      "week52_high": 103.89,
-      "week52_low": 53.42,
-      "pct_from_52w_high": -39.1,
-      "high_52w": 103.89,
-      "low_52w": 53.42,
-      "indicators": {
-        "rsi_14": 48.8,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 73.2,
-        "bb_pct": 0.774,
-        "volume_ratio": 0.12,
-        "obv_trend": "up",
-        "sma_50": 69.68,
-        "sma_200": 76.96,
-        "cross_signal": null,
-        "current_price": 63.31,
-        "ret_1w": 0.0221,
-        "ret_1m": -0.0157,
-        "ret_3m": -0.1301,
-        "ret_6m": -0.2972,
-        "week52_high": 103.89,
-        "week52_low": 53.42,
-        "pct_from_52w_high": -39.1,
-        "atr_14": 3.99,
-        "atr_pct": 6.3
-      },
-      "key_levels": {
-        "support": 54.38,
-        "resistance": 74.54,
-        "support_levels": [
-          54.38,
-          53.42
-        ],
-        "resistance_levels": [
-          74.54,
-          80.55,
-          82.72
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "DDOG",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 8,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 10% below SMA200"
-      ],
-      "entry_price": 174.55,
-      "current_price": 183.81,
-      "pnl_pct": 5.31,
-      "ret_1m": 0.0527,
-      "ret_3m": -0.1257,
-      "ret_6m": -0.2066,
-      "week52_high": 300.68,
-      "week52_low": 98.01,
-      "pct_from_52w_high": -38.9,
-      "high_52w": 300.68,
-      "low_52w": 98.01,
-      "indicators": {
-        "rsi_14": 45.7,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 69.4,
-        "bb_pct": 0.729,
-        "volume_ratio": 0.3,
-        "obv_trend": "up",
-        "sma_50": 226.65,
-        "sma_200": 204.89,
-        "cross_signal": null,
-        "current_price": 183.81,
-        "ret_1w": 0.0758,
-        "ret_1m": 0.0527,
-        "ret_3m": -0.1257,
-        "ret_6m": -0.2066,
-        "week52_high": 300.68,
-        "week52_low": 98.01,
-        "pct_from_52w_high": -38.9,
-        "atr_14": 12.73,
-        "atr_pct": 6.92
-      },
-      "key_levels": {
-        "support": 170.5,
-        "resistance": 251.99,
-        "support_levels": [
-          170.5,
-          149.84
-        ],
-        "resistance_levels": [
-          251.99,
-          285.0,
-          300.68
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "STX",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 26% below SMA200 \u2014 extreme dislocation"
-      ],
-      "entry_price": 503.58,
-      "current_price": 527.01,
-      "pnl_pct": 4.65,
-      "ret_1m": 0.1296,
-      "ret_3m": -0.4168,
-      "ret_6m": -0.398,
-      "week52_high": 1143.27,
-      "week52_low": 255.85,
-      "pct_from_52w_high": -53.9,
-      "high_52w": 1143.27,
-      "low_52w": 255.85,
-      "indicators": {
-        "rsi_14": 45.2,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 52.2,
-        "bb_pct": 0.54,
-        "volume_ratio": 0.27,
-        "obv_trend": "up",
-        "sma_50": 647.49,
-        "sma_200": 707.6,
-        "cross_signal": "death_cross",
-        "current_price": 527.01,
-        "ret_1w": -0.0649,
-        "ret_1m": 0.1296,
-        "ret_3m": -0.4168,
-        "ret_6m": -0.398,
-        "week52_high": 1143.27,
-        "week52_low": 255.85,
-        "pct_from_52w_high": -53.9,
-        "atr_14": 49.86,
-        "atr_pct": 9.46
-      },
-      "key_levels": {
-        "support": 449.28,
-        "resistance": 568.31,
-        "support_levels": [
-          449.28,
-          432.04
-        ],
-        "resistance_levels": [
-          568.31,
-          718.65,
-          875.05
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "AMAT",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 28% below SMA200 \u2014 extreme dislocation"
-      ],
-      "entry_price": 312.34,
-      "current_price": 319.44,
-      "pnl_pct": 2.27,
-      "ret_1m": 0.0021,
-      "ret_3m": -0.3233,
-      "ret_6m": -0.3493,
-      "week52_high": 737.77,
-      "week52_low": 245.67,
-      "pct_from_52w_high": -56.7,
-      "high_52w": 737.77,
-      "low_52w": 245.67,
-      "indicators": {
-        "rsi_14": 41.5,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 38.3,
-        "bb_pct": 0.233,
-        "volume_ratio": 0.15,
-        "obv_trend": "up",
-        "sma_50": 404.49,
-        "sma_200": 445.41,
-        "cross_signal": null,
-        "current_price": 319.44,
-        "ret_1w": -0.0368,
-        "ret_1m": 0.0021,
-        "ret_3m": -0.3233,
-        "ret_6m": -0.3493,
-        "week52_high": 737.77,
-        "week52_low": 245.67,
-        "pct_from_52w_high": -56.7,
-        "atr_14": 24.87,
-        "atr_pct": 7.79
-      },
-      "key_levels": {
-        "support": 316.47,
-        "resistance": 404.1,
-        "support_levels": [
-          316.47,
-          289.47
-        ],
-        "resistance_levels": [
-          404.1,
-          425.88,
-          473.33
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "GLW",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 25,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [
-        "Price 28% below SMA200 \u2014 extreme dislocation"
-      ],
-      "entry_price": 97.69,
-      "current_price": 111.1,
-      "pnl_pct": 13.73,
-      "ret_1m": 0.0767,
-      "ret_3m": -0.329,
-      "ret_6m": -0.4051,
-      "week52_high": 270.63,
-      "week52_low": 82.51,
-      "pct_from_52w_high": -58.9,
-      "high_52w": 270.63,
-      "low_52w": 82.51,
-      "indicators": {
-        "rsi_14": 47.0,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 62.3,
-        "bb_pct": 0.543,
-        "volume_ratio": 0.18,
-        "obv_trend": "up",
-        "sma_50": 127.98,
-        "sma_200": 154.9,
-        "cross_signal": null,
-        "current_price": 111.1,
-        "ret_1w": 0.023,
-        "ret_1m": 0.0767,
-        "ret_3m": -0.329,
-        "ret_6m": -0.4051,
-        "week52_high": 270.63,
-        "week52_low": 82.51,
-        "pct_from_52w_high": -58.9,
-        "atr_14": 8.24,
-        "atr_pct": 7.42
-      },
-      "key_levels": {
-        "support": 101.59,
-        "resistance": 123.58,
-        "support_levels": [
-          101.59,
-          92.78
-        ],
-        "resistance_levels": [
-          123.58,
-          156.91,
-          169.71
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "FIS",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "price_action",
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 60,
-      "forward_bias": "mean_reversion_long",
-      "mean_reversion_signals": [
-        "Price 34% below SMA200 \u2014 extreme dislocation",
-        "Within 5% of 52W low \u2014 near floor",
-        "Declining volume on selloff \u2014 selling exhaustion"
-      ],
-      "entry_price": 26.575,
-      "current_price": 26.65,
-      "pnl_pct": 0.28,
-      "ret_1m": -0.0932,
-      "ret_3m": -0.3161,
-      "ret_6m": -0.3104,
-      "week52_high": 66.26,
-      "week52_low": 25.65,
-      "pct_from_52w_high": -59.8,
-      "high_52w": 66.26,
-      "low_52w": 25.65,
-      "indicators": {
-        "rsi_14": 38.2,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 23.6,
-        "bb_pct": 0.299,
-        "volume_ratio": 0.17,
-        "obv_trend": "down",
-        "sma_50": 32.14,
-        "sma_200": 40.08,
-        "cross_signal": null,
-        "current_price": 26.65,
-        "ret_1w": -0.0344,
-        "ret_1m": -0.0932,
-        "ret_3m": -0.3161,
-        "ret_6m": -0.3104,
-        "week52_high": 66.26,
-        "week52_low": 25.65,
-        "pct_from_52w_high": -59.8,
-        "atr_14": 1.24,
-        "atr_pct": 4.65
-      },
-      "key_levels": {
-        "support": 25.65,
-        "resistance": 28.41,
-        "support_levels": [
-          25.65
-        ],
-        "resistance_levels": [
-          28.41,
-          38.3,
-          40.79
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "VLO",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "price_action",
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 328.705,
-      "current_price": 353.57,
-      "pnl_pct": 7.56,
-      "ret_1m": 0.0103,
-      "ret_3m": -0.0731,
-      "ret_6m": 0.3787,
-      "week52_high": 459.84,
-      "week52_low": 156.99,
-      "pct_from_52w_high": -23.1,
-      "high_52w": 459.84,
-      "low_52w": 156.99,
-      "indicators": {
-        "rsi_14": 47.3,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 66.1,
-        "bb_pct": 0.579,
-        "volume_ratio": 0.09,
-        "obv_trend": "up",
-        "sma_50": 385.92,
-        "sma_200": 303.16,
-        "cross_signal": null,
-        "current_price": 353.57,
-        "ret_1w": 0.041,
-        "ret_1m": 0.0103,
-        "ret_3m": -0.0731,
-        "ret_6m": 0.3787,
-        "week52_high": 459.84,
-        "week52_low": 156.99,
-        "pct_from_52w_high": -23.1,
-        "atr_14": 13.88,
-        "atr_pct": 3.93
-      },
-      "key_levels": {
-        "support": 340.27,
-        "resistance": 379.28,
-        "support_levels": [
-          340.27,
-          333.78,
-          314.01
-        ],
-        "resistance_levels": [
-          379.28,
-          417.51,
-          459.84
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "CTVA",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "price_action",
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 70,
-      "forward_bias": "mean_reversion_long",
-      "mean_reversion_signals": [
-        "RSI oversold (30.3)",
-        "Price 30% below SMA200 \u2014 extreme dislocation",
-        "Within 15% of 52W low",
-        "Declining volume on selloff \u2014 selling exhaustion"
-      ],
-      "entry_price": 8.03,
-      "current_price": 8.22,
-      "pnl_pct": 2.37,
-      "ret_1m": -0.313,
-      "ret_3m": -0.3583,
-      "ret_6m": -0.2718,
-      "week52_high": 14.53,
-      "week52_low": 7.77,
-      "pct_from_52w_high": -43.4,
-      "high_52w": 14.53,
-      "low_52w": 7.77,
-      "indicators": {
-        "rsi_14": 30.3,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 28.8,
-        "bb_pct": 0.353,
-        "volume_ratio": 0.05,
-        "obv_trend": "down",
-        "sma_50": 11.09,
-        "sma_200": 11.82,
-        "cross_signal": null,
-        "current_price": 8.22,
-        "ret_1w": 0.0186,
-        "ret_1m": -0.313,
-        "ret_3m": -0.3583,
-        "ret_6m": -0.2718,
-        "week52_high": 14.53,
-        "week52_low": 7.77,
-        "pct_from_52w_high": -43.4,
-        "atr_14": 0.44,
-        "atr_pct": 5.36
-      },
-      "key_levels": {
-        "support": 7.77,
-        "resistance": 12.6,
-        "support_levels": [
-          7.77
-        ],
-        "resistance_levels": [
-          12.6,
-          13.55,
-          14.53
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "MSFT",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "volume",
-          "momentum_oscillators"
-        ],
-        "conflicts": [],
-        "confidence_note": "2/3 signal sources confirming"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 55,
-      "forward_bias": "watch_for_reversal",
-      "mean_reversion_signals": [
-        "RSI oversold (28.0)",
-        "Declining volume on selloff \u2014 selling exhaustion",
-        "At/below lower Bollinger Band (BB%=-0.01)",
-        "Stochastic oversold"
-      ],
-      "entry_price": 478.66,
-      "current_price": 453.53,
-      "pnl_pct": -5.25,
-      "ret_1m": -0.1521,
-      "ret_3m": -0.0801,
-      "ret_6m": 0.1057,
-      "week52_high": 558.07,
-      "week52_low": 347.87,
-      "pct_from_52w_high": -18.7,
-      "high_52w": 558.07,
-      "low_52w": 347.87,
-      "indicators": {
-        "rsi_14": 28.0,
-        "macd_bullish": false,
-        "macd_histogram_expanding": false,
-        "stoch_k": 2.9,
-        "bb_pct": -0.011,
-        "volume_ratio": 0.26,
-        "obv_trend": "down",
-        "sma_50": 516.02,
-        "sma_200": 445.57,
-        "cross_signal": null,
-        "current_price": 453.53,
-        "ret_1w": -0.0691,
-        "ret_1m": -0.1521,
-        "ret_3m": -0.0801,
-        "ret_6m": 0.1057,
-        "week52_high": 558.07,
-        "week52_low": 347.87,
-        "pct_from_52w_high": -18.7,
-        "atr_14": 15.27,
-        "atr_pct": 3.37
-      },
-      "key_levels": {
-        "support": null,
-        "resistance": 511.78,
-        "support_levels": [],
-        "resistance_levels": [
-          511.78,
-          516.78,
-          550.09
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "HPE",
-      "quant_score": 50,
-      "direction": "LONG",
-      "trend": "unknown",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "price_action",
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [],
-      "pattern_learning_note": "No prior history for these specific signal combinations in NEUTRAL regime. Applying neutral weighting. Will learn from today's outcome.",
-      "quant_summary": "Analysis unavailable: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",
-      "mean_reversion_score": 0,
-      "forward_bias": "momentum_continuation",
-      "mean_reversion_signals": [],
-      "entry_price": 38.415,
-      "current_price": 45.96,
-      "pnl_pct": 19.64,
-      "ret_1m": 0.0408,
-      "ret_3m": -0.1777,
-      "ret_6m": -0.0734,
-      "week52_high": 73.56,
-      "week52_low": 19.61,
-      "pct_from_52w_high": -37.5,
-      "high_52w": 73.56,
-      "low_52w": 19.61,
-      "indicators": {
-        "rsi_14": 46.1,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 63.9,
-        "bb_pct": 0.51,
-        "volume_ratio": 0.17,
-        "obv_trend": "up",
-        "sma_50": 54.96,
-        "sma_200": 43.58,
-        "cross_signal": null,
-        "current_price": 45.96,
-        "ret_1w": 0.0293,
-        "ret_1m": 0.0408,
-        "ret_3m": -0.1777,
-        "ret_6m": -0.0734,
-        "week52_high": 73.56,
-        "week52_low": 19.61,
-        "pct_from_52w_high": -37.5,
-        "atr_14": 3.58,
-        "atr_pct": 7.8
-      },
-      "key_levels": {
-        "support": 45.58,
-        "resistance": 51.0,
-        "support_levels": [
-          45.58,
-          43.38,
-          37.04
-        ],
-        "resistance_levels": [
-          51.0,
-          55.64,
-          62.2
-        ]
-      },
-      "candidate_score": null,
-      "candidate_signals": [],
       "swarm_memory_hits": 0
     }
   ],
-  "total_analysed": 31,
+  "total_analysed": 5,
   "macro_regime": "NEUTRAL",
   "pattern_history_loaded": true,
-  "generated_at": "2026-12-04 15:33 UTC"
+  "generated_at": "2026-12-07 15:49 UTC"
 }

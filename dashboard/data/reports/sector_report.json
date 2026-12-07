@@ -1,29 +1,30 @@
 {
   "top_sectors": [
     "XLE",
-    "XLU",
-    "XLRE",
-    "XLY"
+    "XLC",
+    "XLI",
+    "XLU"
   ],
   "avoid_sectors": [
-    "XLF",
-    "XLP",
-    "XLV"
+    "XLK",
+    "XLY",
+    "XLB"
   ],
   "emerging_themes": [
-    "inflation-protected assets",
-    "defensive stocks",
-    "high-quality bonds"
+    "Energy supply disruption and oil reserve depletion",
+    "Critical materials scarcity (tungsten and similar inputs)",
+    "Defence and space spending expansion in Europe",
+    "Biotech and healthcare innovation drawing selective capital"
   ],
   "sector_rankings": [
     {
       "sector": "XLE",
       "name": "Energy",
-      "score": 65,
-      "ret_1m": -9.05,
-      "ret_3m": -2.43,
-      "rs_vs_spy_1m": 2.8,
-      "momentum_accelerating": false,
+      "score": 78,
+      "ret_1m": 2.1,
+      "ret_3m": -2.59,
+      "rs_vs_spy_1m": 6.02,
+      "momentum_accelerating": true,
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
@@ -33,15 +34,53 @@
         ],
         "conflicts": []
       },
-      "reasoning": "Medium confidence due to price momentum and news flow alignment."
+      "reasoning": "Strongest 1M relative strength among medium-confidence sectors with accelerating momentum and supportive supply-disruption news. Medium confidence (price and news agree) justifies a top position, though low volume ratio (0.35 is the highest among sectors, but still modest) warrants monitoring."
+    },
+    {
+      "sector": "XLC",
+      "name": "Communication Services",
+      "score": 74,
+      "ret_1m": 2.75,
+      "ret_3m": -0.14,
+      "rs_vs_spy_1m": 6.67,
+      "momentum_accelerating": true,
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "price_momentum",
+          "news_flow"
+        ],
+        "conflicts": []
+      },
+      "reasoning": "Positive 1M absolute and relative return with accelerating momentum. Medium confidence, since news flow is neutral-to-light rather than strongly confirming, so the score is held below energy."
+    },
+    {
+      "sector": "XLI",
+      "name": "Industrials",
+      "score": 70,
+      "ret_1m": -0.64,
+      "ret_3m": -2.04,
+      "rs_vs_spy_1m": 3.28,
+      "momentum_accelerating": true,
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "price_momentum",
+          "news_flow"
+        ],
+        "conflicts": []
+      },
+      "reasoning": "Outperforming SPY by 3.28% over 1M with accelerating momentum, and tungsten supply-squeeze headlines support pricing power. Medium confidence limits the score because absolute returns remain slightly negative."
     },
     {
       "sector": "XLU",
       "name": "Utilities",
-      "score": 60,
-      "ret_1m": 1.98,
-      "ret_3m": 4.24,
-      "rs_vs_spy_1m": 9.47,
+      "score": 68,
+      "ret_1m": 0.87,
+      "ret_3m": 3.62,
+      "rs_vs_spy_1m": 4.79,
       "momentum_accelerating": false,
       "signal_confidence": {
         "level": "medium",
@@ -52,16 +91,16 @@
         ],
         "conflicts": []
       },
-      "reasoning": "Medium confidence with positive price momentum and supportive news."
+      "reasoning": "Consistent positive absolute return over 1M and 3M with strong relative strength, fitting the NEUTRAL regime's stable-rate backdrop. Medium confidence, and momentum is not accelerating, so the score is moderated; news (OpenAI emissions complaint) is weakly relevant."
     },
     {
       "sector": "XLRE",
       "name": "Real Estate",
-      "score": 58,
-      "ret_1m": 3.85,
-      "ret_3m": 0.75,
-      "rs_vs_spy_1m": 9.63,
-      "momentum_accelerating": true,
+      "score": 60,
+      "ret_1m": -0.37,
+      "ret_3m": 3.32,
+      "rs_vs_spy_1m": 3.55,
+      "momentum_accelerating": false,
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
@@ -71,16 +110,89 @@
         ],
         "conflicts": []
       },
-      "reasoning": "Medium confidence due to positive performance and news support."
+      "reasoning": "Positive 3M momentum and solid relative strength vs SPY, with stable rates supporting the sector. Medium confidence but news is non-substantive, so it falls outside top sectors."
+    },
+    {
+      "sector": "XLP",
+      "name": "Consumer Staples",
+      "score": 58,
+      "ret_1m": 2.03,
+      "ret_3m": 12.4,
+      "rs_vs_spy_1m": 5.95,
+      "momentum_accelerating": false,
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "price_momentum"
+        ],
+        "conflicts": []
+      },
+      "reasoning": "Strong price momentum with the best 3M return of any sector, but only one confirming source and no news support. Low confidence excludes it from top sectors despite the strong numbers."
+    },
+    {
+      "sector": "XLF",
+      "name": "Financials",
+      "score": 55,
+      "ret_1m": -2.42,
+      "ret_3m": -0.48,
+      "rs_vs_spy_1m": 1.5,
+      "momentum_accelerating": false,
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "price_momentum"
+        ],
+        "conflicts": []
+      },
+      "reasoning": "Modest relative outperformance with no news confirmation and a low volume ratio. Low confidence keeps it out of top sectors."
+    },
+    {
+      "sector": "XLB",
+      "name": "Materials",
+      "score": 52,
+      "ret_1m": -1.81,
+      "ret_3m": 1.65,
+      "rs_vs_spy_1m": 2.11,
+      "momentum_accelerating": false,
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "price_momentum",
+          "news_flow"
+        ],
+        "conflicts": []
+      },
+      "reasoning": "Absolute 1M return is negative and momentum is decelerating, although relative strength vs SPY is positive. Tungsten headlines are supportive but do not offset the weak absolute trend."
+    },
+    {
+      "sector": "XLV",
+      "name": "Healthcare",
+      "score": 50,
+      "ret_1m": -1.63,
+      "ret_3m": 11.64,
+      "rs_vs_spy_1m": 2.29,
+      "momentum_accelerating": false,
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "price_momentum"
+        ],
+        "conflicts": []
+      },
+      "reasoning": "Strong 3M return but weakening 1M absolute trend, with no news and only one source. Low confidence keeps it out of top sectors."
     },
     {
       "sector": "XLY",
       "name": "Consumer Discretionary",
-      "score": 55,
-      "ret_1m": 3.61,
-      "ret_3m": 2.82,
-      "rs_vs_spy_1m": 8.05,
-      "momentum_accelerating": true,
+      "score": 40,
+      "ret_1m": -2.59,
+      "ret_3m": 5.04,
+      "rs_vs_spy_1m": 1.33,
+      "momentum_accelerating": false,
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
@@ -90,351 +202,443 @@
         ],
         "conflicts": []
       },
-      "reasoning": "Medium confidence with positive returns and supportive news."
+      "reasoning": "Negative 1W and 1M absolute returns with decelerating momentum. News is mixed (NRF holiday forecast, Temple & Webster volatility), so it is placed among the weakest sectors."
+    },
+    {
+      "sector": "XLK",
+      "name": "Technology",
+      "score": 25,
+      "ret_1m": -7.81,
+      "ret_3m": -16.05,
+      "rs_vs_spy_1m": -3.89,
+      "momentum_accelerating": false,
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "price_momentum",
+          "news_flow"
+        ],
+        "conflicts": []
+      },
+      "reasoning": "Weakest sector on every measure, with severe underperformance vs SPY and negative news (Nvidia decline, AI selling pressure). Price and news agree on a bearish read, so this is a medium-confidence avoid."
     }
   ],
-  "thematic_rankings": [],
-  "sector_summary": "Sectors with medium confidence include Energy, Utilities, Real Estate, and Consumer Discretionary, all showing positive relative strength. Sectors to avoid are Financials, Consumer Staples, and Healthcare due to low confidence and conflicting signals in price and news.",
-  "confidence": 75,
+  "thematic_rankings": [
+    {
+      "etf": "XBI",
+      "name": "Biotech",
+      "score": 65,
+      "ret_1m": 2.96,
+      "rs_vs_spy_1m": 6.88,
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2
+      },
+      "reasoning": "Strongest 1M relative strength among thematics with accelerating momentum, though mixed FDA news (Moderna rejection) limits conviction."
+    },
+    {
+      "etf": "ITA",
+      "name": "Aerospace & Defence",
+      "score": 62,
+      "ret_1m": 0.92,
+      "rs_vs_spy_1m": 4.84,
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2
+      },
+      "reasoning": "Positive relative strength with accelerating momentum, supported by European defence spending headlines (Germany space weapons programme)."
+    },
+    {
+      "etf": "ICLN",
+      "name": "Clean Energy",
+      "score": 35,
+      "ret_1m": -10.51,
+      "rs_vs_spy_1m": -6.59,
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2
+      },
+      "reasoning": "Price momentum is sharply negative while news flow is positive (Buffett and solar headlines), a conflict that reduces the score despite accelerating weakness being less severe than the 3M trend."
+    },
+    {
+      "etf": "BOTZ",
+      "name": "Robotics & AI",
+      "score": 25,
+      "ret_1m": -6.29,
+      "rs_vs_spy_1m": -2.37,
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1
+      },
+      "reasoning": "Negative absolute and relative returns with single-source price signal and no supportive news, consistent with the AI selloff."
+    },
+    {
+      "etf": "ARKK",
+      "name": "Disruptive Innovation",
+      "score": 15,
+      "ret_1m": -10.32,
+      "rs_vs_spy_1m": -6.4,
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1
+      },
+      "reasoning": "Deeply negative 1M and 3M returns with the lowest volume ratio of thematics and only one source; also falls under the macro avoid list for speculative assets."
+    },
+    {
+      "etf": "NLR",
+      "name": "Nuclear Energy",
+      "score": 10,
+      "ret_1m": -13.75,
+      "rs_vs_spy_1m": -9.83,
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2
+      },
+      "reasoning": "Largest drawdown in the thematic set (-33.66% 3M) despite fusion and energy-policy headlines, indicating the news is not translating into price support."
+    }
+  ],
+  "sector_summary": "Energy, Communication Services, Industrials and Utilities lead on relative strength vs SPY (which fell 3.92% over 1M), with Energy and Communication Services showing accelerating momentum and medium confidence from both price and news. Technology is the clear laggard, with a 1M relative return of -3.89% and negative news flow, and price and news agree on a bearish read, so there is no conflict there. Among thematics, ICLN shows a price-news conflict: its price momentum is sharply negative while its news flow is positive, which reduces its score. Overall confidence is moderate because most sectors have only medium-level signal support and volume ratios are low across the board.",
+  "confidence": 55,
   "raw_data": {
     "etf_stats": {
       "XLK": {
         "ticker": "XLK",
-        "ret_1w": 6.34,
-        "ret_1m": -16.39,
-        "ret_3m": -14.94,
-        "ret_6m": -13.88,
-        "rs_1w": 1.21,
-        "rs_1m": -10.61,
-        "rs_3m": -9.71,
-        "price": 158.46,
+        "ret_1w": -4.84,
+        "ret_1m": -7.81,
+        "ret_3m": -16.05,
+        "ret_6m": -14.27,
+        "rs_1w": -2.69,
+        "rs_1m": -3.89,
+        "rs_3m": -11.14,
+        "price": 157.53,
         "high_6m": 202.0,
         "low_6m": 149.01,
-        "pct_from_high": -21.55,
+        "pct_from_high": -22.01,
         "volume": {
-          "avg_20d": 15695019.0,
-          "latest": 2892826.0,
-          "ratio": 0.18
-        },
-        "momentum_accelerating": false
-      },
-      "XLF": {
-        "ticker": "XLF",
-        "ret_1w": 4.71,
-        "ret_1m": 2.25,
-        "ret_3m": -0.64,
-        "ret_6m": 11.91,
-        "rs_1w": -0.42,
-        "rs_1m": 8.03,
-        "rs_3m": 4.59,
-        "price": 57.14,
-        "high_6m": 59.2,
-        "low_6m": 50.51,
-        "pct_from_high": -3.48,
-        "volume": {
-          "avg_20d": 39627410.0,
-          "latest": 6195119.0,
-          "ratio": 0.16
+          "avg_20d": 15040278.0,
+          "latest": 3763869.0,
+          "ratio": 0.25
         },
         "momentum_accelerating": true
       },
-      "XLE": {
-        "ticker": "XLE",
-        "ret_1w": 2.53,
-        "ret_1m": -9.05,
-        "ret_3m": -2.43,
-        "ret_6m": 10.3,
-        "rs_1w": -2.6,
-        "rs_1m": -3.27,
-        "rs_3m": 2.8,
-        "price": 62.04,
-        "high_6m": 70.02,
-        "low_6m": 52.5,
-        "pct_from_high": -11.4,
+      "XLF": {
+        "ticker": "XLF",
+        "ret_1w": -0.45,
+        "ret_1m": -2.42,
+        "ret_3m": -0.48,
+        "ret_6m": 9.65,
+        "rs_1w": 1.7,
+        "rs_1m": 1.5,
+        "rs_3m": 4.43,
+        "price": 56.58,
+        "high_6m": 59.2,
+        "low_6m": 51.61,
+        "pct_from_high": -4.43,
         "volume": {
-          "avg_20d": 35084333.0,
-          "latest": 6524255.0,
-          "ratio": 0.19
+          "avg_20d": 37459016.0,
+          "latest": 9179926.0,
+          "ratio": 0.25
         },
         "momentum_accelerating": false
       },
+      "XLE": {
+        "ticker": "XLE",
+        "ret_1w": 0.24,
+        "ret_1m": 2.1,
+        "ret_3m": -2.59,
+        "ret_6m": 9.85,
+        "rs_1w": 2.39,
+        "rs_1m": 6.02,
+        "rs_3m": 2.32,
+        "price": 63.24,
+        "high_6m": 70.02,
+        "low_6m": 52.5,
+        "pct_from_high": -9.68,
+        "volume": {
+          "avg_20d": 28817409.0,
+          "latest": 10169376.0,
+          "ratio": 0.35
+        },
+        "momentum_accelerating": true
+      },
       "XLP": {
         "ticker": "XLP",
-        "ret_1w": 2.23,
-        "ret_1m": 6.12,
-        "ret_3m": 9.54,
-        "ret_6m": 10.82,
-        "rs_1w": -2.9,
-        "rs_1m": 11.9,
-        "rs_3m": 14.77,
-        "price": 92.48,
-        "high_6m": 92.6,
+        "ret_1w": 2.45,
+        "ret_1m": 2.03,
+        "ret_3m": 12.4,
+        "ret_6m": 13.15,
+        "rs_1w": 4.6,
+        "rs_1m": 5.95,
+        "rs_3m": 17.31,
+        "price": 92.74,
+        "high_6m": 92.74,
         "low_6m": 80.33,
-        "pct_from_high": -0.13,
+        "pct_from_high": 0.0,
         "volume": {
-          "avg_20d": 20916294.0,
-          "latest": 4939159.0,
-          "ratio": 0.24
+          "avg_20d": 19065541.0,
+          "latest": 4229427.0,
+          "ratio": 0.22
         },
         "momentum_accelerating": false
       },
       "XLV": {
         "ticker": "XLV",
-        "ret_1w": 3.56,
-        "ret_1m": 2.44,
-        "ret_3m": 8.04,
-        "ret_6m": 24.38,
-        "rs_1w": -1.57,
-        "rs_1m": 8.22,
-        "rs_3m": 13.27,
-        "price": 183.54,
+        "ret_1w": 2.47,
+        "ret_1m": -1.63,
+        "ret_3m": 11.64,
+        "ret_6m": 22.36,
+        "rs_1w": 4.62,
+        "rs_1m": 2.29,
+        "rs_3m": 16.55,
+        "price": 185.26,
         "high_6m": 189.66,
-        "low_6m": 145.2,
-        "pct_from_high": -3.23,
+        "low_6m": 148.18,
+        "pct_from_high": -2.32,
         "volume": {
-          "avg_20d": 12904766.0,
-          "latest": 2753110.0,
-          "ratio": 0.21
+          "avg_20d": 11490970.0,
+          "latest": 2528101.0,
+          "ratio": 0.22
         },
         "momentum_accelerating": false
       },
       "XLI": {
         "ticker": "XLI",
-        "ret_1w": 5.45,
-        "ret_1m": -1.8,
-        "ret_3m": -5.59,
-        "ret_6m": -4.91,
-        "rs_1w": 0.32,
-        "rs_1m": 3.98,
-        "rs_3m": -0.36,
-        "price": 164.89,
+        "ret_1w": -1.28,
+        "ret_1m": -0.64,
+        "ret_3m": -2.04,
+        "ret_6m": -2.84,
+        "rs_1w": 0.87,
+        "rs_1m": 3.28,
+        "rs_3m": 2.87,
+        "price": 167.84,
         "high_6m": 186.01,
         "low_6m": 156.37,
-        "pct_from_high": -11.35,
+        "pct_from_high": -9.77,
         "volume": {
-          "avg_20d": 9197607.0,
-          "latest": 2385668.0,
-          "ratio": 0.26
+          "avg_20d": 8323943.0,
+          "latest": 2976352.0,
+          "ratio": 0.36
         },
         "momentum_accelerating": true
       },
       "XLU": {
         "ticker": "XLU",
-        "ret_1w": 2.37,
-        "ret_1m": 1.98,
-        "ret_3m": 4.24,
-        "ret_6m": -1.86,
-        "rs_1w": -2.76,
-        "rs_1m": 7.76,
-        "rs_3m": 9.47,
-        "price": 43.7,
+        "ret_1w": 0.64,
+        "ret_1m": 0.87,
+        "ret_3m": 3.62,
+        "ret_6m": 2.89,
+        "rs_1w": 2.79,
+        "rs_1m": 4.79,
+        "rs_3m": 8.53,
+        "price": 44.17,
         "high_6m": 45.95,
         "low_6m": 39.25,
-        "pct_from_high": -4.9,
+        "pct_from_high": -3.87,
         "volume": {
-          "avg_20d": 24451172.0,
-          "latest": 3353067.0,
-          "ratio": 0.14
+          "avg_20d": 20749844.0,
+          "latest": 4408978.0,
+          "ratio": 0.21
         },
         "momentum_accelerating": false
       },
       "XLRE": {
         "ticker": "XLRE",
-        "ret_1w": 3.8,
-        "ret_1m": 3.85,
-        "ret_3m": 0.75,
-        "ret_6m": 0.45,
-        "rs_1w": -1.33,
-        "rs_1m": 9.63,
-        "rs_3m": 5.98,
-        "price": 44.07,
+        "ret_1w": 2.1,
+        "ret_1m": -0.37,
+        "ret_3m": 3.32,
+        "ret_6m": 2.75,
+        "rs_1w": 4.25,
+        "rs_1m": 3.55,
+        "rs_3m": 8.23,
+        "price": 44.47,
         "high_6m": 45.63,
         "low_6m": 40.57,
-        "pct_from_high": -3.42,
+        "pct_from_high": -2.54,
         "volume": {
-          "avg_20d": 7668143.0,
-          "latest": 2032787.0,
-          "ratio": 0.27
+          "avg_20d": 6983466.0,
+          "latest": 2108825.0,
+          "ratio": 0.3
         },
-        "momentum_accelerating": true
+        "momentum_accelerating": false
       },
       "XLY": {
         "ticker": "XLY",
-        "ret_1w": 6.37,
-        "ret_1m": 3.61,
-        "ret_3m": 2.82,
-        "ret_6m": -1.17,
-        "rs_1w": 1.24,
-        "rs_1m": 9.39,
-        "rs_3m": 8.05,
-        "price": 119.62,
+        "ret_1w": -2.92,
+        "ret_1m": -2.59,
+        "ret_3m": 5.04,
+        "ret_6m": 2.58,
+        "rs_1w": -0.77,
+        "rs_1m": 1.33,
+        "rs_3m": 9.95,
+        "price": 117.87,
         "high_6m": 122.33,
         "low_6m": 108.52,
-        "pct_from_high": -2.22,
+        "pct_from_high": -3.65,
         "volume": {
-          "avg_20d": 9466498.0,
-          "latest": 2590259.0,
-          "ratio": 0.27
+          "avg_20d": 8064287.0,
+          "latest": 3097833.0,
+          "ratio": 0.38
         },
-        "momentum_accelerating": true
+        "momentum_accelerating": false
       },
       "XLB": {
         "ticker": "XLB",
-        "ret_1w": 7.28,
-        "ret_1m": 0.15,
-        "ret_3m": -1.12,
-        "ret_6m": 2.18,
-        "rs_1w": 2.15,
-        "rs_1m": 5.93,
-        "rs_3m": 4.11,
-        "price": 51.86,
+        "ret_1w": 0.58,
+        "ret_1m": -1.81,
+        "ret_3m": 1.65,
+        "ret_6m": 4.95,
+        "rs_1w": 2.73,
+        "rs_1m": 2.11,
+        "rs_3m": 6.56,
+        "price": 52.0,
         "high_6m": 53.9,
         "low_6m": 48.34,
-        "pct_from_high": -3.78,
+        "pct_from_high": -3.53,
         "volume": {
-          "avg_20d": 12685597.0,
-          "latest": 3908635.0,
-          "ratio": 0.31
+          "avg_20d": 10812684.0,
+          "latest": 3597776.0,
+          "ratio": 0.33
         },
-        "momentum_accelerating": true
+        "momentum_accelerating": false
       },
       "XLC": {
         "ticker": "XLC",
-        "ret_1w": 7.3,
-        "ret_1m": 3.62,
-        "ret_3m": -3.39,
-        "ret_6m": -7.14,
-        "rs_1w": 2.17,
-        "rs_1m": 9.4,
-        "rs_3m": 1.84,
-        "price": 107.33,
-        "high_6m": 115.99,
+        "ret_1w": -0.52,
+        "ret_1m": 2.75,
+        "ret_3m": -0.14,
+        "ret_6m": -0.12,
+        "rs_1w": 1.63,
+        "rs_1m": 6.67,
+        "rs_3m": 4.77,
+        "price": 110.31,
+        "high_6m": 114.75,
         "low_6m": 99.9,
-        "pct_from_high": -7.47,
+        "pct_from_high": -3.87,
         "volume": {
-          "avg_20d": 7837610.0,
-          "latest": 960928.0,
-          "ratio": 0.12
+          "avg_20d": 6126732.0,
+          "latest": 2288832.0,
+          "ratio": 0.37
         },
         "momentum_accelerating": true
       },
       "ARKK": {
         "ticker": "ARKK",
-        "ret_1w": 7.57,
-        "ret_1m": -18.52,
-        "ret_3m": -19.27,
-        "ret_6m": -11.38,
-        "rs_1w": 2.44,
-        "rs_1m": -12.74,
-        "rs_3m": -14.04,
-        "price": 69.08,
+        "ret_1w": -4.04,
+        "ret_1m": -10.32,
+        "ret_3m": -16.24,
+        "ret_6m": -6.66,
+        "rs_1w": -1.89,
+        "rs_1m": -6.4,
+        "rs_3m": -11.33,
+        "price": 70.83,
         "high_6m": 92.78,
         "low_6m": 64.22,
-        "pct_from_high": -25.54,
+        "pct_from_high": -23.66,
         "volume": {
-          "avg_20d": 7002413.0,
-          "latest": 889710.0,
-          "ratio": 0.13
+          "avg_20d": 6258287.0,
+          "latest": 1070648.0,
+          "ratio": 0.17
         },
         "momentum_accelerating": true
       },
       "BOTZ": {
         "ticker": "BOTZ",
-        "ret_1w": 9.91,
-        "ret_1m": -10.24,
-        "ret_3m": -16.27,
-        "ret_6m": -24.97,
-        "rs_1w": 4.78,
-        "rs_1m": -4.46,
-        "rs_3m": -11.04,
-        "price": 30.05,
-        "high_6m": 40.62,
+        "ret_1w": -4.43,
+        "ret_1m": -6.29,
+        "ret_3m": -15.08,
+        "ret_6m": -22.0,
+        "rs_1w": -2.28,
+        "rs_1m": -2.37,
+        "rs_3m": -10.17,
+        "price": 29.88,
+        "high_6m": 38.35,
         "low_6m": 27.34,
-        "pct_from_high": -26.02,
+        "pct_from_high": -22.09,
         "volume": {
-          "avg_20d": 1019026.0,
-          "latest": 173805.0,
-          "ratio": 0.17
+          "avg_20d": 1189746.0,
+          "latest": 236426.0,
+          "ratio": 0.2
         },
         "momentum_accelerating": true
       },
       "ICLN": {
         "ticker": "ICLN",
-        "ret_1w": 6.21,
-        "ret_1m": -7.31,
-        "ret_3m": -15.03,
-        "ret_6m": -36.33,
-        "rs_1w": 1.08,
-        "rs_1m": -1.53,
-        "rs_3m": -9.8,
-        "price": 14.7,
-        "high_6m": 23.69,
+        "ret_1w": -3.41,
+        "ret_1m": -10.51,
+        "ret_3m": -17.46,
+        "ret_6m": -29.02,
+        "rs_1w": -1.26,
+        "rs_1m": -6.59,
+        "rs_3m": -12.55,
+        "price": 14.86,
+        "high_6m": 21.63,
         "low_6m": 13.84,
-        "pct_from_high": -37.95,
+        "pct_from_high": -31.3,
         "volume": {
-          "avg_20d": 6099301.0,
-          "latest": 669730.0,
-          "ratio": 0.11
+          "avg_20d": 4362511.0,
+          "latest": 740122.0,
+          "ratio": 0.17
         },
         "momentum_accelerating": true
       },
       "ITA": {
         "ticker": "ITA",
-        "ret_1w": 5.47,
-        "ret_1m": 1.53,
-        "ret_3m": -8.21,
-        "ret_6m": -8.99,
-        "rs_1w": 0.34,
-        "rs_1m": 7.31,
-        "rs_3m": -2.98,
-        "price": 69.79,
+        "ret_1w": 0.28,
+        "ret_1m": 0.92,
+        "ret_3m": -1.01,
+        "ret_6m": -4.34,
+        "rs_1w": 2.43,
+        "rs_1m": 4.84,
+        "rs_3m": 3.9,
+        "price": 72.33,
         "high_6m": 84.31,
         "low_6m": 66.17,
-        "pct_from_high": -17.22,
+        "pct_from_high": -14.21,
         "volume": {
-          "avg_20d": 2525173.0,
-          "latest": 216988.0,
-          "ratio": 0.09
+          "avg_20d": 1949434.0,
+          "latest": 291690.0,
+          "ratio": 0.15
         },
         "momentum_accelerating": true
       },
       "NLR": {
         "ticker": "NLR",
-        "ret_1w": 4.96,
-        "ret_1m": -15.48,
-        "ret_3m": -32.14,
-        "ret_6m": -39.46,
-        "rs_1w": -0.17,
-        "rs_1m": -9.7,
-        "rs_3m": -26.91,
-        "price": 80.23,
-        "high_6m": 138.17,
+        "ret_1w": -3.17,
+        "ret_1m": -13.75,
+        "ret_3m": -33.66,
+        "ret_6m": -33.8,
+        "rs_1w": -1.02,
+        "rs_1m": -9.83,
+        "rs_3m": -28.75,
+        "price": 81.57,
+        "high_6m": 126.94,
         "low_6m": 76.44,
-        "pct_from_high": -41.93,
+        "pct_from_high": -35.74,
         "volume": {
-          "avg_20d": 587669.0,
-          "latest": 91379.0,
-          "ratio": 0.16
+          "avg_20d": 529172.0,
+          "latest": 71732.0,
+          "ratio": 0.14
         },
         "momentum_accelerating": true
       },
       "XBI": {
         "ticker": "XBI",
-        "ret_1w": 12.0,
-        "ret_1m": 1.39,
-        "ret_3m": -3.38,
-        "ret_6m": 16.89,
-        "rs_1w": 6.87,
-        "rs_1m": 7.17,
-        "rs_3m": 1.85,
-        "price": 157.0,
+        "ret_1w": 0.75,
+        "ret_1m": 2.96,
+        "ret_3m": 1.36,
+        "ret_6m": 25.92,
+        "rs_1w": 2.9,
+        "rs_1m": 6.88,
+        "rs_3m": 6.27,
+        "price": 161.55,
         "high_6m": 169.55,
-        "low_6m": 127.63,
-        "pct_from_high": -7.4,
+        "low_6m": 128.3,
+        "pct_from_high": -4.72,
         "volume": {
-          "avg_20d": 9226414.0,
-          "latest": 1674732.0,
-          "ratio": 0.18
+          "avg_20d": 8208675.0,
+          "latest": 2077200.0,
+          "ratio": 0.25
         },
         "momentum_accelerating": true
       }
@@ -448,9 +652,7 @@
           "news_flow"
         ],
         "agreements": [],
-        "conflicts": [
-          "Price momentum is negative but news flow is positive \u2014 divergence"
-        ]
+        "conflicts": []
       },
       "XLF": {
         "level": "low",
@@ -468,9 +670,7 @@
           "price_momentum",
           "news_flow"
         ],
-        "agreements": [
-          "News flow (negative) confirms price direction"
-        ],
+        "agreements": [],
         "conflicts": []
       },
       "XLP": {
@@ -483,22 +683,20 @@
         "conflicts": []
       },
       "XLV": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "price_momentum"
+        ],
+        "agreements": [],
+        "conflicts": []
+      },
+      "XLI": {
         "level": "medium",
         "sources_count": 2,
         "sources": [
           "price_momentum",
           "news_flow"
-        ],
-        "agreements": [],
-        "conflicts": [
-          "Price momentum is positive but news flow is negative \u2014 divergence"
-        ]
-      },
-      "XLI": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "price_momentum"
         ],
         "agreements": [],
         "conflicts": []
@@ -510,9 +708,7 @@
           "price_momentum",
           "news_flow"
         ],
-        "agreements": [
-          "News flow (positive) confirms price direction"
-        ],
+        "agreements": [],
         "conflicts": []
       },
       "XLRE": {
@@ -522,9 +718,7 @@
           "price_momentum",
           "news_flow"
         ],
-        "agreements": [
-          "News flow (positive) confirms price direction"
-        ],
+        "agreements": [],
         "conflicts": []
       },
       "XLY": {
@@ -547,9 +741,7 @@
           "news_flow"
         ],
         "agreements": [],
-        "conflicts": [
-          "Price momentum is positive but news flow is negative \u2014 divergence"
-        ]
+        "conflicts": []
       },
       "XLC": {
         "level": "medium",
@@ -558,7 +750,9 @@
           "price_momentum",
           "news_flow"
         ],
-        "agreements": [],
+        "agreements": [
+          "News flow (positive) confirms price direction"
+        ],
         "conflicts": []
       },
       "ARKK": {
@@ -599,9 +793,7 @@
           "news_flow"
         ],
         "agreements": [],
-        "conflicts": [
-          "Price momentum is positive but news flow is negative \u2014 divergence"
-        ]
+        "conflicts": []
       },
       "NLR": {
         "level": "medium",
@@ -620,17 +812,15 @@
           "price_momentum",
           "news_flow"
         ],
-        "agreements": [
-          "News flow (positive) confirms price direction"
-        ],
+        "agreements": [],
         "conflicts": []
       }
     },
     "spy_returns": {
-      "1w": 5.13,
-      "1m": -5.78,
-      "3m": -5.23,
-      "6m": -2.88
+      "1w": -2.15,
+      "1m": -3.92,
+      "3m": -4.91,
+      "6m": -1.67
     },
     "sector_etfs": {
       "XLK": "Technology",
@@ -655,99 +845,92 @@
     },
     "sector_news_map": {
       "XLK": [
-        "Stocks surge as Jensen Huang's reinstatement at Nvidia sparks stunning rally",
-        "Nvidia reinstates Jensen Huang as CEO and president",
-        "Wall Street stages a comeback after 7 straight days of losses",
-        "Asia\u2019s stock markets dive as doubts to swirl over AI boom",
-        "Nvidia stock cools after Huang\u2019s return-driven surge"
+        "Trump joins TSMC groundbreaking for Arizona chip campus",
+        "Wall Street mixed as Nvidia sinks nearly 8%, AI stocks face fresh selling pressure",
+        "Quant Mutual Fund picks silver in November, points to bottoming out of precious metal prices in Q4 2026: Check details",
+        "US stocks end mixed after senators question Nvidia CEO; bitcoin hits two-year low",
+        "Asian stocks mixed as Nvidia inquiry widens; Japan's Nikkei gains 1.6%"
       ],
       "XLF": [],
       "XLE": [
-        "Oil prices rise after alleged Houthi attack on Saudi refinery",
-        "Is Norway\u2019s Oil Fund a Blessing or a Curse?",
-        "Hormuz oil traffic is down 40 percent: Are Iran\u2019s tanker attacks working?",
-        "Why is Italy angry with Ukraine for striking Russian ships off Libya?",
-        "COP31: What next after UN climate talks collapse"
+        "US oil reserve hits lowest level in more than four decades",
+        "Newcomer joins ranks of oil-producing nations",
+        "Hawaii Imports Fuel to Supplement Its Lone Oil Refinery",
+        "Oil falls as investors weigh mounting supply against Gulf shipping attacks"
       ],
       "XLP": [],
-      "XLV": [
-        "Will the first approved psychedelic become a blockbuster?",
-        "OpenAI says GPT-6 can design proteins. Its own results show why healthcare AI specialists still have an edge.",
-        "Ozempic Vision Loss Litigation Grows as Parker Waichman Files Another Lawsuit - Health Xplore"
+      "XLV": [],
+      "XLI": [
+        "Tungsten Supply Squeeze Raises Alarm on Wall Street as Prices Soar"
       ],
-      "XLI": [],
       "XLU": [
-        "America is building just 10% of the power lines it needs, experts warn",
-        "The world doesn\u2019t need solar or wind \u2014 it needs solar and wind",
-        "FCC greenlights SpaceX's million-strong orbital data center constellation",
-        "How BESS Solutions Support Energy Storage and Power Flexibility",
-        "A \u2018mismatch in timing\u2019: Data center power demand is growing 19% a year. The grid is growing 2%"
+        "New Human Rights Complaint Targets OpenAI\u2019s Emissions",
+        "OpenAI slapped with a human rights complaint over its climate pollution",
+        "Europe's bit barn builders face six-year wait for grid connections",
+        "NJ Gov. Sherrill warns utilities to keep rates stable, stops short of another freeze",
+        "Trump signs law making data centers pay their own grid costs"
       ],
       "XLRE": [
-        "Want to bet on banks, realty, growth stocks? Motilal Oswal launches 5 ETFs"
+        "Commercial Observer\u2019s Breakthrough Awards Mark Achievements Across the Industry"
       ],
       "XLY": [
-        "Why these 6 stocks are winning from the AI rout",
-        "The challenges of the fashion industry",
-        "Top economist on the \u2018psychological tax\u2019 you pay at the grocery store: It\u2019s \u2018on steroids\u2019 compared with the Great Recession",
-        "10 Threats America Will Meet Before 2026 Ends, and the Quiet Arithmetic Behind Every One of Them",
-        "Western Brands Need a New China Playbook"
+        "NRF sticks to holiday forecast even after record Black Friday",
+        "Dead cat bounce or margin masterclass? Inside Temple & Webster's 30% monthly surge",
+        "Delivery Is Becoming a Sales Driver for Dollar\u00a0General"
       ],
       "XLB": [
-        "Congo Halts Cobalt Exports as Price Decline Continues, Regulator Says",
-        "New NFO alert! Bandhan Nifty Commodities Index Fund\u2014See full offer period, minimum investment amount, other details",
-        "War Reveals a Global Food System Dependent on Fossil Fuels",
-        "Nikkei Plunges 1,633 Points on Wednesday as AI Stocks Tumble",
-        "ASX 200 Climbs 0.8% To Close At 8,763.8 As Miners And Energy Stocks Lead Rebound After Wall Street Recovers"
+        "Tungsten Supply Squeeze Raises Alarm on Wall Street as Prices Soar"
       ],
       "XLC": [
-        "Smart devices redefining music entertainment",
-        "Tinubu, Mbah, celebs mourn legendary actor Pete Edochie",
-        "Unataka viti hutakalia: Netizens react as State House seeks additional Ksh8.4B for furniture, renovations"
+        "A great new app for saving almost anything",
+        "New Spotify feature sends music lovers searching for their taste 'twins'",
+        "Systems Are Failing Faster \u2014 Why Preparedness Beats Panic",
+        "43 Best tech gifts of 2026 for lifters, gamers, grandparents, and the dad who ignores his tire light"
       ],
       "ITA": [
-        "As Pentagon blasts Canada's defence spending, Carney says Trump hasn't raised concerns",
-        "Canada's air force charts a potential future without the Gripen in 'Project Arrow'",
-        "Nvidia chip scandal: How Alice Huang's $270 million network is linked to China's military"
+        "Germany to launch multibillion-euro space weapons programme",
+        "The week that was in international affairs: Spain takes a Right-turn, Nato debates downing Russian missiles",
+        "Athens Economy Forum: The economy, investment and the defence of Greece and Europe at the Athens conference"
       ],
       "NLR": [
-        "Russian strikes on Ukraine cause power outages in five regions",
-        "Iran rations electricity: How deeply are US sanctions, blockade biting?",
-        "NASA Seeks Partners to Design First Nuclear Reactor for the Moon",
-        "Teams Lock in Mission Architecture for NASA\u2019s SR-1 Freedom",
-        "Team cracks mystery of why radiation causes electronics to fail"
+        "The Energy Department Wants to Fund the Most Out There New Ideas for Power It Can Find",
+        "Stabilizing Z-Pinch Nuclear Fusion With Sheared Flow",
+        "Nuclear power, clean energy and endangered species are all affected by the BAAJA bill\u2014here\u2019s what to know",
+        "Does Living Near A Nuclear Plant Have An Effect On Health? Scientists Can't Agree",
+        "Italy\u2019s nuclear comeback takes shape with 2035 as the target"
       ],
       "ICLN": [
-        "Will Siri AI threaten Apple\u2019s environmental target, given Google and Meta admissions?",
-        "The world doesn\u2019t need solar or wind \u2014 it needs solar and wind",
-        "Trump\u2019s wind energy paradox: How legislation he champions could force project approvals",
-        "COP 31 Plants A Big Wet Kiss On Failed Carbon Capture Technology",
-        "The Climate Left Can\u2019t Defend Its Own Agenda. Conservatives Haven\u2019t Made Them Try"
+        "Warren Buffett believed in climate change \u2014 and profited from its causes",
+        "Solar Power Boom Hits Deep Red State, Even Before BAAJA",
+        "Controversial Permitting Reform Bill Becomes U.S. Law",
+        "Data centre surge could add hundreds to electricity bills, report finds",
+        "Congress passes energy permitting reform and it\u2019s (probably?) a good thing"
       ],
       "XBI": [
-        "Merck Says Experimental Sac-TMT Extended Survival in Advanced Stomach and Esophageal Cancer",
-        "Promega's OncoMate Test Wins FDA Approval to Identify Solid Tumor Patients Eligible for Keytruda",
-        "Experimental TriPRIL CAR-T Cut Myeloma Signs in 12 of 15 Patients in Trial Where 9 Had Prior CAR-T"
+        "Venrock Partners: UnitedHealth hits an all-time high, and 9 more healthcare predictions for 2027",
+        "EXCLUSIVE: FDA Rejected Moderna\u2019s Vaccine Application. Then Blackstone Called The White House",
+        "Biotech CEO Self-Tests a Pain Pill That AI Devised",
+        "Insiders: FDA rejected Moderna\u2019s vaccine application, then investor group called White House"
       ]
     },
     "headlines": [
-      "Top 10 things to watch in the stock market on Black Friday",
-      "Airline Norse Atlantic's Norwegian operating unit declares bankruptcy - Reuters",
-      "It\u2019s not just you: Durable goods are getting less reliable, from sputtering cars to glitching smart TVs",
-      "Trump and NATO chief urge Russia to avoid actions that widen Ukraine war - Reuters",
-      "Inflation has shoppers hunting for value. That bodes well for Black Friday",
-      "Norse Atlantic files for bankruptcy, halts flights as Iran war jolts airlines - Reuters",
-      "EXCLUSIVE: US pushed Venezuela, Iraq to consider leaving OPEC, sources say - Reuters",
-      "Erdogan completes Turkey's ratification of Mecca defence pact - Reuters",
-      "Iran warns on Gulf military presence as South Korea readies expanded naval role - Reuters",
-      "Australia sanctions alleged Iranian agents suspected of directing antisemitic attacks - Reuters",
-      "Shares find footing after bruising month, dollar set for third monthly gain - Reuters",
-      "Oil on track to snap three-week losing streak over supply fears - Reuters",
-      "Trump says Putin can come to G20 if he wants - Reuters",
-      "Trump says Wednesday's market had him briefly 'concerned' before stocks recovered - Reuters",
-      "Final New Zealand election vote count to confirm parliament make up - Reuters"
+      "Tesla, SpaceX suddenly end mega-merger talks over valuation deadlock - Reuters",
+      "New York Times to acquire film review platform Letterboxd",
+      "We're cutting our position in this embattled stock by more than a third",
+      "Our top 10 things to watch in the stock market Monday",
+      "French billionaire Bollore slapped as he arrives at corruption trial - Reuters",
+      "Accenture fires Americas CEO over undisclosed employee relationship - Reuters",
+      "Russia's Tatneft the latest to limit fuel sales after Ukrainian refinery attacks - Reuters",
+      "In London, Zelenskiy says Russia wants to destroy UK's financial centre - Reuters",
+      "Greece and Bahrain announce UN \"group of friends\" for freedom of navigation - Reuters",
+      "India's SpiceJet auditor quits, citing persistent lack of information - Reuters",
+      "Bodies of foreigners killed in Barrick mine attack in Pakistan flown to Karachi - Reuters",
+      "Oil rises as tanker attacks add to supply concerns - Reuters",
+      "Jobs report may resurface Fed debate over health of US labor market but won't stop rate hike - Reuters",
+      "Wall Street's 23-hour trading era ramps up pressure on rivals - Reuters",
+      "Israel's Eisenkot seeks to expand support after announcing new government - Reuters"
     ],
-    "as_of": "2026-11-27 15:40 UTC"
+    "as_of": "2026-12-07 15:43 UTC"
   },
-  "generated_at": "2026-11-27T15:40:42.146619"
+  "generated_at": "2026-12-07T15:43:37.463482"
 }
