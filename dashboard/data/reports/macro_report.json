@@ -3,25 +3,23 @@
   "interest_rate_direction": "rising",
   "inflation_trend": "rising",
   "favoured_themes": [
-    "Short-duration US Treasuries and cash-equivalents, given the inverted 10Y-2Y curve at 0.22% and 2Y yield of 4.79%",
-    "Quality defensive equities with strong balance sheets, as VIX at 23.26 is elevated but not at panic levels",
-    "USD-denominated assets, since DXY at 104.73 is strengthening versus one month ago",
-    "Energy exposure, with Brent crude at $93 amid rising Iran attacks"
+    "Short-duration fixed income and cash-like instruments, given the 2Y yield of 4.79% sits well above the 3.88% Fed Funds Rate",
+    "Energy and oil-linked exposure, with Brent at $93 per the headline and rising Iran-related attacks",
+    "Defensive quality equities with pricing power, given CPI rising from 336.3 to 337.48 and GDP growth of 1.51% quarter-on-quarter"
   ],
   "avoid_themes": [
-    "Long-duration government bonds, with TLT down 1.62% over one month as long yields rose (10Y at 5.01%)",
-    "High-yield credit, with HYG down 1.74% over one month",
-    "Speculative crypto assets, with Bitcoin reported at 2024 lows on ETF outflows and Fed hike fears",
-    "Rate-sensitive growth and small-cap equities, given a 3.88% Fed Funds rate and rising long-end yields"
+    "Long-duration government bonds, with TLT down 1.46% over one month as the 10Y yield sits at 5.01%",
+    "High-yield credit, with HYG down 1.72% over one month",
+    "Rate-sensitive growth and unprofitable equities, exposed to a rising-rate path and a strengthening dollar (DXY 104.88)"
   ],
   "geopolitical_risks": [
-    "US government shutdown risk: the House and Senate are split on keeping federal agencies funded, which may increase Treasury and dollar volatility and weigh on risk assets if a shutdown occurs",
-    "Iran conflict and oil supply: rising Iran attacks have Brent at $93, and the US removing 8 Iran-linked tankers from sanctions is a conflicting signal; a re-escalation would lift energy prices and inflation expectations, while de-escalation would ease them",
-    "Tech governance scrutiny: a senator's 'pay-to-play' criticism of the Nvidia donation and the Megaspeed review add regulatory and headline risk to large-cap AI names",
-    "Emerging-market rate tightening: RBI signalling further hikes (possibly +50 bps to 6.50%) may pressure Indian equities and EM currencies, while supporting EM bank stocks as Jefferies favours banks and large-caps",
-    "Middle East and West Bank instability: settler attacks on workers and regional tensions add tail risk to oil and risk sentiment"
+    "Iran sanctions and rising Iran-linked attacks: US sanctions on shipping networks alleged to carry Iranian oil, and Brent at $93, risk a further oil price spike that feeds inflation and pressures rate-sensitive assets",
+    "Middle East escalation: reported attacks on civilian and industrial sites, including the Barrick Pakistan mine attack, add supply-chain and commodity risk for miners and risk-off flows",
+    "Central bank tightening outside the US: UBS expects a Bank of England hike in December, which may tighten global financial conditions and weigh on risk assets",
+    "US-China sanctions friction: reports of Chinese machinery installed at a sanctioned Iranian aerospace factory raise the risk of further sanctions, affecting multinationals and supply chains with China exposure",
+    "West Bank tensions: reported Israeli settler targeting of Palestinian workers could disrupt regional labour and add to geopolitical risk premia"
   ],
-  "macro_summary": "The macro picture is mixed but leans defensive. FRED data shows the 10Y-2Y yield curve inverted at 0.22%, CPI rising to 337.48 from 336.3, and the dollar strengthening, which supports a RISK-OFF read, and the news flow (shutdown risk, Iran tensions, Brent at $93) agrees. However, yfinance market signals are NEUTRAL: VIX at 23.26 is elevated but well below panic levels, and GDP grew 1.51% quarter on quarter. This conflict between the hard-data and market-price signals is the main reason confidence is limited, and the regime call should be treated as tentative.",
+  "macro_summary": "The 2Y yield of 4.79% sits 91bp above the 3.88% Fed Funds Rate, pointing to hikes priced in, while the 10Y at 5.01% gives a 0.22% 10Y-2Y spread that is positive and therefore not inverted, despite the data label suggesting otherwise. CPI rose from 336.3 to 337.48 and oil near $93 supports a rising inflation trend, while FRED signals RISK-OFF and newsapi_finnhub signals RISK-OFF, but yfinance_market signals NEUTRAL, with VIX at 22.72 below the 25 elevated-fear threshold. Credit and bond signals (HYG -1.72%, TLT -1.46%, DXY strengthening) lean risk-off, which partly supports the FRED and news reads, but the VIX reading does not confirm a fear regime. Several headlines appear stale or inconsistent with the 2026-12-08 data date (e.g., references to 2024 BTC lows and a December 7 oil report), so they were weighted lightly.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -31,15 +29,17 @@
       "newsapi_finnhub"
     ],
     "agreements": [
-      "FRED and newsapi_finnhub both signal RISK-OFF"
+      "FRED and newsapi_finnhub both signal RISK-OFF",
+      "Rising rate and inflation direction is consistent across FRED data (CPI trend, 2Y above Fed Funds) and bond market moves (TLT and HYG both down over one month)"
     ],
     "conflicts": [
       "FRED signals RISK-OFF but yfinance_market signals NEUTRAL",
-      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL"
+      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL",
+      "VIX at 22.72 is below the 25 elevated-fear threshold, which does not confirm the RISK-OFF readings from FRED and news"
     ],
-    "confidence_note": "Two of three sources lean RISK-OFF, but the market-price signal from yfinance is NEUTRAL and the fund has no closed-trade track record, so downstream agents should size positions conservatively and treat the regime as tentative."
+    "confidence_note": "Two of three sources lean RISK-OFF but yfinance_market is NEUTRAL and VIX is not elevated, so downstream agents should treat the regime call as tentative and size positions conservatively."
   },
-  "confidence": 55,
+  "confidence": 45,
   "raw_data": {
     "fed_funds_rate": 3.88,
     "us_10y_yield": 5.01,
@@ -52,40 +52,43 @@
     "gdp_latest": 33056.2,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.51,
-    "dxy_current": 104.73,
+    "dxy_current": 104.88,
     "dxy_1m_ago": 101.65,
     "dxy_trend": "strengthening",
-    "vix": 23.26,
-    "tlt_1m_change_pct": -1.62,
-    "hyg_1m_change_pct": -1.74,
+    "vix": 22.72,
+    "tlt_1m_change_pct": -1.46,
+    "hyg_1m_change_pct": -1.72,
     "macro_headlines": [
-      "As shutdown approaches, US House and Senate split over how to keep federal agencies afloat - Reuters",
-      "Israel's Eisenkot seeks to expand support after announcing new government - Reuters",
-      "US removes 8 Iran-linked tankers from sanctions list, appearing to clear the way for scrapping - Reuters",
-      "New York City teens charged with murder on subway, China protests killing - Reuters",
-      "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review - Reuters",
-      "US senator blasts Nvidia donation for Trump ballroom as 'pay-to-play scheme' - Reuters",
-      "Hemp, Iran War, food stamps: what is in play as Congress weighs 'mega bill' to avert shutdown - Reuters",
-      "Jury finds MLB pitcher Emmanuel Clase guilty of rigging bets - Reuters",
-      "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds - Reuters",
-      "French billionaire Bollore slapped on entering court as corruption trial begins - Reuters"
+      "We're taking more profits in one of the market's biggest winners this year",
+      "How automating retirement savings can help you stay on track: It's like a 'cheat code,' says CFP",
+      "US sanctions shipping network it says transported oil for Iran - Reuters",
+      "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+      "EXCLUSIVE Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions, sources say - Reuters",
+      "PODCAST: The Musk merger is off - Reuters",
+      "It was like 'doomsday': Survivors recount deadly attack on Barrick's Pakistan mine - Reuters",
+      "Jim Cramer's Top 10 things to watch in the stock market Tuesday",
+      "Amazon signs content creator Kai Cenat to multiyear deal spanning Twitch and Prime Video",
+      "KKR's Eric Mogelof: The Blue Wave won't stop the rising tide of alts"
     ],
     "geopolitical_headlines": [
+      "The Fed is poised to raise rates again. The bigger question is how high they'll go.",
       "Two British men freed after 18 years in Dubai prison",
       "Trump reportedly used TikTok settlement to fund DC arch and ballroom projects",
+      "How To Watch How To Rob A Bank At Home",
       "5 MacBook Charger Alternatives Actually Worth Trying",
       "Oil Price Today (December 7): Brent crude rises to $93 after 2-day fall amid rising Iran attacks. Where are prices headed?",
       "Pro-Palestine marchers rally in Rome amid worries over anti-Semitism law",
-      "Where to invest as RBI signals more rate hikes? Jefferies picks banks and large-caps",
+      "Bank of America Is Raising Its Overdraft Fee 50% in February, and Two Charges in a Day Will Cost $30",
       "Israeli settlers are targeting West Bank workers to cripple civilian life",
-      "5000mAh LISEN Wireless Qi2 15W Ultra Slim MagSafe Power Bank (Ice Grey) $15.30",
-      "RBI's next move: Will repo rate rise another 50 bps to 6.50%?",
-      "20000mAh 65W Cuktech 3-Port Power Bank w/ 3.3' USB-C to USB-C Cable $28 + Free S&H"
+      "Indian firms' ECB fundraising falls 60% to $2.84 billion in October"
     ],
     "central_bank_headlines": [
+      "UBS sees Bank of England raising rates in December as market pressure builds",
+      "Hypocrites on Parade",
+      "Weekly Climate and Energy News Roundup #717",
       "10 Reasons Bitcoin Price Is Going Down: AI Encryption Fears, ETF Exodus and Fed Hikes Drag BTC to 2024 Lows"
     ],
-    "as_of": "2026-12-08 04:46 UTC"
+    "as_of": "2026-12-08 15:31 UTC"
   },
-  "generated_at": "2026-12-08T04:46:33.552187"
+  "generated_at": "2026-12-08T15:31:35.390477"
 }
