@@ -1,25 +1,27 @@
 {
-  "regime": "NEUTRAL",
-  "interest_rate_direction": "stable",
-  "inflation_trend": "stable",
+  "regime": "RISK-OFF",
+  "interest_rate_direction": "rising",
+  "inflation_trend": "rising",
   "favoured_themes": [
-    "Quality large-cap equities with pricing power",
-    "Short-duration fixed income",
-    "Oil and energy supply-disruption beneficiaries",
-    "Domestic US growth with GDP expansion"
+    "Short-duration US Treasuries and cash-equivalents, given the inverted 10Y-2Y curve at 0.22% and 2Y yield of 4.79%",
+    "Quality defensive equities with strong balance sheets, as VIX at 23.26 is elevated but not at panic levels",
+    "USD-denominated assets, since DXY at 104.73 is strengthening versus one month ago",
+    "Energy exposure, with Brent crude at $93 amid rising Iran attacks"
   ],
   "avoid_themes": [
-    "Long-duration government bonds",
-    "High-yield credit",
-    "Rate-sensitive bitcoin and speculative crypto assets"
+    "Long-duration government bonds, with TLT down 1.62% over one month as long yields rose (10Y at 5.01%)",
+    "High-yield credit, with HYG down 1.74% over one month",
+    "Speculative crypto assets, with Bitcoin reported at 2024 lows on ETF outflows and Fed hike fears",
+    "Rate-sensitive growth and small-cap equities, given a 3.88% Fed Funds rate and rising long-end yields"
   ],
   "geopolitical_risks": [
-    "Tanker attacks adding to oil supply concerns (headline: 'Oil rises as tanker attacks add to supply concerns') could sustain elevated energy prices, feeding headline inflation and pressuring rate-sensitive sectors",
-    "Security risk in Pakistan following the Barrick mine attack that killed foreigners may weigh on emerging-market mining and sentiment toward frontier-market assets",
-    "Central bank divergence: RBI signalling further rate hikes (per Jefferies headline) and a strengthening DXY at 104.69 could pressure emerging-market currencies and capital flows",
-    "Israel's new government formation and European policy uncertainty (ECB leadership transition with Lagarde's departure) may add volatility to European equities and the euro"
+    "US government shutdown risk: the House and Senate are split on keeping federal agencies funded, which may increase Treasury and dollar volatility and weigh on risk assets if a shutdown occurs",
+    "Iran conflict and oil supply: rising Iran attacks have Brent at $93, and the US removing 8 Iran-linked tankers from sanctions is a conflicting signal; a re-escalation would lift energy prices and inflation expectations, while de-escalation would ease them",
+    "Tech governance scrutiny: a senator's 'pay-to-play' criticism of the Nvidia donation and the Megaspeed review add regulatory and headline risk to large-cap AI names",
+    "Emerging-market rate tightening: RBI signalling further hikes (possibly +50 bps to 6.50%) may pressure Indian equities and EM currencies, while supporting EM bank stocks as Jefferies favours banks and large-caps",
+    "Middle East and West Bank instability: settler attacks on workers and regional tensions add tail risk to oil and risk sentiment"
   ],
-  "macro_summary": "The 10Y Treasury yield at 5.08% against a Fed Funds Rate of 3.88% signals a steepening long end, while TLT fell 1.88% over one month, indicating upward pressure on long-term rates. GDP grew 1.51% quarter-on-quarter to $33,056.2B, supporting a growth-positive backdrop, but VIX at 23.13 and HYG down 1.59% point to tightening risk appetite. Newsflow from newsapi_finnhub reads RISK-ON, yet FRED and yfinance_market both read NEUTRAL, and the signals conflict: market-based indicators show defensive positioning while headlines are constructive. Missing 2Y yield, yield-curve spread, and CPI data prevent a full inflation and curve assessment, so the regime is classified NEUTRAL with low conviction.",
+  "macro_summary": "The macro picture is mixed but leans defensive. FRED data shows the 10Y-2Y yield curve inverted at 0.22%, CPI rising to 337.48 from 336.3, and the dollar strengthening, which supports a RISK-OFF read, and the news flow (shutdown risk, Iran tensions, Brent at $93) agrees. However, yfinance market signals are NEUTRAL: VIX at 23.26 is elevated but well below panic levels, and GDP grew 1.51% quarter on quarter. This conflict between the hard-data and market-price signals is the main reason confidence is limited, and the regime call should be treated as tentative.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -28,61 +30,62 @@
       "yfinance_market",
       "newsapi_finnhub"
     ],
-    "agreements": [],
-    "conflicts": [
-      "FRED signals NEUTRAL but newsapi_finnhub signals RISK-ON",
-      "newsapi_finnhub signals RISK-ON but yfinance_market signals NEUTRAL"
+    "agreements": [
+      "FRED and newsapi_finnhub both signal RISK-OFF"
     ],
-    "confidence_note": "Three sources produced no agreements and two direct conflicts, with critical CPI and yield-curve data missing, so downstream agents should treat this regime call as low conviction and size positions accordingly."
+    "conflicts": [
+      "FRED signals RISK-OFF but yfinance_market signals NEUTRAL",
+      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL"
+    ],
+    "confidence_note": "Two of three sources lean RISK-OFF, but the market-price signal from yfinance is NEUTRAL and the fund has no closed-trade track record, so downstream agents should size positions conservatively and treat the regime as tentative."
   },
-  "confidence": 40,
+  "confidence": 55,
   "raw_data": {
     "fed_funds_rate": 3.88,
-    "us_10y_yield": 5.08,
-    "us_2y_yield": null,
-    "yield_curve_spread": null,
-    "cpi_latest": null,
-    "cpi_prev": null,
-    "cpi_trend": "unknown",
+    "us_10y_yield": 5.01,
+    "us_2y_yield": 4.79,
+    "yield_curve_spread": 0.22,
+    "cpi_latest": 337.48,
+    "cpi_prev": 336.3,
+    "cpi_trend": "rising",
     "pce_latest": 132.703,
     "gdp_latest": 33056.2,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.51,
-    "dxy_current": 104.69,
+    "dxy_current": 104.73,
     "dxy_1m_ago": 101.65,
     "dxy_trend": "strengthening",
-    "vix": 23.13,
-    "tlt_1m_change_pct": -1.88,
-    "hyg_1m_change_pct": -1.59,
+    "vix": 23.26,
+    "tlt_1m_change_pct": -1.62,
+    "hyg_1m_change_pct": -1.74,
     "macro_headlines": [
-      "New York Times to acquire film review platform Letterboxd",
-      "We're cutting our position in this embattled stock by more than a third",
-      "Our top 10 things to watch in the stock market Monday",
-      "French billionaire Bollore slapped as he arrives at corruption trial - Reuters",
-      "Accenture fires Americas CEO over undisclosed employee relationship - Reuters",
-      "Bodies of foreigners killed in Barrick mine attack in Pakistan flown to Karachi - Reuters",
-      "Oil rises as tanker attacks add to supply concerns - Reuters",
+      "As shutdown approaches, US House and Senate split over how to keep federal agencies afloat - Reuters",
       "Israel's Eisenkot seeks to expand support after announcing new government - Reuters",
-      "German court gives 9-1/2-year sentence in 'White Tiger' online murder case - Reuters",
-      "Eli Lilly's next-generation obesity drug is first to beat Zepbound on weight loss in a direct late-stage trial"
+      "US removes 8 Iran-linked tankers from sanctions list, appearing to clear the way for scrapping - Reuters",
+      "New York City teens charged with murder on subway, China protests killing - Reuters",
+      "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review - Reuters",
+      "US senator blasts Nvidia donation for Trump ballroom as 'pay-to-play scheme' - Reuters",
+      "Hemp, Iran War, food stamps: what is in play as Congress weighs 'mega bill' to avert shutdown - Reuters",
+      "Jury finds MLB pitcher Emmanuel Clase guilty of rigging bets - Reuters",
+      "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds - Reuters",
+      "French billionaire Bollore slapped on entering court as corruption trial begins - Reuters"
     ],
     "geopolitical_headlines": [
-      "Review: BMX's SolidSafe Duo is a Power Bank Tailor-Made for the iPhone Duo",
       "Two British men freed after 18 years in Dubai prison",
-      "Outgoing ECB President Lagarde picked to head World Economic Forum",
-      "RBI partially rolls back forex measures",
-      "Six Telescopes Photograph the Cigar Galaxy: M82 in Different Lights",
+      "Trump reportedly used TikTok settlement to fund DC arch and ballroom projects",
       "5 MacBook Charger Alternatives Actually Worth Trying",
-      "Governor Sanjay Malhotra clarifies RBI's stance on banks' insurance business",
-      "A great new app for saving almost anything",
+      "Oil Price Today (December 7): Brent crude rises to $93 after 2-day fall amid rising Iran attacks. Where are prices headed?",
       "Pro-Palestine marchers rally in Rome amid worries over anti-Semitism law",
-      "Where to invest as RBI signals more rate hikes? Jefferies picks banks and large-caps"
+      "Where to invest as RBI signals more rate hikes? Jefferies picks banks and large-caps",
+      "Israeli settlers are targeting West Bank workers to cripple civilian life",
+      "5000mAh LISEN Wireless Qi2 15W Ultra Slim MagSafe Power Bank (Ice Grey) $15.30",
+      "RBI's next move: Will repo rate rise another 50 bps to 6.50%?",
+      "20000mAh 65W Cuktech 3-Port Power Bank w/ 3.3' USB-C to USB-C Cable $28 + Free S&H"
     ],
     "central_bank_headlines": [
-      "New Zealand economic outlook 2027: Productivity reform key to stronger growth - Cameron Bagrie",
       "10 Reasons Bitcoin Price Is Going Down: AI Encryption Fears, ETF Exodus and Fed Hikes Drag BTC to 2024 Lows"
     ],
-    "as_of": "2026-12-07 15:31 UTC"
+    "as_of": "2026-12-08 04:46 UTC"
   },
-  "generated_at": "2026-12-07T15:31:20.267355"
+  "generated_at": "2026-12-08T04:46:33.552187"
 }
