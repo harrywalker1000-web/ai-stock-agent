@@ -1,27 +1,26 @@
 {
-  "regime": "RISK-OFF",
+  "regime": "NEUTRAL",
   "interest_rate_direction": "rising",
   "inflation_trend": "rising",
   "favoured_themes": [
-    "Energy producers, given Brent at $93 amid rising Iran attacks",
-    "Short-duration and cash-like instruments, given TLT down 1.93% over one month and a 10Y yield of 5.01%",
-    "Defence and security, given the Riyadh missile strike and Houthi threats",
-    "US dollar exposure, given DXY at 104.76 and strengthening over one month"
+    "Short-duration cash and T-bill yield, given Fed Funds at 3.88% and rate-hike expectations",
+    "Gold and central bank accumulation, supported by China adding 19.9 tonnes in November and a 25-month buying streak",
+    "Quality, defensive equities with pricing power in a rising-inflation environment",
+    "Energy exposure as a hedge against Hormuz shipping and Middle East disruption risk"
   ],
   "avoid_themes": [
-    "Long-duration government bonds (TLT -1.93% in one month)",
-    "High-yield credit (HYG -1.68% in one month)",
-    "Rate-sensitive growth and leveraged equities, given Fed hike expectations",
-    "Emerging-market issuers reliant on external dollar debt, given strengthening DXY and Indian firms' ECB fundraising down 60%"
+    "Long-duration government bonds, with TLT down 1.25% over one month as yields stay elevated (10Y at 5.01%)",
+    "High-yield credit, with HYG down 1.5% over one month and spreads under pressure",
+    "Rate-sensitive housing and mortgage-linked names, after November home sales fell nearly 15%",
+    "Dollar-sensitive emerging markets and commodity importers, with DXY at 104.6 and strengthening over the month"
   ],
   "geopolitical_risks": [
-    "Middle East escalation: a missile strike on central Riyadh and Houthi threats to a tower raise the risk of supply disruption, supporting oil and energy volatility and lifting inflation expectations",
-    "Iran sanctions and Chinese machinery installation at a sanctioned Iranian aerospace-linked factory: further US sanctions on oil transport could tighten Iranian supply and increase energy price risk",
-    "US government funding deadline: a House vote to avert a shutdown is pending, and a lapse would add near-term policy uncertainty for Treasuries and risk assets",
-    "Afghanistan-Pakistan strikes (24 killed or wounded): regional instability with limited direct market impact but a possible source of further energy and risk-premium volatility",
-    "Global tightening: UBS expects a Bank of England hike in December, and Fed hike expectations are rising, which could pressure global bond markets and dollar funding conditions"
+    "Houthi attacks on Riyadh landmarks (Kingdom Tower damaged, 13 wounded) raise Gulf instability, which could lift crude prices and feed headline inflation",
+    "Hormuz shipping risk is already visible in oil markets, with a sustained disruption to Gulf transit lanes posing a supply shock that would push inflation higher and pressure equities",
+    "China-linked espionage cases in Australia and the UK, plus the EU moving to cut reliance on Chinese magnets and inverters, point to supply-chain decoupling costs for industrials, autos and electronics",
+    "Israeli coalition changes and settlement policy moves add regional political uncertainty, a secondary risk for Gulf energy sentiment"
   ],
-  "macro_summary": "The FRED data points to RISK-OFF, driven by a 10Y yield of 5.01%, a 10Y-2Y spread of +0.22% (positive, so the curve is not inverted despite the data label), and CPI rising from 336.3 to 337.48 (about +0.35% month on month). News flow is also RISK-OFF, with Fed hike expectations, Brent at $93, and Middle East escalation. The yfinance market signal is NEUTRAL, with VIX at 21.83 (below the 25 elevated-fear threshold), so it does not confirm the risk-off read. Bond and credit weakness (TLT -1.93%, HYG -1.68%) and a stronger dollar support the defensive tilt, but the conflict with the market signal caps conviction.",
+  "macro_summary": "The Fed is reported to be poised to raise rates again, with Fed Funds at 3.88%, the 10Y at 5.01%, and CPI rising from 336.3 to 337.48 (about +0.35% over the period), supporting rising rate and inflation calls. GDP grew 1.51% quarter over quarter, while November home sales fell nearly 15%, a mixed growth picture. Sources conflict: the FRED-derived signal is RISK-OFF, while the yfinance market signal and the NewsAPI/Finnhub headline signal are both NEUTRAL, and VIX at 20.85 sits below the elevated-fear threshold of 25. The 10Y-2Y spread is +0.22%, which is positive and not inverted, so the RISK-OFF FRED reading should be treated cautiously. Given this conflict, NEUTRAL is the most defensible regime call with a defensive tilt.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -31,15 +30,18 @@
       "newsapi_finnhub"
     ],
     "agreements": [
-      "FRED and newsapi_finnhub both signal RISK-OFF"
+      "yfinance_market and newsapi_finnhub both signal NEUTRAL",
+      "Rising inflation (CPI up from 336.3 to 337.48) and elevated rate levels are consistent with a restrictive policy stance across FRED and central bank headlines",
+      "TLT and HYG both declined over one month, indicating weakness in duration and credit"
     ],
     "conflicts": [
       "FRED signals RISK-OFF but yfinance_market signals NEUTRAL",
-      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL"
+      "FRED signals RISK-OFF but newsapi_finnhub signals NEUTRAL",
+      "The 10Y-2Y spread is +0.22% (not inverted), which does not clearly support the FRED RISK-OFF reading"
     ],
-    "confidence_note": "Two of three sources lean RISK-OFF but the market-price source is NEUTRAL, with no closed trade record yet, so downstream agents should treat this regime as low-conviction and size positions accordingly."
+    "confidence_note": "Source signals conflict, with FRED leaning RISK-OFF against two NEUTRAL sources, so downstream agents should treat this regime call as low confidence and size positions conservatively."
   },
-  "confidence": 55,
+  "confidence": 40,
   "raw_data": {
     "fed_funds_rate": 3.88,
     "us_10y_yield": 5.01,
@@ -52,44 +54,46 @@
     "gdp_latest": 33056.2,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.51,
-    "dxy_current": 104.76,
+    "dxy_current": 104.6,
     "dxy_1m_ago": 101.65,
     "dxy_trend": "strengthening",
-    "vix": 21.83,
-    "tlt_1m_change_pct": -1.93,
-    "hyg_1m_change_pct": -1.68,
+    "vix": 20.85,
+    "tlt_1m_change_pct": -1.25,
+    "hyg_1m_change_pct": -1.5,
     "macro_headlines": [
-      "Missile hits central Riyadh after Houthis threaten to attack tower, Reuters witness says - Reuters",
-      "US Senate blocks bid to stop Trump's Saudi nuclear deal - Reuters",
-      "US House tees up Wednesday vote to extend government funding and avert shutdown - Reuters",
-      "Afghanistan says retaliatory strikes on Pakistan intelligence site killed or wounded 24 - Reuters",
-      "GM CEO Mary Barra downplays retirement, says she has no immediate plans to leave",
-      "Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions, sources say - Reuters",
-      "Bessent says Iran's economy is collapsing as fresh sanctions target oil transport - Reuters",
-      "Syrians brave winter cold to celebrate two years since Assad's fall - Reuters",
-      "Why we're raising our J&J price target \u2014 plus, Boeing's latest deliveries",
-      "'Batman' and 'Sin City' comic book writer Frank Miller dies at 69 - Reuters"
+      "Southwest Airlines to build largest airport lounge in the U.S. in Denver",
+      "November home sales plunge nearly 15%, even as prices finally fall",
+      "Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark - Reuters",
+      "Rivian releasing new hands-free, point-to-point driving system to better compete against Tesla",
+      "Jim Cramer's top 10 things to watch in the stock market Wednesday",
+      "UK-Iranian national in court charged with spying on UK Foreign Office staff - Reuters",
+      "EU to target magnets, inverters as first step to cut reliance on China - Reuters",
+      "Oil little changed as US stock builds offset Hormuz shipping risks - Reuters",
+      "Why this investment could be a 'safe harbor'",
+      "Israel's Eisenkot seals coalition deal with Ultra-Orthodox party in major step toward ousting Netanyahu - Reuters"
     ],
     "geopolitical_headlines": [
       "The Fed is poised to raise rates again. The bigger question is how high they'll go.",
-      "Two British men freed after 18 years in Dubai prison",
+      "Australia police arrest accountant accused of spying for China",
+      "Apple Pay Now Available in Pakistan",
       "Ugreen MagFlow Pro Review: A 25W Wireless Charger With Active Cooling",
       "Trump reportedly used TikTok settlement to fund DC arch and ballroom projects",
       "Clever Holiday Gifts for Photographers That Won\u2019t Break the Bank",
       "How To Watch How To Rob A Bank At Home",
-      "Oil Price Today (December 7): Brent crude rises to $93 after 2-day fall amid rising Iran attacks. Where are prices headed?",
-      "Bank of America Is Raising Its Overdraft Fee 50% in February, and Two Charges in a Day Will Cost $30",
-      "Israeli settlers are targeting West Bank workers to cripple civilian life",
-      "Indian firms' ECB fundraising falls 60% to $2.84 billion in October"
+      "Microsoft\u2019s president says deploying AI to crack encryption should be \u2018off limits\u2019",
+      "The Bird That Is Your Life: The Song Sparrow\u2019s Secret to Being Fully Alive",
+      "Israeli government rushes through settlement changes to entrench occupation"
     ],
     "central_bank_headlines": [
       "UBS sees Bank of England raising rates in December as market pressure builds",
       "Hypocrites on Parade",
+      "RBA holds the cash rate at 4.85%. Has the interest rate cycle finally peaked?",
+      "China adds 19.9 tonnes of gold in November, keeps 25-month buying streak: What central bank purchases mean for investors",
+      "Tracking Currency Trends: How to Read and Interpret the GBP/USD Chart",
       "Lyme Disease Is Scary Enough. Then Came the Conspiracy Theories.",
-      "Weekly Climate and Energy News Roundup #717",
-      "10 Reasons Bitcoin Price Is Going Down: AI Encryption Fears, ETF Exodus and Fed Hikes Drag BTC to 2024 Lows"
+      "Weekly Climate and Energy News Roundup #717"
     ],
-    "as_of": "2026-12-09 01:37 UTC"
+    "as_of": "2026-12-09 15:31 UTC"
   },
-  "generated_at": "2026-12-09T01:37:22.766323"
+  "generated_at": "2026-12-09T15:31:11.755740"
 }
