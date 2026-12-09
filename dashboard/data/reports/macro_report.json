@@ -3,23 +3,25 @@
   "interest_rate_direction": "rising",
   "inflation_trend": "rising",
   "favoured_themes": [
-    "Short-duration fixed income and cash-like instruments, given the 2Y yield of 4.79% sits well above the 3.88% Fed Funds Rate",
-    "Energy and oil-linked exposure, with Brent at $93 per the headline and rising Iran-related attacks",
-    "Defensive quality equities with pricing power, given CPI rising from 336.3 to 337.48 and GDP growth of 1.51% quarter-on-quarter"
+    "Energy producers, given Brent at $93 amid rising Iran attacks",
+    "Short-duration and cash-like instruments, given TLT down 1.93% over one month and a 10Y yield of 5.01%",
+    "Defence and security, given the Riyadh missile strike and Houthi threats",
+    "US dollar exposure, given DXY at 104.76 and strengthening over one month"
   ],
   "avoid_themes": [
-    "Long-duration government bonds, with TLT down 1.46% over one month as the 10Y yield sits at 5.01%",
-    "High-yield credit, with HYG down 1.72% over one month",
-    "Rate-sensitive growth and unprofitable equities, exposed to a rising-rate path and a strengthening dollar (DXY 104.88)"
+    "Long-duration government bonds (TLT -1.93% in one month)",
+    "High-yield credit (HYG -1.68% in one month)",
+    "Rate-sensitive growth and leveraged equities, given Fed hike expectations",
+    "Emerging-market issuers reliant on external dollar debt, given strengthening DXY and Indian firms' ECB fundraising down 60%"
   ],
   "geopolitical_risks": [
-    "Iran sanctions and rising Iran-linked attacks: US sanctions on shipping networks alleged to carry Iranian oil, and Brent at $93, risk a further oil price spike that feeds inflation and pressures rate-sensitive assets",
-    "Middle East escalation: reported attacks on civilian and industrial sites, including the Barrick Pakistan mine attack, add supply-chain and commodity risk for miners and risk-off flows",
-    "Central bank tightening outside the US: UBS expects a Bank of England hike in December, which may tighten global financial conditions and weigh on risk assets",
-    "US-China sanctions friction: reports of Chinese machinery installed at a sanctioned Iranian aerospace factory raise the risk of further sanctions, affecting multinationals and supply chains with China exposure",
-    "West Bank tensions: reported Israeli settler targeting of Palestinian workers could disrupt regional labour and add to geopolitical risk premia"
+    "Middle East escalation: a missile strike on central Riyadh and Houthi threats to a tower raise the risk of supply disruption, supporting oil and energy volatility and lifting inflation expectations",
+    "Iran sanctions and Chinese machinery installation at a sanctioned Iranian aerospace-linked factory: further US sanctions on oil transport could tighten Iranian supply and increase energy price risk",
+    "US government funding deadline: a House vote to avert a shutdown is pending, and a lapse would add near-term policy uncertainty for Treasuries and risk assets",
+    "Afghanistan-Pakistan strikes (24 killed or wounded): regional instability with limited direct market impact but a possible source of further energy and risk-premium volatility",
+    "Global tightening: UBS expects a Bank of England hike in December, and Fed hike expectations are rising, which could pressure global bond markets and dollar funding conditions"
   ],
-  "macro_summary": "The 2Y yield of 4.79% sits 91bp above the 3.88% Fed Funds Rate, pointing to hikes priced in, while the 10Y at 5.01% gives a 0.22% 10Y-2Y spread that is positive and therefore not inverted, despite the data label suggesting otherwise. CPI rose from 336.3 to 337.48 and oil near $93 supports a rising inflation trend, while FRED signals RISK-OFF and newsapi_finnhub signals RISK-OFF, but yfinance_market signals NEUTRAL, with VIX at 22.72 below the 25 elevated-fear threshold. Credit and bond signals (HYG -1.72%, TLT -1.46%, DXY strengthening) lean risk-off, which partly supports the FRED and news reads, but the VIX reading does not confirm a fear regime. Several headlines appear stale or inconsistent with the 2026-12-08 data date (e.g., references to 2024 BTC lows and a December 7 oil report), so they were weighted lightly.",
+  "macro_summary": "The FRED data points to RISK-OFF, driven by a 10Y yield of 5.01%, a 10Y-2Y spread of +0.22% (positive, so the curve is not inverted despite the data label), and CPI rising from 336.3 to 337.48 (about +0.35% month on month). News flow is also RISK-OFF, with Fed hike expectations, Brent at $93, and Middle East escalation. The yfinance market signal is NEUTRAL, with VIX at 21.83 (below the 25 elevated-fear threshold), so it does not confirm the risk-off read. Bond and credit weakness (TLT -1.93%, HYG -1.68%) and a stronger dollar support the defensive tilt, but the conflict with the market signal caps conviction.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -29,17 +31,15 @@
       "newsapi_finnhub"
     ],
     "agreements": [
-      "FRED and newsapi_finnhub both signal RISK-OFF",
-      "Rising rate and inflation direction is consistent across FRED data (CPI trend, 2Y above Fed Funds) and bond market moves (TLT and HYG both down over one month)"
+      "FRED and newsapi_finnhub both signal RISK-OFF"
     ],
     "conflicts": [
       "FRED signals RISK-OFF but yfinance_market signals NEUTRAL",
-      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL",
-      "VIX at 22.72 is below the 25 elevated-fear threshold, which does not confirm the RISK-OFF readings from FRED and news"
+      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL"
     ],
-    "confidence_note": "Two of three sources lean RISK-OFF but yfinance_market is NEUTRAL and VIX is not elevated, so downstream agents should treat the regime call as tentative and size positions conservatively."
+    "confidence_note": "Two of three sources lean RISK-OFF but the market-price source is NEUTRAL, with no closed trade record yet, so downstream agents should treat this regime as low-conviction and size positions accordingly."
   },
-  "confidence": 45,
+  "confidence": 55,
   "raw_data": {
     "fed_funds_rate": 3.88,
     "us_10y_yield": 5.01,
@@ -52,32 +52,32 @@
     "gdp_latest": 33056.2,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.51,
-    "dxy_current": 104.88,
+    "dxy_current": 104.76,
     "dxy_1m_ago": 101.65,
     "dxy_trend": "strengthening",
-    "vix": 22.72,
-    "tlt_1m_change_pct": -1.46,
-    "hyg_1m_change_pct": -1.72,
+    "vix": 21.83,
+    "tlt_1m_change_pct": -1.93,
+    "hyg_1m_change_pct": -1.68,
     "macro_headlines": [
-      "We're taking more profits in one of the market's biggest winners this year",
-      "How automating retirement savings can help you stay on track: It's like a 'cheat code,' says CFP",
-      "US sanctions shipping network it says transported oil for Iran - Reuters",
-      "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
-      "EXCLUSIVE Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions, sources say - Reuters",
-      "PODCAST: The Musk merger is off - Reuters",
-      "It was like 'doomsday': Survivors recount deadly attack on Barrick's Pakistan mine - Reuters",
-      "Jim Cramer's Top 10 things to watch in the stock market Tuesday",
-      "Amazon signs content creator Kai Cenat to multiyear deal spanning Twitch and Prime Video",
-      "KKR's Eric Mogelof: The Blue Wave won't stop the rising tide of alts"
+      "Missile hits central Riyadh after Houthis threaten to attack tower, Reuters witness says - Reuters",
+      "US Senate blocks bid to stop Trump's Saudi nuclear deal - Reuters",
+      "US House tees up Wednesday vote to extend government funding and avert shutdown - Reuters",
+      "Afghanistan says retaliatory strikes on Pakistan intelligence site killed or wounded 24 - Reuters",
+      "GM CEO Mary Barra downplays retirement, says she has no immediate plans to leave",
+      "Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions, sources say - Reuters",
+      "Bessent says Iran's economy is collapsing as fresh sanctions target oil transport - Reuters",
+      "Syrians brave winter cold to celebrate two years since Assad's fall - Reuters",
+      "Why we're raising our J&J price target \u2014 plus, Boeing's latest deliveries",
+      "'Batman' and 'Sin City' comic book writer Frank Miller dies at 69 - Reuters"
     ],
     "geopolitical_headlines": [
       "The Fed is poised to raise rates again. The bigger question is how high they'll go.",
       "Two British men freed after 18 years in Dubai prison",
+      "Ugreen MagFlow Pro Review: A 25W Wireless Charger With Active Cooling",
       "Trump reportedly used TikTok settlement to fund DC arch and ballroom projects",
+      "Clever Holiday Gifts for Photographers That Won\u2019t Break the Bank",
       "How To Watch How To Rob A Bank At Home",
-      "5 MacBook Charger Alternatives Actually Worth Trying",
       "Oil Price Today (December 7): Brent crude rises to $93 after 2-day fall amid rising Iran attacks. Where are prices headed?",
-      "Pro-Palestine marchers rally in Rome amid worries over anti-Semitism law",
       "Bank of America Is Raising Its Overdraft Fee 50% in February, and Two Charges in a Day Will Cost $30",
       "Israeli settlers are targeting West Bank workers to cripple civilian life",
       "Indian firms' ECB fundraising falls 60% to $2.84 billion in October"
@@ -85,10 +85,11 @@
     "central_bank_headlines": [
       "UBS sees Bank of England raising rates in December as market pressure builds",
       "Hypocrites on Parade",
+      "Lyme Disease Is Scary Enough. Then Came the Conspiracy Theories.",
       "Weekly Climate and Energy News Roundup #717",
       "10 Reasons Bitcoin Price Is Going Down: AI Encryption Fears, ETF Exodus and Fed Hikes Drag BTC to 2024 Lows"
     ],
-    "as_of": "2026-12-08 15:31 UTC"
+    "as_of": "2026-12-09 01:37 UTC"
   },
-  "generated_at": "2026-12-08T15:31:35.390477"
+  "generated_at": "2026-12-09T01:37:22.766323"
 }
