@@ -1,26 +1,27 @@
 {
-  "regime": "NEUTRAL",
+  "regime": "RISK-OFF",
   "interest_rate_direction": "rising",
   "inflation_trend": "rising",
   "favoured_themes": [
-    "Short-duration cash and T-bill yield, given Fed Funds at 3.88% and rate-hike expectations",
-    "Gold and central bank accumulation, supported by China adding 19.9 tonnes in November and a 25-month buying streak",
-    "Quality, defensive equities with pricing power in a rising-inflation environment",
-    "Energy exposure as a hedge against Hormuz shipping and Middle East disruption risk"
+    "Gold and precious metals, supported by China's 25-month central bank buying streak (19.9 tonnes added in November)",
+    "Short-duration and high-quality fixed income, where the 10Y at 5.01% and 2Y at 4.83% offer yield while limiting duration risk",
+    "Energy-security and oil-supply-disruption hedges, given nine months of Middle East conflict and oil-price risk flagged by Japanese firms",
+    "US dollar exposure, with DXY at 104.67 and strengthening versus one month ago"
   ],
   "avoid_themes": [
-    "Long-duration government bonds, with TLT down 1.25% over one month as yields stay elevated (10Y at 5.01%)",
-    "High-yield credit, with HYG down 1.5% over one month and spreads under pressure",
-    "Rate-sensitive housing and mortgage-linked names, after November home sales fell nearly 15%",
-    "Dollar-sensitive emerging markets and commodity importers, with DXY at 104.6 and strengthening over the month"
+    "High-yield credit, with HYG down 0.58% over one month",
+    "Long-duration growth equities, since the Fed is reported to be poised to raise rates again and yields are at 5.01%",
+    "Housing-linked and rate-sensitive consumer names, given the slow housing market noted in current coverage",
+    "Companies with heavy exposure to Chinese supply chains or US-China tech and vehicle trade restrictions"
   ],
   "geopolitical_risks": [
-    "Houthi attacks on Riyadh landmarks (Kingdom Tower damaged, 13 wounded) raise Gulf instability, which could lift crude prices and feed headline inflation",
-    "Hormuz shipping risk is already visible in oil markets, with a sustained disruption to Gulf transit lanes posing a supply shock that would push inflation higher and pressure equities",
-    "China-linked espionage cases in Australia and the UK, plus the EU moving to cut reliance on Chinese magnets and inverters, point to supply-chain decoupling costs for industrials, autos and electronics",
-    "Israeli coalition changes and settlement policy moves add regional political uncertainty, a secondary risk for Gulf energy sentiment"
+    "Middle East conflict, now nine months in: sustained oil-price volatility (Egypt raised fuel prices about 10%, Japanese firms cite oil as a top 2027 risk). Market implication: upside inflation risk that keeps the Fed hawkish and pressures cyclical and transport equities.",
+    "US fiscal shutdown risk: the House voted to avert a shutdown while the Senate failed to advance its own package. Market implication: near-term Treasury and risk-asset volatility if the dispute is not resolved.",
+    "Political pressure on the Fed: reports that Trump emailed Fed governors to press for lower rates. Market implication: any perceived erosion of Fed independence could lift term premia and long-end yields, which are already elevated at 5.01%.",
+    "US-China tensions: House passed a ban on Chinese vehicles through at least 2042, and an Australian accountant was arrested for spying for China. Market implication: pressure on China-exposed supply chains and auto and tech names, and reinforcement of gold as a hedge.",
+    "Israel political transition: parliament is set to vote to remove Netanyahu, and Congress has backed more military funding. Market implication: continued regional uncertainty that feeds into the oil-price and defence-spending channel."
   ],
-  "macro_summary": "The Fed is reported to be poised to raise rates again, with Fed Funds at 3.88%, the 10Y at 5.01%, and CPI rising from 336.3 to 337.48 (about +0.35% over the period), supporting rising rate and inflation calls. GDP grew 1.51% quarter over quarter, while November home sales fell nearly 15%, a mixed growth picture. Sources conflict: the FRED-derived signal is RISK-OFF, while the yfinance market signal and the NewsAPI/Finnhub headline signal are both NEUTRAL, and VIX at 20.85 sits below the elevated-fear threshold of 25. The 10Y-2Y spread is +0.22%, which is positive and not inverted, so the RISK-OFF FRED reading should be treated cautiously. Given this conflict, NEUTRAL is the most defensible regime call with a defensive tilt.",
+  "macro_summary": "Policy rates are at 3.88% with the Fed reportedly poised to hike again, and CPI rose from 336.3 to 337.48 (about 0.35% over the period), so both rates and inflation are trending higher. Growth looks resilient, with GDP up 1.51% quarter over quarter, while the 10Y-2Y spread is +0.18%, which is positive and therefore not inverted, contrary to the label in the feed, so the recession signal is weaker than the FRED read suggests. FRED and news flow lean RISK-OFF on rates, oil, and fiscal and geopolitical stress, while yfinance market signals are NEUTRAL: VIX at 20.73 is below the elevated-fear threshold of 25, and TLT is up 0.64% while HYG is down 0.58%, which is mixed. Because the sources conflict, this assessment carries reduced confidence and downstream agents should treat the RISK-OFF call as a tilt rather than a firm regime.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -29,24 +30,19 @@
       "yfinance_market",
       "newsapi_finnhub"
     ],
-    "agreements": [
-      "yfinance_market and newsapi_finnhub both signal NEUTRAL",
-      "Rising inflation (CPI up from 336.3 to 337.48) and elevated rate levels are consistent with a restrictive policy stance across FRED and central bank headlines",
-      "TLT and HYG both declined over one month, indicating weakness in duration and credit"
-    ],
+    "agreements": [],
     "conflicts": [
       "FRED signals RISK-OFF but yfinance_market signals NEUTRAL",
-      "FRED signals RISK-OFF but newsapi_finnhub signals NEUTRAL",
-      "The 10Y-2Y spread is +0.22% (not inverted), which does not clearly support the FRED RISK-OFF reading"
+      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL"
     ],
-    "confidence_note": "Source signals conflict, with FRED leaning RISK-OFF against two NEUTRAL sources, so downstream agents should treat this regime call as low confidence and size positions conservatively."
+    "confidence_note": "Two of three sources lean RISK-OFF while market data is NEUTRAL with no cross-source agreements, so downstream agents should size positions conservatively and treat the regime as a tilt rather than a high-conviction call."
   },
-  "confidence": 40,
+  "confidence": 42,
   "raw_data": {
     "fed_funds_rate": 3.88,
     "us_10y_yield": 5.01,
-    "us_2y_yield": 4.79,
-    "yield_curve_spread": 0.22,
+    "us_2y_yield": 4.83,
+    "yield_curve_spread": 0.18,
     "cpi_latest": 337.48,
     "cpi_prev": 336.3,
     "cpi_trend": "rising",
@@ -54,35 +50,35 @@
     "gdp_latest": 33056.2,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.51,
-    "dxy_current": 104.6,
-    "dxy_1m_ago": 101.65,
+    "dxy_current": 104.67,
+    "dxy_1m_ago": 102.23,
     "dxy_trend": "strengthening",
-    "vix": 20.85,
-    "tlt_1m_change_pct": -1.25,
-    "hyg_1m_change_pct": -1.5,
+    "vix": 20.73,
+    "tlt_1m_change_pct": 0.64,
+    "hyg_1m_change_pct": -0.58,
     "macro_headlines": [
-      "Southwest Airlines to build largest airport lounge in the U.S. in Denver",
-      "November home sales plunge nearly 15%, even as prices finally fall",
-      "Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark - Reuters",
-      "Rivian releasing new hands-free, point-to-point driving system to better compete against Tesla",
-      "Jim Cramer's top 10 things to watch in the stock market Wednesday",
-      "UK-Iranian national in court charged with spying on UK Foreign Office staff - Reuters",
-      "EU to target magnets, inverters as first step to cut reliance on China - Reuters",
-      "Oil little changed as US stock builds offset Hormuz shipping risks - Reuters",
-      "Why this investment could be a 'safe harbor'",
-      "Israel's Eisenkot seals coalition deal with Ultra-Orthodox party in major step toward ousting Netanyahu - Reuters"
+      "Israeli parliament to vote on new government, pushing Netanyahu from office - Reuters",
+      "US Congress backs more money for military, drops plan for closer Israel ties - Reuters",
+      "US House votes to avert shutdown as Senate fails to advance its own package - Reuters",
+      "Japan firms see Middle East conflict, oil prices as top risk for 2027 - Reuters",
+      "Egypt raises fuel prices by around 10% amid global energy market pressures - Reuters",
+      "Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
+      "House passes bill to ban Chinese vehicles in the U.S. through at least 2042",
+      "How Lowe's plans to gain more market share in a slow housing market",
+      "NEWSLETTER: From the Gulf bureau: Nine months of war - Reuters",
+      "Oil settles $1 lower on hefty US crude stock build - Reuters"
     ],
     "geopolitical_headlines": [
       "The Fed is poised to raise rates again. The bigger question is how high they'll go.",
+      "Trump reportedly emails Fed governors directly to press for lower interest rates",
+      "Bank of Canada has \u2018bad and worse\u2019 options on interest rates, experts say - Global News",
       "Australia police arrest accountant accused of spying for China",
       "Apple Pay Now Available in Pakistan",
       "Ugreen MagFlow Pro Review: A 25W Wireless Charger With Active Cooling",
-      "Trump reportedly used TikTok settlement to fund DC arch and ballroom projects",
+      "Microsoft says \u2018humanity has lost control\u2019 of AI, and it\u2019s time to do something about it",
       "Clever Holiday Gifts for Photographers That Won\u2019t Break the Bank",
-      "How To Watch How To Rob A Bank At Home",
-      "Microsoft\u2019s president says deploying AI to crack encryption should be \u2018off limits\u2019",
-      "The Bird That Is Your Life: The Song Sparrow\u2019s Secret to Being Fully Alive",
-      "Israeli government rushes through settlement changes to entrench occupation"
+      "Light Phone Launches an App Store-Like Tool Library Ahead of Its First Flip Phone",
+      "How To Watch How To Rob A Bank At Home"
     ],
     "central_bank_headlines": [
       "UBS sees Bank of England raising rates in December as market pressure builds",
@@ -93,7 +89,7 @@
       "Lyme Disease Is Scary Enough. Then Came the Conspiracy Theories.",
       "Weekly Climate and Energy News Roundup #717"
     ],
-    "as_of": "2026-12-09 15:31 UTC"
+    "as_of": "2026-12-10 06:03 UTC"
   },
-  "generated_at": "2026-12-09T15:31:11.755740"
+  "generated_at": "2026-12-10T06:03:56.699613"
 }

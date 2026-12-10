@@ -1,370 +1,8 @@
 {
   "quant_analyses": [
     {
-      "ticker": "COIN",
-      "quant_score": 44,
-      "direction": "LONG",
-      "trade_type": "mean_reversion",
-      "forward_bias": "neutral",
-      "mean_reversion_score": 40,
-      "trend": "downtrend",
-      "rsi_14": 43.3,
-      "macd_signal": "bullish",
-      "volume_trend": "distribution",
-      "support": 94.88,
-      "resistance": 113.62,
-      "key_patterns": [
-        "bearish_ma_stack",
-        "lower_highs_lower_lows",
-        "bb_midband_coil"
-      ],
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "price_action",
-          "volume"
-        ],
-        "conflicts": [
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [
-        "RSI (43.3) is bearish while MACD is bullish crossover above signal line",
-        "Volume confirms price per the flag, but OBV trend is down, indicating distribution",
-        "Mean reversion flags selling exhaustion and extreme dislocation below SMA200, while the MA stack and lower highs/lows remain bearish",
-        "Stochastic K (72.4) is elevated while RSI is below 50, a short-term momentum divergence",
-        "Mean reversion score of 40 sits in the neutral zone (30-50), so the bounce thesis is not strongly confirmed"
-      ],
-      "pattern_learning_note": "No prior history exists for this signal combination in the NEUTRAL regime, so neutral weighting was applied and the outcome will be recorded for future learning.",
-      "quant_summary": "COIN remains in a confirmed downtrend, trading 20% above its 52-week low but well below both the SMA50 ($143.10) and SMA200 ($168.92), with lower highs and lower lows intact. The mean reversion score of 40 and declining selloff volume point to a possible reversal forming rather than a strong dislocation bounce, and the MACD crossover supports a short-term relief attempt. Over the next 5-10 days, the more likely path is a range-bound move between $94.88 support and $113.62 resistance, with a LONG only working as a tactical bounce that needs a reclaim of $113.62 to confirm.",
-      "mean_reversion_signals": [
-        "Price 36% below SMA200 \u2014 extreme dislocation",
-        "Declining volume on selloff \u2014 selling exhaustion"
-      ],
-      "current_price": 108.57,
-      "ret_1m": -0.1783,
-      "ret_3m": -0.3805,
-      "ret_6m": -0.3232,
-      "week52_high": 284.74,
-      "week52_low": 90.32,
-      "pct_from_52w_high": -61.9,
-      "high_52w": 284.74,
-      "low_52w": 90.32,
-      "indicators": {
-        "rsi_14": 43.3,
-        "macd_bullish": true,
-        "macd_histogram_expanding": true,
-        "stoch_k": 72.4,
-        "bb_pct": 0.481,
-        "volume_ratio": 0.71,
-        "obv_trend": "down",
-        "sma_50": 143.1,
-        "sma_200": 168.92,
-        "cross_signal": null,
-        "current_price": 108.57,
-        "ret_1w": 0.115,
-        "ret_1m": -0.1783,
-        "ret_3m": -0.3805,
-        "ret_6m": -0.3232,
-        "week52_high": 284.74,
-        "week52_low": 90.32,
-        "pct_from_52w_high": -61.9,
-        "atr_14": 8.61,
-        "atr_pct": 7.93
-      },
-      "key_levels": {
-        "support": 94.88,
-        "resistance": 113.62,
-        "support_levels": [
-          94.88
-        ],
-        "resistance_levels": [
-          113.62,
-          185.49,
-          195.85
-        ]
-      },
-      "candidate_score": 3.5,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "dislocation_screen(-20%_1m)",
-        "macro_tailwind"
-      ],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "LLY",
-      "quant_score": 57,
-      "direction": "LONG",
-      "trade_type": "momentum",
-      "forward_bias": "bullish",
-      "mean_reversion_score": 0,
-      "trend": "uptrend",
-      "rsi_14": 56.1,
-      "macd_signal": "bearish",
-      "volume_trend": "neutral",
-      "support": 1341.46,
-      "resistance": 1475.25,
-      "key_patterns": [
-        "bullish_ma_stack",
-        "higher_highs_higher_lows",
-        "bb_midband_coil"
-      ],
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 0,
-        "sources": [],
-        "conflicts": [
-          "volume diverging from price direction",
-          "RSI bullish but MACD bearish"
-        ],
-        "confidence_note": "0/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bullish but MACD bearish"
-      },
-      "data_conflicts": [
-        "Volume ratio of 0.16x vs 20d average is implausibly low and likely reflects incomplete or intraday data, so it cannot confirm the move; OBV trend is up, which conflicts with the volume reading.",
-        "MACD (21.69) is below its signal line (24.44) while price is above both SMAs and RSI is 56, so momentum indicators disagree on near-term direction.",
-        "1W and 1M returns are flat (0.0%), while the 3M return is only 0.3%, so the uptrend is not showing fresh momentum despite the bullish MA stack."
-      ],
-      "pattern_learning_note": "No prior history exists for this signal combination in the NEUTRAL regime, so neutral weighting was applied and the outcome will be recorded for future learning.",
-      "quant_summary": "LLY is in a structural uptrend, trading above both the SMA50 and SMA200 with a bullish MA stack and higher highs, but the price is consolidating mid-band with flat 1W and 1M momentum and a bearish MACD cross. The most important level to watch is support at $1341.46 (near the SMA50 at $1323): holding it keeps the long continuation case intact and a break of $1475.25 resistance would target new highs, while a loss of support would argue for a deeper pullback. Given low signal confidence and unreliable volume data, expect a modest, low-conviction upward bias over the next 5-10 days rather than a strong breakout.",
-      "mean_reversion_signals": [],
-      "current_price": 1410.49,
-      "ret_1m": -0.014,
-      "ret_3m": 0.2658,
-      "ret_6m": 0.2182,
-      "week52_high": 1475.25,
-      "week52_low": 846.81,
-      "pct_from_52w_high": -4.4,
-      "high_52w": 1475.25,
-      "low_52w": 846.81,
-      "indicators": {
-        "rsi_14": 56.1,
-        "macd_bullish": false,
-        "macd_histogram_expanding": false,
-        "stoch_k": 62.9,
-        "bb_pct": 0.574,
-        "volume_ratio": 0.16,
-        "obv_trend": "up",
-        "sma_50": 1323.49,
-        "sma_200": 1137.36,
-        "cross_signal": null,
-        "current_price": 1410.49,
-        "ret_1w": 0.0141,
-        "ret_1m": -0.014,
-        "ret_3m": 0.2658,
-        "ret_6m": 0.2182,
-        "week52_high": 1475.25,
-        "week52_low": 846.81,
-        "pct_from_52w_high": -4.4,
-        "atr_14": 38.95,
-        "atr_pct": 2.76
-      },
-      "key_levels": {
-        "support": 1341.46,
-        "resistance": 1475.25,
-        "support_levels": [
-          1341.46,
-          1331.6,
-          1162.09
-        ],
-        "resistance_levels": [
-          1475.25
-        ]
-      },
-      "candidate_score": 3.25,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "SATS",
-      "quant_score": 57,
-      "direction": "LONG",
-      "trade_type": "mean_reversion",
-      "forward_bias": "neutral",
-      "mean_reversion_score": 45,
-      "trend": "downtrend",
-      "rsi_14": 28.7,
-      "macd_signal": "bearish",
-      "volume_trend": "distribution",
-      "support": null,
-      "resistance": 95.9,
-      "key_patterns": [],
-      "signal_confidence": {
-        "level": "high",
-        "sources_count": 3,
-        "sources": [
-          "price_action",
-          "volume",
-          "momentum_oscillators"
-        ],
-        "conflicts": [
-          "MACD bearish and OBV falling while RSI and stochastic are oversold"
-        ],
-        "confidence_note": "3/3 signal sources confirming oversold conditions, but the oscillator and volume readings point to continued weakness rather than a clean reversal"
-      },
-      "data_conflicts": [
-        "Mean reversion score of 45 sits in the neutral zone (30-50), and fundamentals are not provided, so the dislocation rule cannot be applied and the LONG hint is not confirmed.",
-        "RSI and stochastic are oversold, but MACD is bearish and OBV is trending down, so oversold readings are not yet matched by accumulation.",
-        "1W (-0.1%) and 1M (-0.2%) returns are flat, which conflicts with the -24.3% drawdown from the 52W high and the bearish MACD.",
-        "SMA50 and SMA200 are unavailable, so trend is inferred from drawdown and oscillators rather than moving-average structure.",
-        "Volume confirms price (0.85x average), but low volume on a decline does not indicate accumulation."
-      ],
-      "pattern_learning_note": "No prior SATS trades or matching signal combinations exist in the NEUTRAL regime, so neutral weighting was applied and this outcome will inform future learning.",
-      "quant_summary": "SATS is deeply oversold (RSI 28.7, stochastic 16, near the lower Bollinger Band, about 5% above its 52W low) but still in a downtrend with bearish MACD and falling OBV, so the setup is a possible bounce rather than a confirmed reversal. Over the next 5-10 days, a relief rally toward the $95.9 resistance is plausible, but it needs OBV to stabilize or turn up and MACD to cross its signal line. Without a close below the $69.01 52W low, a tactical long is supportable; a break below that low would invalidate the mean-reversion thesis and favour continuation.",
-      "mean_reversion_signals": [
-        "RSI oversold (28.7)",
-        "Within 15% of 52W low",
-        "Stochastic oversold"
-      ],
-      "current_price": 72.61,
-      "ret_1m": -0.2298,
-      "ret_3m": null,
-      "ret_6m": null,
-      "week52_high": 95.9,
-      "week52_low": 69.01,
-      "pct_from_52w_high": -24.3,
-      "high_52w": 95.9,
-      "low_52w": 69.01,
-      "indicators": {
-        "rsi_14": 28.7,
-        "macd_bullish": false,
-        "macd_histogram_expanding": false,
-        "stoch_k": 16.1,
-        "bb_pct": 0.08,
-        "volume_ratio": 0.85,
-        "obv_trend": "down",
-        "sma_50": null,
-        "sma_200": null,
-        "cross_signal": null,
-        "current_price": 72.61,
-        "ret_1w": -0.128,
-        "ret_1m": -0.2298,
-        "ret_3m": null,
-        "ret_6m": null,
-        "week52_high": 95.9,
-        "week52_low": 69.01,
-        "pct_from_52w_high": -24.3,
-        "atr_14": 3.61,
-        "atr_pct": 4.97
-      },
-      "key_levels": {
-        "support": null,
-        "resistance": 95.9,
-        "support_levels": [],
-        "resistance_levels": [
-          95.9
-        ]
-      },
-      "candidate_score": 3.25,
-      "candidate_signals": [
-        "dislocation_screen(-24%_1m)",
-        "sector_momentum",
-        "macro_tailwind"
-      ],
-      "swarm_memory_hits": 0
-    },
-    {
-      "ticker": "GOOGL",
-      "quant_score": 38,
-      "direction": "SHORT",
-      "trade_type": "momentum",
-      "forward_bias": "bearish",
-      "mean_reversion_score": 25,
-      "trend": "downtrend",
-      "rsi_14": 44.9,
-      "macd_signal": "bullish",
-      "volume_trend": "neutral",
-      "support": 276.71,
-      "resistance": 301.45,
-      "key_patterns": [
-        "bearish_ma_stack",
-        "lower_highs_lower_lows",
-        "bb_midband_coil"
-      ],
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "price_action"
-        ],
-        "conflicts": [
-          "volume diverging from price direction",
-          "RSI bearish but MACD bullish"
-        ],
-        "confidence_note": "1/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bearish but MACD bullish"
-      },
-      "data_conflicts": [
-        "Candidate direction hint is LONG, but mean_reversion_score of 25 (<30) with negative trend favors continuation, so direction set to SHORT",
-        "MACD is above its signal line (bullish) while price is below SMA50/SMA200 and RSI is 44.9 (bearish lean)",
-        "OBV trend is up while price is trending lower, and volume is only 0.26x the 20-day average, so the price move is unconfirmed"
-      ],
-      "pattern_learning_note": "No prior history exists for this signal combination in a NEUTRAL regime, so neutral weighting applies and today's outcome will inform future weighting.",
-      "quant_summary": "GOOGL is in a downtrend with price below both SMA50 ($307.7) and SMA200 ($334.95), a bearish MA stack, and lower highs and lows, while the mean reversion score of 25 indicates continuation is more likely than a bounce. Price is consolidating near the $276.71 support with Bollinger midband coiling, so a break below that level would likely extend the move toward the $262.53 52-week low. A reclaim of $301.45 would invalidate the bearish bias, and the very low volume (0.26x) means any breakdown needs confirmation before it can be trusted.",
-      "mean_reversion_signals": [
-        "Price 15% below SMA200",
-        "Within 15% of 52W low"
-      ],
-      "current_price": 283.67,
-      "ret_1m": -0.0121,
-      "ret_3m": -0.1613,
-      "ret_6m": -0.206,
-      "week52_high": 407.79,
-      "week52_low": 262.53,
-      "pct_from_52w_high": -30.4,
-      "high_52w": 407.79,
-      "low_52w": 262.53,
-      "indicators": {
-        "rsi_14": 44.9,
-        "macd_bullish": true,
-        "macd_histogram_expanding": false,
-        "stoch_k": 54.3,
-        "bb_pct": 0.467,
-        "volume_ratio": 0.26,
-        "obv_trend": "up",
-        "sma_50": 307.7,
-        "sma_200": 334.95,
-        "cross_signal": null,
-        "current_price": 283.67,
-        "ret_1w": -0.0268,
-        "ret_1m": -0.0121,
-        "ret_3m": -0.1613,
-        "ret_6m": -0.206,
-        "week52_high": 407.79,
-        "week52_low": 262.53,
-        "pct_from_52w_high": -30.4,
-        "atr_14": 10.04,
-        "atr_pct": 3.54
-      },
-      "key_levels": {
-        "support": 276.71,
-        "resistance": 301.45,
-        "support_levels": [
-          276.71,
-          262.53
-        ],
-        "resistance_levels": [
-          301.45,
-          304.73,
-          351.1
-        ]
-      },
-      "candidate_score": 2.75,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ],
-      "swarm_memory_hits": 0
-    },
-    {
       "ticker": "UNH",
-      "quant_score": 57,
+      "quant_score": 52,
       "direction": "SHORT",
       "trade_type": "momentum",
       "forward_bias": "bearish",
@@ -392,19 +30,18 @@
         "confidence_note": "1/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bearish but MACD bullish"
       },
       "data_conflicts": [
-        "MACD is bullish (-8.02 vs signal -10.04) while RSI (45.1) and price below SMA50/SMA200 are bearish",
-        "Volume ratio of 0.21x does not confirm the downward structure, though OBV is trending up",
-        "Stochastic K at 80.2 (overbought) while price sits on the $360.28 support, so the overbought reading is not confirmed by a price rally",
-        "Downtrend structure (lower highs/lower lows) conflicts with flat 1W/1M/3M returns (~0%)",
-        "Mean reversion score of 0 favors continuation, which is consistent with the SHORT bias, but no fundamental data is provided to confirm"
+        "RSI (45.1, bearish-leaning) conflicts with MACD crossover above signal (bullish)",
+        "Volume ratio 0.77x does not confirm the downward price bias, while OBV trend is up",
+        "Stochastic K at 80.3 (overbought) conflicts with price sitting below both SMA50 and SMA200",
+        "1W, 1M and 3M momentum readings are flat (~0%), which conflicts with the downtrend label from lower highs and lower lows"
       ],
-      "pattern_learning_note": "No prior UNH history exists for this signal combination in a NEUTRAL regime, so neutral weighting was applied and today's outcome will be recorded for future learning.",
-      "quant_summary": "UNH trades below both its SMA50 ($381.03) and SMA200 ($368.09) within a lower-highs/lower-lows structure, and the mean reversion score of 0 points to momentum continuation rather than a bounce. Price is pressing against the $360.28 support on very light volume, and a daily close below that level would open the path toward the $317.09 support over the next 5-10 days. Resistance at $401.18 caps any recovery, and the bearish case weakens if price reclaims the SMA50 with volume confirmation.",
+      "pattern_learning_note": "No prior UNH history exists for this signal combination in a RISK-OFF regime, so neutral weighting applies and today's outcome will inform future calibration.",
+      "quant_summary": "UNH trades below both its SMA50 ($381.03) and SMA200 ($368.09) with lower highs and lower lows, and the mean reversion score of 0 gives no oversold bounce case, so continuation is favored. The price is pressing the $360.28 support; a daily close below it opens a move toward $317.09 over the next 5-10 sessions, while a reclaim of $368 would weaken the short thesis. Signal confidence is low because MACD, OBV and stochastics conflict with the bearish price action, so position size should be reduced.",
       "mean_reversion_signals": [],
-      "current_price": 359.64,
-      "ret_1m": -0.1065,
-      "ret_3m": -0.0393,
-      "ret_6m": -0.0969,
+      "current_price": 359.68,
+      "ret_1m": -0.1064,
+      "ret_3m": -0.0392,
+      "ret_6m": -0.0968,
       "week52_high": 455.86,
       "week52_low": 251.34,
       "pct_from_52w_high": -21.1,
@@ -414,18 +51,18 @@
         "rsi_14": 45.1,
         "macd_bullish": true,
         "macd_histogram_expanding": true,
-        "stoch_k": 80.2,
+        "stoch_k": 80.3,
         "bb_pct": 0.474,
-        "volume_ratio": 0.21,
+        "volume_ratio": 0.77,
         "obv_trend": "up",
         "sma_50": 381.03,
         "sma_200": 368.09,
         "cross_signal": null,
-        "current_price": 359.64,
-        "ret_1w": -0.0028,
-        "ret_1m": -0.1065,
-        "ret_3m": -0.0393,
-        "ret_6m": -0.0969,
+        "current_price": 359.68,
+        "ret_1w": -0.0027,
+        "ret_1m": -0.1064,
+        "ret_3m": -0.0392,
+        "ret_6m": -0.0968,
         "week52_high": 455.86,
         "week52_low": 251.34,
         "pct_from_52w_high": -21.1,
@@ -454,116 +91,110 @@
       "swarm_memory_hits": 0
     },
     {
-      "ticker": "WMT",
-      "quant_score": 46,
-      "direction": "SHORT",
-      "trade_type": "momentum",
-      "forward_bias": "bearish",
-      "mean_reversion_score": 25,
-      "trend": "uptrend",
-      "rsi_14": 47.1,
+      "ticker": "SATS",
+      "quant_score": 48,
+      "direction": "LONG",
+      "trade_type": "mean_reversion",
+      "forward_bias": "bullish",
+      "mean_reversion_score": 55,
+      "trend": "downtrend",
+      "rsi_14": 28.0,
       "macd_signal": "bearish",
       "volume_trend": "distribution",
-      "support": 123.27,
-      "resistance": 131.82,
-      "key_patterns": [
-        "golden_cross",
-        "bullish_ma_stack",
-        "higher_highs_higher_lows"
-      ],
+      "support": null,
+      "resistance": 95.82,
+      "key_patterns": [],
       "signal_confidence": {
         "level": "medium",
-        "sources_count": 2,
+        "sources_count": 3,
         "sources": [
+          "price_action",
           "volume",
           "momentum_oscillators"
         ],
         "conflicts": [
-          "Price trend (above SMA50 and SMA200, golden cross) opposes the SHORT direction"
+          "MACD bearish and OBV trending down while RSI and Stochastic are oversold",
+          "RISK-OFF macro regime argues against a long bias"
         ],
-        "confidence_note": "2/3 signal sources confirming"
+        "confidence_note": "Oversold oscillators support a short-term bounce, but MACD, OBV, and macro regime argue against it. Fundamentals were not provided, so the dislocation criteria cannot be confirmed."
       },
       "data_conflicts": [
-        "Trend is bullish (golden cross, bullish MA stack, higher highs/lows) while the candidate direction and MACD are bearish",
-        "Stochastic K at 16.7 (oversold) conflicts with bearish MACD and OBV trending down",
-        "Volume ratio of 0.13x is implausibly low and may reflect partial-day data, yet volume_confirms_price is flagged True",
-        "Mean reversion score of 25 implies momentum continuation, but 1W and 1M returns are flat (-0.0%), so the momentum signal is weak"
+        "SMA50 and SMA200 are unavailable, so trend is inferred from the 52-week range and momentum rather than moving averages",
+        "Oversold RSI and Stochastic conflict with bearish MACD and falling OBV",
+        "Volume ratio of 1.37x is labeled as confirming price, but OBV trend is down, which points to distribution",
+        "Candidate direction is LONG while the macro regime is RISK-OFF",
+        "No fundamentals provided, so the dislocation rule (mean_reversion_score >= 50 with strong fundamentals) cannot be confirmed",
+        "Support level is unavailable, so the downside invalidation level is undefined"
       ],
-      "pattern_learning_note": "No prior WMT trades or history for this signal combination in NEUTRAL regime, so neutral weighting was applied pending today's outcome.",
-      "quant_summary": "WMT remains in a longer-term uptrend above its 50 and 200-day averages, but MACD is bearish, OBV is falling, and the mean reversion score of 25 favors continuation over a bounce. Over the next 5-10 days, the bias is modestly lower toward the $123.27 support, and a close below it would open a move toward $106. Confidence is moderate because the low-volume reading may be unreliable and the stochastic oversold reading argues for a possible short-term bounce.",
+      "pattern_learning_note": "No prior SATS trades or matching RISK-OFF signal combinations exist, so this setup carries neutral weighting and will be learned from its outcome.",
+      "quant_summary": "SATS sits near its 52-week low with RSI at 28, Stochastic at 15, and price at the lower Bollinger band, which points to a possible short-term bounce toward the $95.82 resistance. The bearish MACD, falling OBV, and risk-off regime limit conviction, and with no defined support the downside is open, so any long should be sized small with a stop below the recent low. Over the next 5-10 days, a bounce is more likely than a sustained recovery unless price reclaims a level that establishes support.",
       "mean_reversion_signals": [
-        "Declining volume on selloff \u2014 selling exhaustion",
+        "RSI oversold (28.0)",
+        "Within 5% of 52W low \u2014 near floor",
         "Stochastic oversold"
       ],
-      "current_price": 124.93,
-      "ret_1m": -0.0049,
-      "ret_3m": 0.1659,
-      "ret_6m": 0.0392,
-      "week52_high": 134.84,
-      "week52_low": 102.15,
-      "pct_from_52w_high": -7.3,
-      "high_52w": 134.84,
-      "low_52w": 102.15,
+      "current_price": 72.22,
+      "ret_1m": -0.2333,
+      "ret_3m": null,
+      "ret_6m": null,
+      "week52_high": 95.82,
+      "week52_low": 68.95,
+      "pct_from_52w_high": -24.6,
+      "high_52w": 95.82,
+      "low_52w": 68.95,
       "indicators": {
-        "rsi_14": 47.1,
+        "rsi_14": 28.0,
         "macd_bullish": false,
         "macd_histogram_expanding": false,
-        "stoch_k": 16.7,
-        "bb_pct": 0.177,
-        "volume_ratio": 0.13,
+        "stoch_k": 14.6,
+        "bb_pct": 0.072,
+        "volume_ratio": 1.37,
         "obv_trend": "down",
-        "sma_50": 121.51,
-        "sma_200": 118.74,
-        "cross_signal": "golden_cross",
-        "current_price": 124.93,
-        "ret_1w": -0.0088,
-        "ret_1m": -0.0049,
-        "ret_3m": 0.1659,
-        "ret_6m": 0.0392,
-        "week52_high": 134.84,
-        "week52_low": 102.15,
-        "pct_from_52w_high": -7.3,
-        "atr_14": 2.67,
-        "atr_pct": 2.14
+        "sma_50": null,
+        "sma_200": null,
+        "cross_signal": null,
+        "current_price": 72.22,
+        "ret_1w": -0.132,
+        "ret_1m": -0.2333,
+        "ret_3m": null,
+        "ret_6m": null,
+        "week52_high": 95.82,
+        "week52_low": 68.95,
+        "pct_from_52w_high": -24.6,
+        "atr_14": 3.63,
+        "atr_pct": 5.02
       },
       "key_levels": {
-        "support": 123.27,
-        "resistance": 131.82,
-        "support_levels": [
-          123.27,
-          106.08,
-          103.39
-        ],
+        "support": null,
+        "resistance": 95.82,
+        "support_levels": [],
         "resistance_levels": [
-          131.82,
-          133.19
+          95.82
         ]
       },
       "candidate_score": 2.75,
       "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
+        "dislocation_screen(-23%_1m)",
+        "sector_momentum"
       ],
       "swarm_memory_hits": 0
     },
     {
       "ticker": "CTVA",
-      "quant_score": 61,
+      "quant_score": 54,
       "direction": "LONG",
       "trade_type": "mean_reversion",
       "forward_bias": "bullish",
-      "mean_reversion_score": 80,
+      "mean_reversion_score": 65,
       "trend": "downtrend",
-      "rsi_14": 29.8,
+      "rsi_14": 32.9,
       "macd_signal": "bullish",
-      "volume_trend": "neutral",
+      "volume_trend": "distribution",
       "support": 7.77,
       "resistance": 8.44,
       "key_patterns": [
         "bearish_ma_stack",
-        "lower_highs_lower_lows",
-        "oversold_potential_reversal"
+        "lower_highs_lower_lows"
       ],
       "signal_confidence": {
         "level": "medium",
@@ -573,55 +204,53 @@
           "volume"
         ],
         "conflicts": [
-          "RSI bearish but MACD bullish",
-          "RSI oversold while in bearish MA stack \u2014 potential falling knife"
+          "RSI bearish but MACD bullish"
         ],
-        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish; RSI oversold while in bearish MA stack \u2014 potential falling knife"
+        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish. Mean reversion score of 65 favors a bounce, but fundamentals are not provided, so the dislocation case cannot be fully confirmed, and the RISK-OFF regime adds downside risk."
       },
       "data_conflicts": [
-        "Volume ratio of 0.08x vs 20d average is implausibly low and may be a data artifact; the volume-exhaustion read is unreliable until verified",
-        "'Volume confirms price: True' conflicts with OBV trend down",
-        "1W return of -0.0% conflicts with a bearish lower-highs/lower-lows pattern and a 'momentum accelerating' flag",
-        "No fundamental data provided, so the mean-reversion long cannot be confirmed as a dislocation versus a value trap"
+        "RSI at 32.9 is labeled neutral in the input but sits near oversold territory, so the label understates the setup.",
+        "MACD is bullish (MACD above signal) while the moving-average stack and lower-highs/lower-lows structure remain bearish.",
+        "OBV trend is down (distribution) while the volume-confirms-price flag reads True, and volume is only 0.9x its 20-day average.",
+        "Fundamental strength is not supplied, so the dislocation criteria cannot be formally verified."
       ],
-      "pattern_learning_note": "No prior history exists for this signal combination in a NEUTRAL regime, so neutral weighting was applied and today's outcome will inform future calibration.",
-      "quant_summary": "CTVA is in a confirmed downtrend with a bearish MA stack, but RSI at 29.8 and a price 33% below SMA200 near its 52-week low point to a possible mean-reversion bounce, with MACD turning bullish. The most important level to watch is support at $7.77, just above the 52W low of $7.74; a close below it would invalidate the bounce thesis and favor continuation lower, while a reclaim of $8.44 would confirm short-term reversal and open room toward the $12.60 resistance over the next 5-10 days. Because the volume data looks unreliable and OBV is still falling, the bounce should be treated as tentative until volume confirms it.",
+      "pattern_learning_note": "No prior CTVA trades or RISK-OFF history exist for this signal combination, so neutral weighting applies and today's outcome will serve as the first data point.",
+      "quant_summary": "CTVA remains in a downtrend below its SMA50 and SMA200, with lower highs and lower lows, and the price sits within 4.4% of its 52-week low at $7.74. The mean-reversion score of 65, with RSI near 32.9 and a 31% dislocation below the SMA200, points to a likely bounce toward the $8.44 resistance over the next 5-10 days, provided $7.77 support holds. Distribution in OBV and the risk-off regime cap conviction, so a break below $7.74 would invalidate the long bias.",
       "mean_reversion_signals": [
-        "RSI oversold (29.8)",
-        "Price 33% below SMA200 \u2014 extreme dislocation",
-        "Within 5% of 52W low \u2014 near floor",
-        "Declining volume on selloff \u2014 selling exhaustion"
+        "RSI oversold (32.9)",
+        "Price 31% below SMA200 \u2014 extreme dislocation",
+        "Within 5% of 52W low \u2014 near floor"
       ],
-      "current_price": 7.93,
-      "ret_1m": -0.3448,
-      "ret_3m": -0.3665,
-      "ret_6m": -0.2885,
+      "current_price": 8.08,
+      "ret_1m": -0.332,
+      "ret_3m": -0.3541,
+      "ret_6m": -0.2746,
       "week52_high": 14.53,
       "week52_low": 7.74,
-      "pct_from_52w_high": -45.5,
+      "pct_from_52w_high": -44.4,
       "high_52w": 14.53,
       "low_52w": 7.74,
       "indicators": {
-        "rsi_14": 29.8,
+        "rsi_14": 32.9,
         "macd_bullish": true,
         "macd_histogram_expanding": false,
-        "stoch_k": 26.6,
-        "bb_pct": 0.347,
-        "volume_ratio": 0.08,
+        "stoch_k": 48.9,
+        "bb_pct": 0.387,
+        "volume_ratio": 0.9,
         "obv_trend": "down",
         "sma_50": 10.86,
         "sma_200": 11.77,
         "cross_signal": null,
-        "current_price": 7.93,
-        "ret_1w": -0.044,
-        "ret_1m": -0.3448,
-        "ret_3m": -0.3665,
-        "ret_6m": -0.2885,
+        "current_price": 8.08,
+        "ret_1w": -0.0253,
+        "ret_1m": -0.332,
+        "ret_3m": -0.3541,
+        "ret_6m": -0.2746,
         "week52_high": 14.53,
         "week52_low": 7.74,
-        "pct_from_52w_high": -45.5,
-        "atr_14": 0.41,
-        "atr_pct": 5.15
+        "pct_from_52w_high": -44.4,
+        "atr_14": 0.42,
+        "atr_pct": 5.22
       },
       "key_levels": {
         "support": 7.77,
@@ -637,22 +266,209 @@
       },
       "candidate_score": 2.5,
       "candidate_signals": [
-        "dislocation_screen(-34%_1m)",
+        "dislocation_screen(-33%_1m)",
         "macro_tailwind"
       ],
       "swarm_memory_hits": 0
     },
     {
-      "ticker": "TSLA",
-      "quant_score": 57,
+      "ticker": "NVDA",
+      "quant_score": 64,
       "direction": "SHORT",
       "trade_type": "momentum",
       "forward_bias": "bearish",
-      "mean_reversion_score": 10,
+      "mean_reversion_score": 80,
       "trend": "downtrend",
-      "rsi_14": 40.7,
+      "rsi_14": 33.8,
       "macd_signal": "bearish",
-      "volume_trend": "neutral",
+      "volume_trend": "distribution",
+      "support": 124.3,
+      "resistance": 171.23,
+      "key_patterns": [
+        "death_cross",
+        "bearish_ma_stack",
+        "lower_highs_lower_lows"
+      ],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 3,
+        "sources": [
+          "price_action",
+          "volume",
+          "momentum_oscillators"
+        ],
+        "conflicts": [
+          "Mean reversion score (80) points to a bounce, while price action, MACD, and OBV point to continuation",
+          "Oscillator oversold readings conflict with the bearish MACD and trend structure"
+        ],
+        "confidence_note": "Three sources align on bearish structure, but the mean reversion signal is strong and no fundamental data was provided to confirm a dislocation, so confidence is reduced."
+      },
+      "data_conflicts": [
+        "Mean reversion score of 80 implies a strong bounce setup, but fundamentals are not provided, so the dislocation LONG rule cannot be applied.",
+        "Momentum is flagged as accelerating, yet 1W (-0.1%), 1M (-0.2%), and 3M (-0.4%) returns are essentially flat.",
+        "Volume is flagged as confirming price, yet volume is 0.73x the 20-day average and OBV is trending down, which suggests weak selling conviction rather than confirmation."
+      ],
+      "pattern_learning_note": "No prior history exists for this signal combination in a RISK-OFF regime, so neutral weighting applies and today's outcome will be the first data point.",
+      "quant_summary": "NVDA is in a confirmed downtrend with a death cross, bearish MA stack, and bearish MACD, and it is trading just above $124.3 support with declining volume and OBV. The mean reversion score of 80 suggests a bounce toward the $171 resistance is possible, but without confirmed strong fundamentals the dislocation case is not established, so continuation is the more likely 5-10 day path. A decisive break below $124.3 would target lower levels, while a failed rally below $171 would reinforce the bearish bias.",
+      "mean_reversion_signals": [
+        "RSI oversold (33.8)",
+        "Price 34% below SMA200 \u2014 extreme dislocation",
+        "Within 15% of 52W low",
+        "Declining volume on selloff \u2014 selling exhaustion",
+        "Stochastic oversold"
+      ],
+      "current_price": 132.82,
+      "ret_1m": -0.2123,
+      "ret_3m": -0.3906,
+      "ret_6m": -0.3499,
+      "week52_high": 242.98,
+      "week52_low": 124.3,
+      "pct_from_52w_high": -45.3,
+      "high_52w": 242.98,
+      "low_52w": 124.3,
+      "indicators": {
+        "rsi_14": 33.8,
+        "macd_bullish": false,
+        "macd_histogram_expanding": false,
+        "stoch_k": 18.2,
+        "bb_pct": 0.16,
+        "volume_ratio": 0.73,
+        "obv_trend": "down",
+        "sma_50": 188.68,
+        "sma_200": 200.32,
+        "cross_signal": "death_cross",
+        "current_price": 132.82,
+        "ret_1w": -0.1179,
+        "ret_1m": -0.2123,
+        "ret_3m": -0.3906,
+        "ret_6m": -0.3499,
+        "week52_high": 242.98,
+        "week52_low": 124.3,
+        "pct_from_52w_high": -45.3,
+        "atr_14": 10.66,
+        "atr_pct": 8.03
+      },
+      "key_levels": {
+        "support": 124.3,
+        "resistance": 171.23,
+        "support_levels": [
+          124.3
+        ],
+        "resistance_levels": [
+          171.23,
+          227.3,
+          229.85
+        ]
+      },
+      "candidate_score": 1.5,
+      "candidate_signals": [
+        "fresh_catalyst"
+      ],
+      "swarm_memory_hits": 0
+    },
+    {
+      "ticker": "BA",
+      "quant_score": 41,
+      "direction": "LONG",
+      "trade_type": "mean_reversion",
+      "forward_bias": "neutral",
+      "mean_reversion_score": 35,
+      "trend": "downtrend",
+      "rsi_14": 38.3,
+      "macd_signal": "bullish",
+      "volume_trend": "distribution",
+      "support": 165.01,
+      "resistance": 177.8,
+      "key_patterns": [
+        "bearish_ma_stack",
+        "lower_highs_lower_lows"
+      ],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "price_action",
+          "volume"
+        ],
+        "conflicts": [
+          "RSI bearish but MACD bullish",
+          "OBV down while volume ratio is 1.31x"
+        ],
+        "confidence_note": "2/3 signal sources confirming; conflicts: RSI bearish but MACD bullish, and OBV distribution against above-average volume. Fundamentals not provided, so dislocation cannot be confirmed."
+      },
+      "data_conflicts": [
+        "RSI(14) at 38.3 is bearish while MACD has crossed above its signal line",
+        "Volume ratio of 1.31x suggests confirmation, but OBV trend is down (distribution)",
+        "Mean reversion score (35) flags oversold conditions near the 52W low, but the trend and MA stack remain firmly bearish",
+        "Fundamental strength is unknown, so the dislocation criterion (score >= 50 with strong fundamentals) is not met"
+      ],
+      "pattern_learning_note": "No prior BA history exists for this RISK-OFF signal combination, so neutral weighting is applied pending today's outcome.",
+      "quant_summary": "BA is in a confirmed downtrend below both SMA50 and SMA200, sitting about 4% above its 52W low of $155.56, with a bearish MA stack and lower highs. Mean reversion score of 35 and a bullish MACD cross point to a possible short-term bounce toward $165 to $178, but OBV distribution and the risk-off regime argue against a sustained rally. A close below $155.56 would signal continuation toward new lows, while a reclaim of $177.80 would be needed to shift the bias bullish over the next 5 to 10 days.",
+      "mean_reversion_signals": [
+        "Price 22% below SMA200",
+        "Within 5% of 52W low \u2014 near floor"
+      ],
+      "current_price": 162.4,
+      "ret_1m": -0.0633,
+      "ret_3m": -0.2283,
+      "ret_6m": -0.2672,
+      "week52_high": 254.35,
+      "week52_low": 155.56,
+      "pct_from_52w_high": -36.2,
+      "high_52w": 254.35,
+      "low_52w": 155.56,
+      "indicators": {
+        "rsi_14": 38.3,
+        "macd_bullish": true,
+        "macd_histogram_expanding": false,
+        "stoch_k": 30.8,
+        "bb_pct": 0.283,
+        "volume_ratio": 1.31,
+        "obv_trend": "down",
+        "sma_50": 176.63,
+        "sma_200": 207.25,
+        "cross_signal": null,
+        "current_price": 162.4,
+        "ret_1w": -0.0644,
+        "ret_1m": -0.0633,
+        "ret_3m": -0.2283,
+        "ret_6m": -0.2672,
+        "week52_high": 254.35,
+        "week52_low": 155.56,
+        "pct_from_52w_high": -36.2,
+        "atr_14": 5.2,
+        "atr_pct": 3.2
+      },
+      "key_levels": {
+        "support": 165.01,
+        "resistance": 177.8,
+        "support_levels": [
+          165.01,
+          155.56
+        ],
+        "resistance_levels": [
+          177.8,
+          179.19,
+          193.28
+        ]
+      },
+      "candidate_score": 1.5,
+      "candidate_signals": [
+        "fresh_catalyst"
+      ],
+      "swarm_memory_hits": 0
+    },
+    {
+      "ticker": "TSLA",
+      "quant_score": 61,
+      "direction": "SHORT",
+      "trade_type": "momentum",
+      "forward_bias": "bearish",
+      "mean_reversion_score": 23,
+      "trend": "downtrend",
+      "rsi_14": 38.3,
+      "macd_signal": "bearish",
+      "volume_trend": "distribution",
       "support": 354.05,
       "resistance": 366.5,
       "key_patterns": [
@@ -660,59 +476,61 @@
         "higher_highs_higher_lows"
       ],
       "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
+        "level": "high",
+        "sources_count": 3,
         "sources": [
           "price_action",
+          "volume",
           "momentum_oscillators"
         ],
         "conflicts": [
-          "volume diverging from price direction",
-          "stochastic oversold while MACD remains bearish"
+          "Stochastic oversold and BB near lower band argue for a bounce, while trend and MACD argue for continuation"
         ],
-        "confidence_note": "2/3 signal sources confirming; price is below both SMAs and MACD is bearish, but volume is light (0.29x) and the golden cross conflicts with price below its averages"
+        "confidence_note": "3/3 signal sources confirming, but oversold oscillators temper conviction"
       },
       "data_conflicts": [
-        "Golden cross (SMA50 above SMA200) is present while price trades below both SMAs, which is a lagging signal that conflicts with the current downtrend",
-        "OBV trend is up while price is falling and volume is only 0.29x the 20-day average, so the OBV reading is not confirming price",
-        "Stochastic is oversold (17.0) while MACD is bearish and RSI is neutral (40.7), so short-term oscillators disagree on whether downside is exhausted",
-        "Mean reversion score of 10 indicates momentum continuation, but the stochastic oversold reading is a short-term bounce risk"
+        "Golden cross (SMA50 above SMA200) conflicts with price trading below both averages and a downtrend classification",
+        "higher_highs_higher_lows pattern conflicts with the 30% drawdown from the 52-week high and bearish MACD",
+        "Stochastic at 5.4 (oversold) and BB position 0.059 conflict with the short bias; mean reversion score of 23 favors continuation but does not rule out a short-term bounce",
+        "1W, 1M, and 3M momentum are all near zero, which conflicts with the bearish trend read",
+        "OBV trending down is bearish, but volume ratio of 1.11x is only marginally above average, so distribution is weakly confirmed"
       ],
-      "pattern_learning_note": "No prior TSLA trades or history for this NEUTRAL-regime signal combination, so neutral weighting applies and the outcome will inform future calibration.",
-      "quant_summary": "TSLA is in a downtrend, trading below its SMA50 (382.47) and SMA200 (380.51) with bearish MACD, and it sits near the lower Bollinger Band, though the mean reversion score of 10 and the oversold stochastic are not strong enough to signal a bounce. Continuation is the more likely scenario over 5-10 days, with a breakdown below the $354.05 support opening room toward $345.88, while a reclaim of $366.50 would invalidate the bearish bias. Light volume means the move lacks conviction, so position sizing should be modest.",
+      "pattern_learning_note": "No prior TSLA trades or RISK-OFF history exist for these signal combinations, so neutral weighting was applied pending today's outcome.",
+      "quant_summary": "TSLA is in a downtrend trading below both the SMA50 and SMA200 with a bearish MACD, a declining OBV, and a mean reversion score of 23, which favors continuation over a dislocation bounce. Over the next 5-10 days the bias is lower, with the key level at $354.05 support: a daily close below it opens a move toward $345.88, while failure to hold and a reclaim of $366.50 would invalidate the short. Oversold stochastics mean a short-term relief bounce toward resistance is possible before any renewed decline.",
       "mean_reversion_signals": [
+        "Price 8% below SMA200",
         "Stochastic oversold"
       ],
-      "current_price": 358.98,
-      "ret_1m": -0.0548,
-      "ret_3m": -0.0177,
-      "ret_6m": -0.1006,
+      "current_price": 349.02,
+      "ret_1m": -0.081,
+      "ret_3m": -0.0449,
+      "ret_6m": -0.1256,
       "week52_high": 498.83,
       "week52_low": 297.38,
-      "pct_from_52w_high": -28.0,
+      "pct_from_52w_high": -30.0,
       "high_52w": 498.83,
       "low_52w": 297.38,
       "indicators": {
-        "rsi_14": 40.7,
+        "rsi_14": 38.3,
         "macd_bullish": false,
         "macd_histogram_expanding": false,
-        "stoch_k": 17.0,
-        "bb_pct": 0.152,
-        "volume_ratio": 0.29,
-        "obv_trend": "up",
-        "sma_50": 382.47,
-        "sma_200": 380.51,
+        "stoch_k": 5.4,
+        "bb_pct": 0.059,
+        "volume_ratio": 1.11,
+        "obv_trend": "down",
+        "sma_50": 382.27,
+        "sma_200": 380.46,
         "cross_signal": "golden_cross",
-        "current_price": 358.98,
-        "ret_1w": -0.1549,
-        "ret_1m": -0.0548,
-        "ret_3m": -0.0177,
-        "ret_6m": -0.1006,
+        "current_price": 349.02,
+        "ret_1w": -0.1783,
+        "ret_1m": -0.081,
+        "ret_3m": -0.0449,
+        "ret_6m": -0.1256,
         "week52_high": 498.83,
         "week52_low": 297.38,
-        "pct_from_52w_high": -28.0,
-        "atr_14": 19.3,
-        "atr_pct": 5.38
+        "pct_from_52w_high": -30.0,
+        "atr_14": 19.9,
+        "atr_pct": 5.7
       },
       "key_levels": {
         "support": 354.05,
@@ -728,16 +546,290 @@
           386.83
         ]
       },
-      "candidate_score": 2.0,
+      "candidate_score": 1.5,
       "candidate_signals": [
-        "fresh_catalyst",
-        "macro_tailwind"
+        "fresh_catalyst"
+      ],
+      "swarm_memory_hits": 0
+    },
+    {
+      "ticker": "JPM",
+      "quant_score": 57,
+      "direction": "SHORT",
+      "trade_type": "momentum",
+      "forward_bias": "bearish",
+      "mean_reversion_score": 10,
+      "trend": "downtrend",
+      "rsi_14": 36.6,
+      "macd_signal": "bearish",
+      "volume_trend": "distribution",
+      "support": 309.18,
+      "resistance": 329.91,
+      "key_patterns": [
+        "lower_highs_lower_lows"
+      ],
+      "signal_confidence": {
+        "level": "high",
+        "sources_count": 3,
+        "sources": [
+          "price_action",
+          "volume",
+          "momentum_oscillators"
+        ],
+        "conflicts": [
+          "Candidate direction hint is LONG, but the mean reversion score of 10 and bearish trend/MACD point to continuation"
+        ],
+        "confidence_note": "3/3 signal sources confirming a bearish continuation; the LONG hint is not supported by the technical data"
+      },
+      "data_conflicts": [
+        "Candidate direction hint (LONG) conflicts with mean_reversion_score of 10 (<30) and negative momentum, which per the critical instructions favors SHORT continuation",
+        "Momentum flagged as accelerating, but 1W return is -0.0%, 1M is -0.1%, and 3M is -0.1%, so the acceleration signal is weak or inconsistent",
+        "'Oversold signals detected' label conflicts with RSI 36.6 (neutral, not oversold) and a mean reversion score of 10",
+        "Price is 13.7% above the 52W low, so the 'within 15% of 52W low' flag is not a meaningful oversold signal",
+        "Volume ratio of 1.17x is only modestly elevated, so volume confirmation of the down move is weak"
+      ],
+      "pattern_learning_note": "No prior JPM trades or matching RISK-OFF signal combinations exist, so this setup is weighted neutrally and today's outcome will be used to calibrate future weighting.",
+      "quant_summary": "JPM is in a downtrend, trading below both its SMA50 ($331.01) and SMA200 ($323.72), with lower highs and lower lows, bearish MACD, and OBV showing distribution. A mean reversion score of 10 indicates momentum continuation rather than a bounce, so the next 5-10 days favor a test of support at $309.18, with a break below opening room toward the 52W low at $275.06. A reclaim of $329.91 resistance would invalidate the bearish bias.",
+      "mean_reversion_signals": [
+        "Within 15% of 52W low"
+      ],
+      "current_price": 312.69,
+      "ret_1m": -0.0859,
+      "ret_3m": -0.1178,
+      "ret_6m": 0.0069,
+      "week52_high": 364.68,
+      "week52_low": 275.06,
+      "pct_from_52w_high": -14.3,
+      "high_52w": 364.68,
+      "low_52w": 275.06,
+      "indicators": {
+        "rsi_14": 36.6,
+        "macd_bullish": false,
+        "macd_histogram_expanding": false,
+        "stoch_k": 29.8,
+        "bb_pct": 0.234,
+        "volume_ratio": 1.17,
+        "obv_trend": "down",
+        "sma_50": 331.01,
+        "sma_200": 323.72,
+        "cross_signal": null,
+        "current_price": 312.69,
+        "ret_1w": -0.0256,
+        "ret_1m": -0.0859,
+        "ret_3m": -0.1178,
+        "ret_6m": 0.0069,
+        "week52_high": 364.68,
+        "week52_low": 275.06,
+        "pct_from_52w_high": -14.3,
+        "atr_14": 7.29,
+        "atr_pct": 2.33
+      },
+      "key_levels": {
+        "support": 309.18,
+        "resistance": 329.91,
+        "support_levels": [
+          309.18
+        ],
+        "resistance_levels": [
+          329.91,
+          344.4,
+          359.8
+        ]
+      },
+      "candidate_score": 1.0,
+      "candidate_signals": [
+        "fresh_catalyst"
+      ],
+      "swarm_memory_hits": 0
+    },
+    {
+      "ticker": "AVGO",
+      "quant_score": 57,
+      "direction": "SHORT",
+      "trade_type": "momentum",
+      "forward_bias": "bearish",
+      "mean_reversion_score": 18,
+      "trend": "downtrend",
+      "rsi_14": 46.2,
+      "macd_signal": "bearish",
+      "volume_trend": "neutral",
+      "support": 289.77,
+      "resistance": 346.06,
+      "key_patterns": [
+        "bearish_ma_stack",
+        "higher_highs_higher_lows"
+      ],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "price_action",
+          "momentum_oscillators"
+        ],
+        "conflicts": [
+          "volume diverging from price direction"
+        ],
+        "confidence_note": "2/3 signal sources confirming; conflicts: volume diverging from price direction"
+      },
+      "data_conflicts": [
+        "Candidate direction hint is LONG, but mean_reversion_score of 18 (<30) with negative trend favors continuation, so the rule-based direction is SHORT",
+        "OBV trend is up while price is below both SMA50 and SMA200 and MACD is bearish",
+        "Volume ratio of 1.22x does not confirm price direction",
+        "Momentum flagged as accelerating, yet 1W, 1M and 3M returns are all roughly flat to slightly negative",
+        "Higher highs/higher lows pattern conflicts with the bearish moving-average stack"
+      ],
+      "pattern_learning_note": "No prior AVGO trades or RISK-OFF history exist for this signal combination, so neutral weighting applies and today's outcome will serve as the first data point.",
+      "quant_summary": "AVGO remains in a downtrend below its SMA50 ($335) and SMA200 ($366), with bearish MACD and a mean reversion score of 18 indicating continuation rather than a bounce. Over the next 5-10 days, the bias is bearish, and a failed rally into $346 resistance would target a retest of $289.77 support, with a break below opening the path toward $278. The main risk to this view is a reclaim of $346, which would weaken the short setup.",
+      "mean_reversion_signals": [
+        "Price 14% below SMA200",
+        "Within 15% of 52W low"
+      ],
+      "current_price": 316.37,
+      "ret_1m": -0.047,
+      "ret_3m": -0.1244,
+      "ret_6m": -0.1767,
+      "week52_high": 493.32,
+      "week52_low": 278.0,
+      "pct_from_52w_high": -35.9,
+      "high_52w": 493.32,
+      "low_52w": 278.0,
+      "indicators": {
+        "rsi_14": 46.2,
+        "macd_bullish": false,
+        "macd_histogram_expanding": false,
+        "stoch_k": 42.0,
+        "bb_pct": 0.339,
+        "volume_ratio": 1.22,
+        "obv_trend": "up",
+        "sma_50": 335.03,
+        "sma_200": 366.17,
+        "cross_signal": null,
+        "current_price": 316.37,
+        "ret_1w": -0.0805,
+        "ret_1m": -0.047,
+        "ret_3m": -0.1244,
+        "ret_6m": -0.1767,
+        "week52_high": 493.32,
+        "week52_low": 278.0,
+        "pct_from_52w_high": -35.9,
+        "atr_14": 17.58,
+        "atr_pct": 5.56
+      },
+      "key_levels": {
+        "support": 289.77,
+        "resistance": 346.06,
+        "support_levels": [
+          289.77,
+          278.0
+        ],
+        "resistance_levels": [
+          346.06,
+          352.4,
+          366.55
+        ]
+      },
+      "candidate_score": 1.0,
+      "candidate_signals": [
+        "fresh_catalyst"
+      ],
+      "swarm_memory_hits": 0
+    },
+    {
+      "ticker": "INTC",
+      "quant_score": 54,
+      "direction": "SHORT",
+      "trade_type": "momentum",
+      "forward_bias": "bearish",
+      "mean_reversion_score": 25,
+      "trend": "downtrend",
+      "rsi_14": 42.9,
+      "macd_signal": "bullish",
+      "volume_trend": "neutral",
+      "support": 51.51,
+      "resistance": 64.06,
+      "key_patterns": [
+        "death_cross",
+        "bearish_ma_stack",
+        "lower_highs_lower_lows",
+        "bb_midband_coil"
+      ],
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "price_action"
+        ],
+        "conflicts": [
+          "volume diverging from price direction",
+          "RSI bearish but MACD bullish"
+        ],
+        "confidence_note": "1/3 signal sources confirming; conflicts: volume diverging from price direction; RSI bearish but MACD bullish"
+      },
+      "data_conflicts": [
+        "Candidate direction hint is LONG, but mean reversion score of 25 (<30) with negative momentum favors continuation, so the setup is SHORT. The hint is overridden.",
+        "RSI (42.9) is bearish-leaning while MACD is reported bullish (MACD above signal line).",
+        "Volume is 0.75x the 20-day average and does not confirm price, while OBV trend is up.",
+        "Momentum is flagged as accelerating, yet 1W, 1M and 3M returns are all near zero, so the acceleration flag is not supported by the return figures.",
+        "Price is 35% below SMA200 (extreme dislocation), which is a mean-reversion argument that conflicts with the continuation read."
+      ],
+      "pattern_learning_note": "No prior INTC trades or RISK-OFF history exist for these signal combinations, so neutral weighting applies and today's outcome will inform future weighting.",
+      "quant_summary": "INTC is in a confirmed downtrend with a death cross, bearish MA stack, and lower highs, and it trades 35% below its SMA200 with a mean reversion score of only 25, so continuation is favored over a bounce. Over the next 5-10 days, the base case is a failed rally into the $64.06 resistance, with rejection there opening a retest of the $51.51 support and a possible break toward $49.16. A close above $64.06 on expanding volume would invalidate the bearish read, and the low-volume, low-confidence signal mix means the setup warrants a reduced position size.",
+      "mean_reversion_signals": [
+        "Price 35% below SMA200 \u2014 extreme dislocation"
+      ],
+      "current_price": 57.55,
+      "ret_1m": -0.01,
+      "ret_3m": -0.4409,
+      "ret_6m": -0.508,
+      "week52_high": 142.35,
+      "week52_low": 34.95,
+      "pct_from_52w_high": -59.6,
+      "high_52w": 142.35,
+      "low_52w": 34.95,
+      "indicators": {
+        "rsi_14": 42.9,
+        "macd_bullish": true,
+        "macd_histogram_expanding": false,
+        "stoch_k": 56.8,
+        "bb_pct": 0.487,
+        "volume_ratio": 0.75,
+        "obv_trend": "up",
+        "sma_50": 76.93,
+        "sma_200": 88.25,
+        "cross_signal": "death_cross",
+        "current_price": 57.55,
+        "ret_1w": -0.0874,
+        "ret_1m": -0.01,
+        "ret_3m": -0.4409,
+        "ret_6m": -0.508,
+        "week52_high": 142.35,
+        "week52_low": 34.95,
+        "pct_from_52w_high": -59.6,
+        "atr_14": 4.56,
+        "atr_pct": 7.93
+      },
+      "key_levels": {
+        "support": 51.51,
+        "resistance": 64.06,
+        "support_levels": [
+          51.51,
+          49.16
+        ],
+        "resistance_levels": [
+          64.06,
+          95.68,
+          106.69
+        ]
+      },
+      "candidate_score": 1.0,
+      "candidate_signals": [
+        "fresh_catalyst"
       ],
       "swarm_memory_hits": 0
     }
   ],
-  "total_analysed": 8,
-  "macro_regime": "NEUTRAL",
+  "total_analysed": 9,
+  "macro_regime": "RISK-OFF",
   "pattern_history_loaded": true,
-  "generated_at": "2026-12-09 15:50 UTC"
+  "generated_at": "2026-12-10 06:23 UTC"
 }

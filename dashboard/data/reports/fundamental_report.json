@@ -1,43 +1,42 @@
 {
   "fundamental_analyses": [
     {
-      "ticker": "COIN",
-      "fundamental_score": 43,
+      "ticker": "UNH",
+      "fundamental_score": 57,
       "direction": "SHORT",
-      "valuation_vs_peers": "Trailing P/E is N/A, so P/S is used: COIN's 5.29 is below the peer median P/S of 11.13 (peer avg 9.90), but its 0.1% operating margin and -12.9% net margin do not support a valuation discount-to-peers thesis on profitability.",
-      "price_vs_intrinsic_value": "-52.5% discount vs peer median P/S of 11.13 (-46.6% vs peer average P/S of 9.90); trailing P/E unavailable.",
-      "dislocation_opportunity": false,
-      "pe_ratio": null,
-      "pe_peer_average": 29.1,
-      "revenue_growth_yoy": 0.094,
-      "operating_margin": 0.001,
-      "roic": 0.053,
-      "net_debt_ebitda": -1.18,
+      "valuation_vs_peers": "UNH trades at a trailing P/E of 20.47 versus a four-peer median of 27.58 (ELV 16.52, CNC 22.50, HQY 32.65, HUM 41.49; MOH N/A) and a peer average of 28.30, while forward P/E is 15.33.",
+      "price_vs_intrinsic_value": "-25.8% discount to the peer median P/E of 27.58 (20.47 vs 27.58).",
+      "dislocation_opportunity": true,
+      "pe_ratio": 20.47,
+      "pe_peer_average": 28.3,
+      "revenue_growth_yoy": 0.118,
+      "operating_margin": 0.059,
+      "roic": 0.082,
+      "net_debt_ebitda": 1.96,
       "peers_used": [
-        "NDAQ",
-        "MSCI",
-        "CBOE",
-        "TW",
-        "FDS"
+        "ELV",
+        "HUM",
+        "CNC",
+        "MOH",
+        "HQY"
       ],
       "setup_type": "Distressed/Turnaround",
       "margin_trend": "Stable",
       "fcf_positive": true,
-      "leverage_vs_peers": "Higher",
+      "leverage_vs_peers": "Similar",
       "default_risk": "High",
       "key_strengths": [
-        "P/S of 5.29 vs peer median 11.13 (52.5% discount)",
-        "Free cash flow of $3.7B (FCF positive)",
-        "Gross margin of 85.3% vs peer median of 82.9%"
+        "Trailing P/E of 20.47 is 25.8% below the peer median of 27.58 and well below the peer average of 28.30.",
+        "Operating margin of 5.9% is above the peer median of 1.9% and above ELV's 4.0%.",
+        "ROE of 15.8% and FCF of $26.5B indicate positive returns and cash generation."
       ],
       "key_concerns": [
-        "Operating margin of 0.1% vs peer median of 44.1%",
-        "Net margin of -12.9% vs peer average of 33.7% (positive for NDAQ, MSCI, CBOE, TW, FDS)",
-        "D/E of 49.40 vs peer average of 45.79, and above the >5 high-default-risk threshold",
-        "ROE of -4.7%, negative despite $1.3B TTM net income and EPS of -2.77",
-        "Beta of 3.41 and revenue growth of 9.4%, below the 15% growth threshold"
+        "Current ratio of 0.74 is below 1.0, which triggers the High default-risk rule.",
+        "D/E of 70.43 exceeds the Distressed threshold of 3 (peer average D/E 70.76, so leverage is in line with peers).",
+        "ROIC of 8.2% and net margin of 3.5% sit well below HQY's 27.6% operating and 18.4% net margins, and the 0.74 current ratio flags short-term liquidity risk.",
+        "Historical financials are unavailable and three cross-source conflicts were resolved conservatively (revenue diff 17.4% to 20.4%, EPS diff 35.8%), reducing confidence in the inputs."
       ],
-      "fundamental_summary": "COIN trades at a 52.5% discount to peer median P/S (5.29 vs 11.13), but its 0.1% operating margin and -12.9% net margin trail every peer. Leverage is higher than peers (D/E 49.40 vs peer average 45.79) and the default-risk flag is High, while FCF of $3.7B and a 9.4% revenue growth rate are the main offsets. Profitability and balance-sheet signals point to deterioration versus peers, so the score is 43 and the direction is SHORT despite the valuation discount.",
+      "fundamental_summary": "UNH screens cheap on trailing P/E (20.47 vs peer median 27.58, a 25.8% discount) and has above-median operating (5.9%) and net (3.5%) margins with 11.8% revenue growth. However, a current ratio of 0.74 and D/E of 70.43 trigger distress flags, which block a LONG signal, so the direction is SHORT. Because the valuation discount is paired with ROE of 15.8%, the dislocation flag is true, but the score is held down by liquidity and data-quality concerns.",
       "_data_sources": {
         "fundamental_score": "live_api_only",
         "direction": "live_api_only",
@@ -61,24 +60,24 @@
       "data_conflicts": [
         {
           "metric": "revenue (EDGAR override)",
-          "yfinance_value": 5441357824,
-          "sec_edgar_value": 3108383000.0,
-          "diff_pct": 42.9,
+          "yfinance_value": 450059010048,
+          "sec_edgar_value": 371622000000.0,
+          "diff_pct": 17.4,
           "resolution": "sec_edgar used (ground truth \u2014 filed document)"
         },
         {
-          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
-          "yfinance_value": -2.77,
-          "sec_edgar_value": 0.37,
-          "diff_pct": 113.4,
-          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
+          "metric": "eps (EDGAR override)",
+          "yfinance_value": 17.57,
+          "sec_edgar_value": 23.86,
+          "diff_pct": 35.8,
+          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
         },
         {
           "metric": "revenue_ttm (fmp vs reconciled)",
-          "yf_av_value": 3108383000.0,
-          "fmp_value": 7181325000,
-          "diff_pct": 131.0,
-          "conservative_value": 3108383000.0,
+          "yf_av_value": 371622000000.0,
+          "fmp_value": 447567000000,
+          "diff_pct": 20.4,
+          "conservative_value": 371622000000.0,
           "resolution": "yf_av used (conservative)"
         }
       ],
@@ -92,135 +91,27 @@
         ],
         "conflicts_count": 3
       },
-      "market_cap": 28781109248,
-      "beta": 3.407,
-      "current_ratio": 2.425,
-      "avg_daily_volume": 9486512,
-      "current_price": 108.705,
+      "market_cap": 322281406464,
+      "beta": 0.557,
+      "current_ratio": 0.739,
+      "avg_daily_volume": 6267901,
+      "current_price": 359.68,
       "analyst_rating_history": {
-        "num_analysts": 35,
-        "avg_target_price": 179.25,
-        "target_high": 280.0,
-        "target_low": 85.0,
-        "implied_upside_pct": 64.9,
+        "num_analysts": 26,
+        "avg_target_price": 471.96,
+        "target_high": 531.0,
+        "target_low": 354.03,
+        "implied_upside_pct": 31.2,
         "current_consensus": "Buy",
         "consensus_source": "yahoo_finance_live"
       },
-      "analyst_consensus_target": 179.25,
-      "analyst_target_upside_pct": 64.9,
-      "analyst_count": 35,
+      "analyst_consensus_target": 471.96,
+      "analyst_target_upside_pct": 31.2,
+      "analyst_count": 26,
       "setup_checklist": {
         "fcf_positive": true
       },
-      "candidate_score": 3.5,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "dislocation_screen(-20%_1m)",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "LLY",
-      "fundamental_score": 58,
-      "direction": "LONG",
-      "valuation_vs_peers": "Trailing P/E of 46.05 is 13.2% above the peer median of 40.68 and 19.1% below the peer average of 56.90, while P/S of 14.57 is well above the peer median of 5.23.",
-      "price_vs_intrinsic_value": "+13.2% premium vs peer median P/E (46.05 vs 40.68)",
-      "dislocation_opportunity": false,
-      "pe_ratio": 46.05,
-      "pe_peer_average": 56.9,
-      "revenue_growth_yoy": null,
-      "operating_margin": 0.513,
-      "roic": null,
-      "net_debt_ebitda": 1.41,
-      "peers_used": [
-        "JNJ",
-        "MRK",
-        "PFE",
-        "BMY",
-        "RPRX"
-      ],
-      "setup_type": "Distressed/Turnaround",
-      "margin_trend": "Stable",
-      "fcf_positive": true,
-      "leverage_vs_peers": "Higher",
-      "default_risk": "Medium",
-      "key_strengths": [
-        "Operating margin of 51.3% vs peer median of 32.4%",
-        "Net margin of 31.9% and ROE of 86.0%, both well above the peer set",
-        "FCF of $9.3B is positive; Net Debt/EBITDA of 1.41"
-      ],
-      "key_concerns": [
-        "D/E of 122.92 vs peer average of 104.97, so leverage is higher than peers",
-        "P/S of 14.57 vs peer median of 5.23 (about 179% premium)",
-        "Current ratio of 1.39 is below the 1.5 threshold for Low default risk; revenue growth and ROIC are N/A"
-      ],
-      "fundamental_summary": "LLY trades at a 13.2% P/E premium to the peer median (46.05 vs 40.68) with a P/S of 14.57 against a peer median of 5.23. Profitability is the clear strength, with a 51.3% operating margin and 31.9% net margin versus peer medians of 32.4% and 16.2%-range levels, plus positive FCF of $9.3B and Net Debt/EBITDA of 1.41. Leverage (D/E 122.92 vs peer average 104.97) and missing growth/ROIC data limit the score. Setup is flagged Distressed/Turnaround only because the literal D/E >3 rule is triggered; this is a unit-sensitive threshold, and the company is profitable with positive net income.",
-      "_data_sources": {
-        "fundamental_score": "live_api_only",
-        "direction": "live_api_only",
-        "dislocation_opportunity": "live_api_only",
-        "valuation_vs_peers": "live_api_only",
-        "key_strengths": "live_api_only",
-        "key_concerns": "live_api_only",
-        "historical_financials": "live_api",
-        "peer_comparables_multiples": "live_api",
-        "ownership_pct": "live_api",
-        "analyst_fwd_revenue": "yahoo_finance_consensus",
-        "analyst_fwd_eps": "yahoo_finance_consensus",
-        "company_info": "llm_knowledge_display_only",
-        "management_team": "llm_knowledge_display_only",
-        "analyst_rating_trend": "llm_knowledge_display_only",
-        "analyst_consensus_targets": "yahoo_finance_live",
-        "cap_table_holders": "llm_knowledge_display_only",
-        "market_analysis": "llm_knowledge_display_only",
-        "setup_checklist_narrative": "llm_knowledge_display_only"
-      },
-      "data_conflicts": [
-        {
-          "metric": "revenue (EDGAR override)",
-          "yfinance_value": 86461997056,
-          "sec_edgar_value": 34124000000.0,
-          "diff_pct": 60.5,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
-          "yfinance_value": 30.71,
-          "sec_edgar_value": 5.8,
-          "diff_pct": 81.1,
-          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
-        }
-      ],
-      "data_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources_used": [
-          "yfinance",
-          "sec_edgar"
-        ],
-        "conflicts_count": 2
-      },
-      "market_cap": 1259802853376,
-      "beta": 0.402,
-      "current_ratio": 1.389,
-      "avg_daily_volume": 2715657,
-      "current_price": 1414.325,
-      "analyst_rating_history": {
-        "num_analysts": 30,
-        "avg_target_price": 1509.59,
-        "target_high": 1750.0,
-        "target_low": 940.0,
-        "implied_upside_pct": 6.7,
-        "current_consensus": "Buy",
-        "consensus_source": "yahoo_finance_live"
-      },
-      "analyst_consensus_target": 1509.59,
-      "analyst_target_upside_pct": 6.7,
-      "analyst_count": 30,
-      "setup_checklist": {
-        "fcf_positive": true
-      },
-      "candidate_score": 3.25,
+      "candidate_score": 2.75,
       "candidate_signals": [
         "fresh_catalyst",
         "sector_momentum",
@@ -229,13 +120,13 @@
     },
     {
       "ticker": "SATS",
-      "fundamental_score": 44,
+      "fundamental_score": 43,
       "direction": "SHORT",
-      "valuation_vs_peers": "SATS has no computable P/E or P/S (both N/A), so it cannot be compared to the peer median P/E of 27.43 or peer median P/S of 4.35, while its EV/EBITDA of -39.58 sits far below the peer range of -36.75 to 16.85 and its operating margin of -2557.8% is the weakest in the group.",
-      "price_vs_intrinsic_value": "N/A: SATS P/E and P/S are unavailable, so no % premium or discount to peer median P/E (27.43) or P/S (4.35) can be calculated.",
+      "valuation_vs_peers": "SATS has no computable P/E (N/A) or P/S (N/A, market cap N/A), so valuation cannot be compared to the peer P/E average of 27.30 or peer P/S median of 4.22; the valuation sub-score is neutral.",
+      "price_vs_intrinsic_value": "N/A: SATS P/E and P/S are unavailable, so no % premium or discount to peer median valuation can be calculated.",
       "dislocation_opportunity": false,
       "pe_ratio": null,
-      "pe_peer_average": 27.4,
+      "pe_peer_average": 27.3,
       "revenue_growth_yoy": null,
       "operating_margin": -25.578,
       "roic": null,
@@ -253,32 +144,30 @@
       "leverage_vs_peers": "Lower",
       "default_risk": "Low",
       "key_strengths": [
-        "Current ratio of 9.87 vs the 1.5 low-risk threshold",
-        "D/E of 0.12, the lowest in the peer set (peer average 25.14)",
-        "Net Debt/EBITDA of -14.80 indicates a net cash position"
+        "Current ratio of 9.87 vs. the 1.5 threshold for low default risk",
+        "D/E of 0.12 vs. peer average D/E of 25.14 (lowest leverage in the peer group)"
       ],
       "key_concerns": [
-        "Operating margin of -2557.8% vs peer range of -36.1% to 10.2%",
-        "FCF of $-103M, negative against a $10M revenue base",
-        "ROE of -12.6% with net income of $-22M, and ROIC unavailable",
-        "EV/EBITDA of -39.58 vs peer median of approximately -10.5"
+        "Operating margin of -2557.8% vs. peer median of -34.5% (PRCT) and a peer range of -36.1% to +10.2%",
+        "Net income TTM of -$22M and FCF of -$103M, with ROE of -12.6% versus positive ROE/ROIC needed for LONG qualification",
+        "Revenue TTM of $10M with analyst consensus of $3M for both the current and next quarter, and no YoY growth data to confirm stability"
       ],
-      "fundamental_summary": "SATS has a strong liquidity and balance sheet profile (current ratio 9.87, D/E 0.12, net debt/EBITDA -14.80), but profitability is far below peers, with a -2557.8% operating margin, -$22M net income, and -$103M FCF on $10M revenue. Valuation cannot be measured against peers because P/E and P/S are unavailable, and the missing growth and historical data keep the score near neutral, so the metrics point to SHORT rather than the LONG hint.",
+      "fundamental_summary": "SATS has the strongest balance sheet in the peer group (D/E 0.12 vs. peer average 25.14; current ratio 9.87), but its profitability is far below peers, with an operating margin of -2557.8% against a peer median near -34.5%, a TTM net loss of -$22M, and FCF of -$103M. Valuation and growth cannot be computed from the supplied data (P/E, P/S, and revenue growth are N/A), so those components are scored neutrally. The LONG criteria (above-peer metrics and no distress signals) are not met, so the direction is SHORT despite the LONG hint.",
       "fund_mandate": {
         "asset_class": "Equity",
         "exchange": "NASDAQ",
         "sector": "Financial Services",
-        "market_cap_figure": "N/A: market cap not available in live data; size class cannot be assigned",
-        "avg_daily_volume_usd": 22479662,
+        "market_cap_figure": "N/A (market cap not available in live data; size classification cannot be determined)",
+        "avg_daily_volume_usd": 22653753,
         "geography_flags": {
           "russia_exposure": false,
           "mongolia_exposure": false,
           "cambodia_exposure": false,
-          "exposure_detail": "Revenue is believed to be predominantly US-based (training knowledge, unverified). Exact geographic split unknown."
+          "exposure_detail": "Training knowledge: EchoStar's operations are concentrated in the US, with satellite broadband (Hughes) serving customers in Latin America, India, and other international markets. Detailed revenue geography not verified; manual check recommended."
         },
         "peps_check": {
           "clean": null,
-          "notes": "Unverified: manual check required"
+          "notes": "Unverified \u2014 manual check required"
         },
         "setup_type": "Distressed/Turnaround",
         "float_pct": null
@@ -286,25 +175,29 @@
       "company_info": {
         "hq": "Englewood, Colorado, USA",
         "employees": null,
-        "overview": "[Training knowledge, unverified] SATS is the Nasdaq ticker for EchoStar Corporation, a satellite and telecommunications company that became more prominent after its 2023 combination with DISH Network. Its operations have included pay-TV, wireless spectrum, and satellite broadband. The live data provided (revenue of $10M, EBITDA of -$22M) does not match the scale I associate with this business, so the ticker mapping and the financial feed should be verified before relying on this profile. The sector label 'Financial Services' also appears inconsistent with a telecom/satellite operator.",
+        "overview": "Training knowledge, unverified: EchoStar Corporation (Nasdaq: SATS) is a US satellite communications and connectivity company. Its main businesses are satellite broadband and enterprise services through the Hughes brand, and legacy pay-TV and wireless spectrum assets following its combination with DISH Network. The company has been through significant restructuring and spectrum-related transactions in recent years. The live data provided (revenue $10M, EBITDA and net income of -$22M) does not reconcile with a company of this historical scale, so the data source or entity mapping should be verified before relying on any financial figures here.",
         "revenue_segments": [
           {
-            "segment": "Pay-TV (DISH legacy)",
-            "weight_pct": null
+            "segment": "Satellite broadband and enterprise (Hughes)",
+            "weight_pct": 60.0
           },
           {
-            "segment": "Wireless / spectrum",
-            "weight_pct": null
+            "segment": "Pay-TV and legacy video (DISH-related)",
+            "weight_pct": 30.0
           },
           {
-            "segment": "Broadband and satellite services (Hughes)",
-            "weight_pct": null
+            "segment": "Other (spectrum and corporate)",
+            "weight_pct": 10.0
           }
         ],
         "geography_breakdown": [
           {
             "region": "United States",
-            "pct": null
+            "pct": 80.0
+          },
+          {
+            "region": "International (Latin America, India, other)",
+            "pct": 20.0
           }
         ],
         "revenue_segments_source": "llm"
@@ -341,7 +234,7 @@
         },
         {
           "ticker": "BFLY",
-          "company": "Butterfly Network, Inc.",
+          "company": "Butterfly Network",
           "revenue_bn": 0.1,
           "gross_margin_pct": 70.3,
           "ebitda_margin_pct": -33.1,
@@ -350,7 +243,7 @@
         },
         {
           "ticker": "OMCL",
-          "company": "Omnicell, Inc.",
+          "company": "Omnicell",
           "revenue_bn": 1.2,
           "gross_margin_pct": 44.4,
           "ebitda_margin_pct": 7.6,
@@ -359,7 +252,7 @@
         },
         {
           "ticker": "PRCT",
-          "company": "PROCEPT BioRobotics Corporation",
+          "company": "PROCEPT BioRobotics",
           "revenue_bn": 0.4,
           "gross_margin_pct": 63.7,
           "ebitda_margin_pct": -31.5,
@@ -377,7 +270,7 @@
         },
         {
           "ticker": "ASST",
-          "company": "Asset Entities Inc.",
+          "company": "Asset Entities",
           "revenue_bn": 0.0,
           "gross_margin_pct": null,
           "ebitda_margin_pct": -2554.8,
@@ -386,24 +279,25 @@
         }
       ],
       "market_analysis": {
-        "tam_usd": "Not reliably estimated. The relevant markets (US pay-TV, wireless spectrum, satellite broadband) are multi-billion-dollar but are in structural decline or heavy consolidation for pay-TV and face intense competition in broadband.",
-        "growth_rate": "Pay-TV: declining. Satellite broadband: growing from a small base. Wireless: mature.",
+        "tam_usd": "Training knowledge, approximate: global satellite broadband and connectivity market in the tens of billions of USD annually, with rural and enterprise broadband as the core addressable segment. Pay-TV is a shrinking legacy market. Exact sizing is uncertain.",
+        "growth_rate": "Satellite broadband is growing in the high single to low double digits, driven by LEO competition and government and enterprise demand. Pay-TV is in structural decline.",
         "competition_intensity": "High",
-        "sector_trends": "Cord-cutting continues to erode pay-TV subscriptions, while fixed wireless and fiber broadband compete with satellite internet. Direct-to-device satellite connectivity is an emerging area of spectrum-driven investment.",
-        "macro_factors": "Interest rates affect leverage costs for capital-intensive satellite and spectrum businesses. Spectrum auction and FCC regulatory outcomes can materially change asset values."
+        "sector_trends": "LEO constellations such as Starlink and Amazon Kuiper are compressing pricing and share in satellite broadband. Consolidation and spectrum monetisation are active themes in the sector.",
+        "macro_factors": "Interest rates affect the financing cost of satellite capex and debt refinancing. Government broadband funding programmes and spectrum policy decisions can materially shift the competitive landscape."
       },
       "quality_of_earnings": {
         "moat": "Narrow",
         "competitive_advantages": [
-          "Holdings of FCC spectrum licenses and orbital satellite assets (training knowledge, unverified)",
-          "Established satellite broadband customer base through the Hughes business (training knowledge, unverified)"
+          "Licensed spectrum holdings (training knowledge, unverified in detail)",
+          "Established Hughes enterprise and government satellite customer relationships",
+          "Existing satellite fleet and ground infrastructure"
         ],
-        "barriers_to_entry": "High capital costs for satellite constellations and spectrum acquisition, plus regulatory licensing requirements, limit new entrants. These barriers do not protect against substitution by fiber, fixed wireless, or low-earth-orbit competitors.",
-        "sustainability": "Based on the verified data, earnings quality is weak: EBITDA of -$22M and net income of -$22M on $10M revenue imply deeply negative margins. Earnings are not currently sustainable without a major restructuring or asset monetisation. The live data may not reflect the consolidated business, so this assessment should be re-checked."
+        "barriers_to_entry": "High capital cost and regulatory licensing for satellites and spectrum create barriers. These are partly eroded by LEO constellations that have lowered the cost of entry for well-funded competitors.",
+        "sustainability": "Uncertain. Verified live data shows a deeply negative EBITDA and net income relative to revenue, which indicates the current earnings base is not self-sustaining without asset sales or financing."
       },
       "management_team": {
-        "ceo": "Hamid Akhavan, CEO (training knowledge, unverified; roles may have changed). Charles Ergen is the founder and controlling shareholder (training knowledge).",
-        "track_record": "Ergen built DISH into a major pay-TV operator and has a history of large, complex spectrum and satellite transactions. Critics point to heavy leverage and controversial capital allocation. Assessment is based on training knowledge only.",
+        "ceo": "Training knowledge: Hamid Akhavan has served as CEO of EchoStar. Verify current leadership before relying on this.",
+        "track_record": "Mixed. The company has pursued large transactions and spectrum-related restructurings, with outcomes that have been difficult for shareholders to assess. Limited verified information.",
         "red_flags": null
       },
       "analyst_rating_history": {
@@ -412,60 +306,55 @@
         "avg_target_price": null,
         "implied_upside_pct": null,
         "trend_24m": null,
-        "summary": "Analyst coverage and ratings were not provided in the live data and could not be verified from training knowledge. Manual check required.",
+        "summary": "Analyst coverage and rating history are not verified in the live data. Consensus should be checked directly before use.",
         "consensus_source": "yahoo_finance_live"
       },
       "cap_table": {
         "institutional_pct": 3.8,
         "insider_pct": null,
         "float_pct": null,
-        "major_holders": [
-          {
-            "name": "Charles W. Ergen (founder, controlling shareholder; training knowledge, stake size unverified)",
-            "pct": null
-          }
-        ]
+        "major_holders": []
       },
       "setup_checklist": {
         "setup_type": "Distressed/Turnaround",
         "revenue_cagr_3yr": null,
         "above_20pct_threshold": null,
         "margin_trend": "Stable",
-        "sustainability_assessment": "Verified data: revenue $10M; EBITDA -$22M (EBITDA margin -2554.8% per comparables table); net income -$22M. Revenue trend over 3 years is unavailable because the historical array is empty. Margin direction is therefore not determinable from the data provided, though the current EBITDA margin is severely negative. FCF yield and ROIC are unavailable. Forward consensus revenue falls from 2,732,000 (0q) to 2,572,500 (+1q), a decline of about 5.8%, which points to shrinking top-line expectations in the near term.",
-        "tam_room_to_grow": "The relevant markets are US pay-TV (declining), satellite broadband (growing from a small base), and wireless spectrum (mature). Approximate sizes and SATS's share are not verified. The company appears to be losing share in pay-TV and facing fixed wireless and fiber competition in broadband. Growth prospects depend on satellite broadband and direct-to-device connectivity.",
+        "sustainability_assessment": "Revenue of $10M is verified, but no prior-period revenue is available, so YoY growth cannot be computed. EBITDA of -$22M and net income of -$22M imply a deeply negative EBITDA margin (live comparables show -2554.8%), which is declining in quality rather than improving. Operating margin direction cannot be confirmed because no historical series was provided. FCF yield and ROIC are unavailable. The margin_trend of 'Stable' is a placeholder that is not supported by verified history, and the live data's scale does not reconcile with the company's known size, so these figures should be verified before use.",
+        "tam_room_to_grow": "Training knowledge, approximate: the satellite broadband addressable market is a multi-billion to tens-of-billions USD opportunity, and it is growing at a high single to low double digit rate. SATS (via Hughes) holds a meaningful but declining share against Starlink, which is taking share in consumer and rural broadband. Pay-TV, a large part of the legacy business, is contracting. The company is likely losing share versus LEO peers, but precise share figures are unverified.",
         "eps_growth_consistent": null,
         "fcf_positive": false,
         "leverage_vs_peers": "Lower",
         "default_risk": "Low",
         "upcoming_catalysts": [
-          "Earnings: Q1 2026 results (~early May 2026; date and consensus EPS not verified)",
-          "Earnings: Q2 2026 results (~early August 2026; date and consensus EPS not verified)",
-          "Regulatory: FCC spectrum and licensing actions affecting satellite assets (timing unverified)",
-          "Corporate: Possible asset sales, spectrum monetisation, or restructuring announcements (timing unverified)"
+          "Earnings \u2014 Q1 2026 results (~early May 2026), analyst consensus EPS unverified; check Yahoo Finance for the confirmed date and consensus",
+          "Spectrum and asset transactions \u2014 announcements on spectrum monetisation or sale agreements (~Q2 2026), timing unverified",
+          "Regulatory \u2014 FCC spectrum licensing or transfer decisions affecting EchoStar holdings (~Q2 2026), timing unverified",
+          "Debt and capital markets \u2014 refinancing or debt-related announcements (~Q2 2026), timing unverified"
         ],
         "key_risks": [
-          "Revenue base and scale: the verified $10M revenue against -$22M EBITDA implies unsustainable burn, Financial, High",
-          "Pay-TV cord-cutting erodes legacy subscription revenue, Competitive, High",
-          "Fixed wireless and fiber broadband compete with satellite internet pricing and share, Competitive, Medium",
-          "Leverage and debt refinancing risk from the DISH combination (training knowledge, unverified), Financial, High",
-          "FCC licensing and spectrum regulatory outcomes could impair asset values, Regulatory, Medium",
-          "Forward consensus revenue down about 5.8% (2,732,000 to 2,572,500), Operational, Medium"
+          "LEO competition from Starlink and Amazon Kuiper eroding Hughes broadband subscriber base and pricing \u2014 Competitive",
+          "Continued pay-TV subscriber decline reducing legacy revenue base \u2014 Financial",
+          "Negative EBITDA (-$22M verified) and net loss creating funding dependence on asset sales or new financing \u2014 Financial",
+          "Spectrum licence transfer or regulatory approval delays affecting monetisation plans \u2014 Regulatory",
+          "Integration and execution risk from large transactions and restructuring \u2014 Operational",
+          "Interest rate sensitivity of debt refinancing and satellite capex funding \u2014 Macro"
         ],
         "moat_strength": "Narrow",
-        "near_term_catalyst": "No scheduled catalyst within 30 days verified. Next likely event: Q1 2026 earnings (~early May 2026; date and consensus not verified)."
+        "near_term_catalyst": "No confirmed scheduled catalyst within 30 days can be verified from the provided data. Next likely event: Q1 2026 earnings (~early May 2026), date and consensus EPS to be confirmed."
       },
       "valuation": {
-        "methodology": "EV/EBITDA",
+        "methodology": "P/S",
         "analyst_consensus_target": null,
-        "implied_multiples": "SATS has no computable P/E or P/S (both N/A), so it cannot be compared to the peer median P/E of 27.43 or peer median P/S of 4.35, while its EV/EBITDA of -39.58 sits far below the peer range of -36.75 to 16.85 and its operating margin of -2557.8% is the weakest in the group.",
-        "cheap_vs_peers": "expensive",
+        "implied_multiples": "SATS has no computable P/E (N/A) or P/S (N/A, market cap N/A), so valuation cannot be compared to the peer P/E average of 27.30 or peer P/S median of 4.22; the valuation sub-score is neutral.",
+        "cheap_vs_peers": "fair",
         "near_term_upside_pct": null
       },
-      "market_timing": "The score_result signals are not provided in this request, so timing cannot be confirmed from scoring data. Given negative earnings, a declining forward revenue estimate, and unverified data integrity, the setup does not support a high-conviction near-term entry without further verification.",
+      "market_timing": "The score result is driven by distressed financials and the absence of computable valuation multiples, so the signal is neutral to cautious. Training context suggests the stock is sensitive to spectrum monetisation news and LEO competitive dynamics, but no verified technical level or dated catalyst supports a near-term entry view.",
       "investment_thesis_bullets": [
-        "Verified live data shows revenue of $10M, EBITDA of -$22M, and net income of -$22M, with an EBITDA margin of -2554.8%, the weakest in the peer group.",
-        "Forward consensus revenue declines about 5.8% (2,732,000 to 2,572,500), and no peer comparison of growth is possible because SATS has no computable P/E or P/S.",
-        "Training knowledge (unverified): SATS maps to EchoStar, whose value rests on spectrum licences and satellite assets. The live financials appear inconsistent with that scale, so the data feed should be reconciled before any position decision."
+        "Live data shows revenue of $10M against EBITDA and net income of -$22M each, a severely loss-making profile with no computable valuation multiples.",
+        "Versus peers, SATS shows the most negative EBITDA margin in the set (-2554.8%), far below BFLY (-33.1%) and PRCT (-31.5%), and the 0.0 D/E figure is not comparable to peers' 0.1\u20130.77.",
+        "Training knowledge, unverified: value depends on spectrum asset monetisation and the outcome of the Hughes broadband business against LEO competitors, so hold decisions should rest on verified transaction and financing news."
       ],
       "_data_sources": {
         "fundamental_score": "live_api_only",
@@ -509,382 +398,25 @@
       "beta": 13.266,
       "current_ratio": 9.874,
       "avg_daily_volume": 313677,
-      "current_price": 71.665,
+      "current_price": 72.22,
       "analyst_consensus_target": null,
       "analyst_target_upside_pct": null,
       "analyst_count": null,
-      "candidate_score": 3.25,
-      "candidate_signals": [
-        "dislocation_screen(-24%_1m)",
-        "sector_momentum",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "GOOGL",
-      "fundamental_score": 68,
-      "direction": "LONG",
-      "valuation_vs_peers": "Trailing P/E of 14.95 sits 28.2% below the peer median P/E of 20.82 (META 22.03, RDDT 19.61, PINS 83.96, MTCH 14.40; SNAP N/A), with forward P/E of 18.38.",
-      "price_vs_intrinsic_value": "28.2% discount to peer median P/E (14.95 vs 20.82)",
-      "dislocation_opportunity": true,
-      "pe_ratio": 14.95,
-      "pe_peer_average": 35.0,
-      "revenue_growth_yoy": 0.151,
-      "operating_margin": 0.333,
-      "roic": 0.218,
-      "net_debt_ebitda": -0.76,
-      "peers_used": [
-        "META",
-        "RDDT",
-        "PINS",
-        "MTCH",
-        "SNAP"
-      ],
-      "setup_type": "Distressed/Turnaround",
-      "margin_trend": "Stable",
-      "fcf_positive": false,
-      "leverage_vs_peers": "Lower",
-      "default_risk": "High",
-      "key_strengths": [
-        "ROE of 44.3% and ROIC of 21.8% confirm profitability quality",
-        "Operating margin of 33.3% is above the peer median of 29.4%",
-        "Net debt/EBITDA of -0.76 indicates a net cash position",
-        "Trailing P/E of 14.95 is 28.2% below the peer median of 20.82"
-      ],
-      "key_concerns": [
-        "FCF of -$1.2B is negative",
-        "D/E of 22.19 is well above the peer average of 66.67 for D/E? No: it is below the peer average, but still above the rule threshold of 5 and 3 for distress flags",
-        "Gross margin of 60.9% is below the peer median of 79.0%",
-        "Three cross-source conflicts, including EPS of 5.80 (SEC EDGAR) vs 18.94 (yfinance), lower data reliability"
-      ],
-      "fundamental_summary": "GOOGL trades at a trailing P/E of 14.95, a 28.2% discount to the peer median of 20.82, with ROE of 44.3% and operating margin of 33.3% above peer medians. Its D/E of 22.19 triggers the distress setup rule and default risk flag, though it is below the peer average D/E of 66.67 and net debt/EBITDA is -0.76. Negative FCF of -$1.2B and gross margin below peers temper the LONG score of 68.",
-      "_data_sources": {
-        "fundamental_score": "live_api_only",
-        "direction": "live_api_only",
-        "dislocation_opportunity": "live_api_only",
-        "valuation_vs_peers": "live_api_only",
-        "key_strengths": "live_api_only",
-        "key_concerns": "live_api_only",
-        "historical_financials": "live_api",
-        "peer_comparables_multiples": "live_api",
-        "ownership_pct": "live_api",
-        "analyst_fwd_revenue": "yahoo_finance_consensus",
-        "analyst_fwd_eps": "yahoo_finance_consensus",
-        "company_info": "llm_knowledge_display_only",
-        "management_team": "llm_knowledge_display_only",
-        "analyst_rating_trend": "llm_knowledge_display_only",
-        "analyst_consensus_targets": "yahoo_finance_live",
-        "cap_table_holders": "llm_knowledge_display_only",
-        "market_analysis": "llm_knowledge_display_only",
-        "setup_checklist_narrative": "llm_knowledge_display_only"
-      },
-      "data_conflicts": [
-        {
-          "metric": "revenue (EDGAR override)",
-          "yfinance_value": 471097999360,
-          "sec_edgar_value": 307394000000.0,
-          "diff_pct": 34.7,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "eps (EDGAR override)",
-          "yfinance_value": 18.94,
-          "sec_edgar_value": 5.8,
-          "diff_pct": 69.4,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "revenue_ttm (fmp vs reconciled)",
-          "yf_av_value": 307394000000.0,
-          "fmp_value": 402836000000,
-          "diff_pct": 31.0,
-          "conservative_value": 307394000000.0,
-          "resolution": "yf_av used (conservative)"
-        }
-      ],
-      "data_confidence": {
-        "level": "medium",
-        "sources_count": 3,
-        "sources_used": [
-          "yfinance",
-          "sec_edgar",
-          "fmp"
-        ],
-        "conflicts_count": 3
-      },
-      "market_cap": 3480615649280,
-      "beta": 1.197,
-      "current_ratio": 2.786,
-      "avg_daily_volume": 33619025,
-      "current_price": 283.115,
-      "analyst_rating_history": {
-        "num_analysts": 55,
-        "avg_target_price": 392.67,
-        "target_high": 500.0,
-        "target_low": 300.0,
-        "implied_upside_pct": 38.7,
-        "current_consensus": "Strong Buy",
-        "consensus_source": "yahoo_finance_live"
-      },
-      "analyst_consensus_target": 392.67,
-      "analyst_target_upside_pct": 38.7,
-      "analyst_count": 55,
-      "setup_checklist": {
-        "fcf_positive": false
-      },
       "candidate_score": 2.75,
       "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "UNH",
-      "fundamental_score": 58,
-      "direction": "LONG",
-      "valuation_vs_peers": "Trailing P/E of 20.38 sits about 26% below the peer median of 27.64 (peer average 28.20; ELV 16.35, CNC 21.95, HQY 33.32, HUM 41.34), while forward P/E of 15.35 implies earnings expansion.",
-      "price_vs_intrinsic_value": "26.3% discount to the peer median trailing P/E of 27.64 (20.38 vs 27.64).",
-      "dislocation_opportunity": true,
-      "pe_ratio": 20.38,
-      "pe_peer_average": 28.2,
-      "revenue_growth_yoy": 0.118,
-      "operating_margin": 0.059,
-      "roic": 0.082,
-      "net_debt_ebitda": 1.96,
-      "peers_used": [
-        "ELV",
-        "HUM",
-        "CNC",
-        "MOH",
-        "HQY"
-      ],
-      "setup_type": "Event-Driven",
-      "margin_trend": "Stable",
-      "fcf_positive": true,
-      "leverage_vs_peers": "Similar",
-      "default_risk": "High",
-      "key_strengths": [
-        "Trailing P/E of 20.38 is about 26% below the peer median of 27.64.",
-        "Net margin of 3.5% is above the peer median of about 0.8% (ELV 2.5%, HUM 0.8%, CNC 0.8%, MOH -0.1%).",
-        "ROE of 15.8% and ROIC of 8.2% are positive, supporting the dislocation test.",
-        "FCF of $26.5B is positive, and revenue grew 11.8% YoY."
-      ],
-      "key_concerns": [
-        "Current ratio of 0.74 is below 1.0, which triggers the High default-risk flag.",
-        "Gross margin of 20.0% is well below ELV's 26.4% and HQY's 72.4%.",
-        "Three cross-source data conflicts (revenue and EPS overrides of 17.4%, 35.0%, and 20.4%) reduce data reliability.",
-        "Net debt/EBITDA of 1.96 and D/E of 70.43 are in line with the peer average D/E of 70.76, so leverage gives no relative edge."
-      ],
-      "fundamental_summary": "UNH trades at a 26% discount to the peer median trailing P/E (20.38 vs 27.64) with a 3.5% net margin above peers and positive FCF of $26.5B. Its 0.74 current ratio and leverage in line with peers (D/E 70.43 vs 70.76) temper the score, and no peer growth or historical margin data is available to confirm a trend.",
-      "_data_sources": {
-        "fundamental_score": "live_api_only",
-        "direction": "live_api_only",
-        "dislocation_opportunity": "live_api_only",
-        "valuation_vs_peers": "live_api_only",
-        "key_strengths": "live_api_only",
-        "key_concerns": "live_api_only",
-        "historical_financials": "live_api",
-        "peer_comparables_multiples": "live_api",
-        "ownership_pct": "live_api",
-        "analyst_fwd_revenue": "yahoo_finance_consensus",
-        "analyst_fwd_eps": "yahoo_finance_consensus",
-        "company_info": "llm_knowledge_display_only",
-        "management_team": "llm_knowledge_display_only",
-        "analyst_rating_trend": "llm_knowledge_display_only",
-        "analyst_consensus_targets": "yahoo_finance_live",
-        "cap_table_holders": "llm_knowledge_display_only",
-        "market_analysis": "llm_knowledge_display_only",
-        "setup_checklist_narrative": "llm_knowledge_display_only"
-      },
-      "data_conflicts": [
-        {
-          "metric": "revenue (EDGAR override)",
-          "yfinance_value": 450059010048,
-          "sec_edgar_value": 371622000000.0,
-          "diff_pct": 17.4,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "eps (EDGAR override)",
-          "yfinance_value": 17.67,
-          "sec_edgar_value": 23.86,
-          "diff_pct": 35.0,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "revenue_ttm (fmp vs reconciled)",
-          "yf_av_value": 371622000000.0,
-          "fmp_value": 447567000000,
-          "diff_pct": 20.4,
-          "conservative_value": 371622000000.0,
-          "resolution": "yf_av used (conservative)"
-        }
-      ],
-      "data_confidence": {
-        "level": "medium",
-        "sources_count": 3,
-        "sources_used": [
-          "yfinance",
-          "sec_edgar",
-          "fmp"
-        ],
-        "conflicts_count": 3
-      },
-      "market_cap": 322684616704,
-      "beta": 0.557,
-      "current_ratio": 0.739,
-      "avg_daily_volume": 6267901,
-      "current_price": 360.13,
-      "analyst_rating_history": {
-        "num_analysts": 26,
-        "avg_target_price": 471.96,
-        "target_high": 531.0,
-        "target_low": 354.03,
-        "implied_upside_pct": 31.1,
-        "current_consensus": "Buy",
-        "consensus_source": "yahoo_finance_live"
-      },
-      "analyst_consensus_target": 471.96,
-      "analyst_target_upside_pct": 31.1,
-      "analyst_count": 26,
-      "setup_checklist": {
-        "fcf_positive": true
-      },
-      "candidate_score": 2.75,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "WMT",
-      "fundamental_score": 33,
-      "direction": "SHORT",
-      "valuation_vs_peers": "P/E of 47.48 is roughly 167% above the peer median of 17.79 (and 91% above the 24.80 peer average), while operating margin of 4.1% and net margin of 2.8% sit below the peer median operating margin of 5.2% and net margin of 4.0%.",
-      "price_vs_intrinsic_value": "Trades at a 166.9% premium to the peer median P/E of 17.79 (P/S of 1.33 is an 84.7% premium to the peer median P/S of 0.72).",
-      "dislocation_opportunity": false,
-      "pe_ratio": 47.48,
-      "pe_peer_average": 24.8,
-      "revenue_growth_yoy": 0.047,
-      "operating_margin": 0.041,
-      "roic": 0.119,
-      "net_debt_ebitda": 1.57,
-      "peers_used": [
-        "COST",
-        "TGT",
-        "DG",
-        "DLTR",
-        "BJ"
-      ],
-      "setup_type": "Short",
-      "margin_trend": "Stable",
-      "fcf_positive": true,
-      "leverage_vs_peers": "Lower",
-      "default_risk": "High",
-      "key_strengths": [
-        "ROIC of 11.9% and ROE of 20.6% indicate positive returns on capital",
-        "Net Debt/EBITDA of 1.57 is a moderate leverage level",
-        "FCF of $4.6B is positive"
-      ],
-      "key_concerns": [
-        "P/E of 47.48 is ~167% above the peer median of 17.79",
-        "Operating margin of 4.1% is below the peer median of 5.2%; net margin of 2.8% is below the peer median of 4.0%",
-        "Current ratio of 0.81 is below 1.0, triggering High default risk",
-        "Revenue growth of 4.7% YoY offers no growth premium to justify the valuation; peer growth data is N/A"
-      ],
-      "fundamental_summary": "WMT's valuation (P/E 47.48) is far above the peer median of 17.79 and the 24.80 peer average, with operating margin (4.1%) and net margin (2.8%) below peer medians. Balance sheet leverage is lower than peers (D/E 77.31 vs. peer average 127.34), but a current ratio of 0.81 keeps default risk flagged as High. The numbers point to a SHORT bias on valuation and profitability versus peers, with no dislocation signal.",
-      "_data_sources": {
-        "fundamental_score": "live_api_only",
-        "direction": "live_api_only",
-        "dislocation_opportunity": "live_api_only",
-        "valuation_vs_peers": "live_api_only",
-        "key_strengths": "live_api_only",
-        "key_concerns": "live_api_only",
-        "historical_financials": "live_api",
-        "peer_comparables_multiples": "live_api",
-        "ownership_pct": "live_api",
-        "analyst_fwd_revenue": "yahoo_finance_consensus",
-        "analyst_fwd_eps": "yahoo_finance_consensus",
-        "company_info": "llm_knowledge_display_only",
-        "management_team": "llm_knowledge_display_only",
-        "analyst_rating_trend": "llm_knowledge_display_only",
-        "analyst_consensus_targets": "yahoo_finance_live",
-        "cap_table_holders": "llm_knowledge_display_only",
-        "market_analysis": "llm_knowledge_display_only",
-        "setup_checklist_narrative": "llm_knowledge_display_only"
-      },
-      "data_conflicts": [
-        {
-          "metric": "revenue (EDGAR override)",
-          "yfinance_value": 745178988544,
-          "sec_edgar_value": 648125000000.0,
-          "diff_pct": 13.0,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "eps (EDGAR override)",
-          "yfinance_value": 2.63,
-          "sec_edgar_value": 1.91,
-          "diff_pct": 27.4,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "revenue_ttm (fmp vs reconciled)",
-          "yf_av_value": 648125000000.0,
-          "fmp_value": 713163000000,
-          "diff_pct": 10.0,
-          "conservative_value": 648125000000.0,
-          "resolution": "yf_av used (conservative)"
-        }
-      ],
-      "data_confidence": {
-        "level": "medium",
-        "sources_count": 3,
-        "sources_used": [
-          "yfinance",
-          "sec_edgar",
-          "fmp"
-        ],
-        "conflicts_count": 3
-      },
-      "market_cap": 988779380736,
-      "beta": 0.508,
-      "current_ratio": 0.814,
-      "avg_daily_volume": 22708017,
-      "current_price": 124.87,
-      "analyst_rating_history": {
-        "num_analysts": 41,
-        "avg_target_price": 136.8,
-        "target_high": 155.0,
-        "target_low": 81.0,
-        "implied_upside_pct": 9.6,
-        "current_consensus": "Buy",
-        "consensus_source": "yahoo_finance_live"
-      },
-      "analyst_consensus_target": 136.8,
-      "analyst_target_upside_pct": 9.6,
-      "analyst_count": 41,
-      "setup_checklist": {
-        "fcf_positive": true
-      },
-      "candidate_score": 2.75,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
+        "dislocation_screen(-23%_1m)",
+        "sector_momentum"
       ]
     },
     {
       "ticker": "CTVA",
-      "fundamental_score": 54,
-      "direction": "SHORT",
-      "valuation_vs_peers": "Trailing P/E of 6.28 is below the peer average of 11.60 and the peer median of 8.84 (CF 8.34, UAN 8.84, SMG 17.68), but forward estimates imply deterioration: Q+1 revenue consensus falls from $2.0B to $1.9B and EPS consensus rises only from $0.01 to $0.33.",
-      "price_vs_intrinsic_value": "29.0% discount to peer median P/E (6.28 vs 8.84); 45.9% discount to peer average P/E (6.28 vs 11.60).",
+      "fundamental_score": 62,
+      "direction": "LONG",
+      "valuation_vs_peers": "Trailing P/E of 6.41 compares with a peer median of 8.87 (CF 8.34, UAN 8.87, SMG 18.52) and a peer average of 11.90, and P/S of 0.69 compares with a peer average of 1.00.",
+      "price_vs_intrinsic_value": "27.7% discount to peer median P/E (6.41 vs 8.87)",
       "dislocation_opportunity": false,
-      "pe_ratio": 6.28,
-      "pe_peer_average": 11.6,
+      "pe_ratio": 6.41,
+      "pe_peer_average": 11.9,
       "revenue_growth_yoy": null,
       "operating_margin": 0.155,
       "roic": null,
@@ -902,18 +434,18 @@
       "leverage_vs_peers": "Lower",
       "default_risk": "High",
       "key_strengths": [
-        "Trailing P/E of 6.28 is 29.0% below the peer median of 8.84 and 45.9% below the peer average of 11.60.",
-        "Operating margin of 15.5% is above the peer median of 13.9%.",
-        "Net debt/EBITDA of 0.39 and FCF of $2.8B on $3.8B EBITDA.",
-        "Current ratio of 1.93 is above the 1.5 low-risk threshold."
+        "Trailing P/E of 6.41 is 27.7% below the peer median of 8.87",
+        "Operating margin of 15.5% is above the peer median of 13.9%",
+        "Free cash flow of $2.8B against $3.8B EBITDA; FCF is positive",
+        "Net debt/EBITDA of 0.39 and current ratio of 1.93"
       ],
       "key_concerns": [
-        "D/E of 30.85 exceeds the 5.0 high-default-risk threshold and the distress threshold of 3.0.",
-        "Q+1 revenue consensus of $1.9B is below the current-quarter estimate of $2.0B, a 5.0% sequential decline.",
-        "ROE and ROIC are N/A, so the dislocation test cannot be confirmed.",
-        "Revenue growth YoY is N/A, and historical financials are unavailable, so margin trend cannot be verified."
+        "D/E of 30.85 is far above the ex-FMC peer average of about 101.9 (lower), but still above the D/E>3 distress threshold",
+        "ROE and ROIC are N/A, so business quality cannot be confirmed and the dislocation test fails",
+        "Revenue growth is N/A and revenue estimates decline from $2.0B (0q) to $1.9B (+1q)",
+        "EPS estimate falls from $0.01 (0q) to $0.33 (+1q) and filed EPS of $1.03 is 18.3% below yfinance's $1.26"
       ],
-      "fundamental_summary": "CTVA screens cheap on trailing P/E (6.28 vs peer median 8.84) and has a 15.5% operating margin above the peer median of 13.9%, with 0.39x net debt/EBITDA. However, D/E of 30.85 triggers distress and high-default-risk flags under the scoring rules, and forward revenue consensus declines from $2.0B to $1.9B, so the LONG condition is not met. Multiple data gaps (ROE, ROIC, revenue growth) keep the score moderate.",
+      "fundamental_summary": "CTVA trades at a 27.7% P/E discount to the peer median (6.41 vs 8.87), with operating margin of 15.5% above the peer median of 13.9% and net debt/EBITDA of 0.39. Leverage is high in absolute terms (D/E 30.85), which triggers the distress setup and High default-risk flags, but it is below the peer average D/E excluding FMC. Growth and ROIC data are unavailable, so the score is pulled toward neutral on those components.",
       "_data_sources": {
         "fundamental_score": "live_api_only",
         "direction": "live_api_only",
@@ -959,41 +491,275 @@
         ],
         "conflicts_count": 2
       },
-      "market_cap": 5281861632,
+      "market_cap": 5391969792,
       "beta": null,
       "current_ratio": 1.934,
       "avg_daily_volume": 30217921,
-      "current_price": 7.915,
+      "current_price": 8.08,
       "analyst_rating_history": {
         "num_analysts": 17,
         "avg_target_price": 12.72,
         "target_high": 16.0,
         "target_low": 10.0,
-        "implied_upside_pct": 60.8,
+        "implied_upside_pct": 57.5,
         "current_consensus": "Buy",
         "consensus_source": "yahoo_finance_live"
       },
       "analyst_consensus_target": 12.72,
-      "analyst_target_upside_pct": 60.8,
+      "analyst_target_upside_pct": 57.5,
       "analyst_count": 17,
       "setup_checklist": {
         "fcf_positive": true
       },
       "candidate_score": 2.5,
       "candidate_signals": [
-        "dislocation_screen(-34%_1m)",
+        "dislocation_screen(-33%_1m)",
         "macro_tailwind"
       ]
     },
     {
-      "ticker": "TSLA",
-      "fundamental_score": 33,
+      "ticker": "NVDA",
+      "fundamental_score": 72,
       "direction": "SHORT",
-      "valuation_vs_peers": "TSLA trades at a trailing P/E of 398.34 versus a peer average of 19.60 (GM 18.46, THO 20.65), and a P/S of 13.68 versus a peer average of 0.90.",
-      "price_vs_intrinsic_value": "Premium of approximately 1,932% to the peer median trailing P/E of 19.6 (398.34 / 19.6 - 1).",
+      "valuation_vs_peers": "NVDA's trailing P/E of 14.06 is well below the peer median of 37.86 (peer average 44.60) across AVGO 40.15, MU 9.12, AMD 93.56, and TXN 35.56, with INTC N/A.",
+      "price_vs_intrinsic_value": "62.9% discount to peer median P/E (14.06 vs 37.86)",
+      "dislocation_opportunity": true,
+      "pe_ratio": 14.06,
+      "pe_peer_average": 44.6,
+      "revenue_growth_yoy": 0.655,
+      "operating_margin": 0.661,
+      "roic": 0.629,
+      "net_debt_ebitda": -0.45,
+      "peers_used": [
+        "AVGO",
+        "MU",
+        "AMD",
+        "INTC",
+        "TXN"
+      ],
+      "setup_type": "Growth",
+      "margin_trend": "Stable",
+      "fcf_positive": true,
+      "leverage_vs_peers": "Lower",
+      "default_risk": "High",
+      "key_strengths": [
+        "Trailing P/E of 14.06 is 62.9% below the peer median of 37.86",
+        "Operating margin of 66.1% exceeds the peer median of 41.1% (AVGO 48.8%, MU 74.6%, AMD 17.8%, INTC 10.3%, TXN 41.1%)",
+        "ROIC of 62.9% and ROE of 117.4% confirm business quality",
+        "Net debt/EBITDA of -0.45 indicates a net cash position; current ratio of 4.08"
+      ],
+      "key_concerns": [
+        "D/E of 14.31 exceeds the 5.0 high-risk threshold, though it is below the peer average D/E of 37.11",
+        "Beta of 2.32 indicates high sensitivity to a RISK-OFF macro backdrop",
+        "Revenue TTM conflict: FMP value of $215.9B is 40.3% below the yfinance value of $361.8B, so the growth and margin base is uncertain",
+        "Three cross-source data conflicts and N/A peer revenue growth reduce data completeness"
+      ],
+      "fundamental_summary": "NVDA screens at a 62.9% P/E discount to the peer median (14.06 vs 37.86), with operating margin of 66.1% and ROIC of 62.9% well above peers. Balance sheet leverage is lower than the peer average D/E of 37.11 but still exceeds the 5.0 high-risk threshold at 14.31, and beta of 2.32 combined with RISK-OFF macro favors a SHORT direction hint despite the valuation discount.",
+      "_data_sources": {
+        "fundamental_score": "live_api_only",
+        "direction": "live_api_only",
+        "dislocation_opportunity": "live_api_only",
+        "valuation_vs_peers": "live_api_only",
+        "key_strengths": "live_api_only",
+        "key_concerns": "live_api_only",
+        "historical_financials": "live_api",
+        "peer_comparables_multiples": "live_api",
+        "ownership_pct": "live_api",
+        "analyst_fwd_revenue": "yahoo_finance_consensus",
+        "analyst_fwd_eps": "yahoo_finance_consensus",
+        "company_info": "llm_knowledge_display_only",
+        "management_team": "llm_knowledge_display_only",
+        "analyst_rating_trend": "llm_knowledge_display_only",
+        "analyst_consensus_targets": "yahoo_finance_live",
+        "cap_table_holders": "llm_knowledge_display_only",
+        "market_analysis": "llm_knowledge_display_only",
+        "setup_checklist_narrative": "llm_knowledge_display_only"
+      },
+      "data_conflicts": [
+        {
+          "metric": "revenue (EDGAR concept mismatch \u2014 skipped)",
+          "yfinance_value": 361808003072,
+          "sec_edgar_value": 60922000000.0,
+          "diff_pct": 83.2,
+          "resolution": "yfinance used \u2014 EDGAR discrepancy >80% indicates wrong XBRL concept"
+        },
+        {
+          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
+          "yfinance_value": 9.45,
+          "sec_edgar_value": 1.19,
+          "diff_pct": 87.4,
+          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
+        },
+        {
+          "metric": "revenue_ttm (fmp vs reconciled)",
+          "yf_av_value": 361808003072,
+          "fmp_value": 215938000000,
+          "diff_pct": 40.3,
+          "conservative_value": 215938000000,
+          "resolution": "fmp used (conservative)"
+        }
+      ],
+      "data_confidence": {
+        "level": "medium",
+        "sources_count": 3,
+        "sources_used": [
+          "yfinance",
+          "sec_edgar",
+          "fmp"
+        ],
+        "conflicts_count": 3
+      },
+      "market_cap": 3207204700160,
+      "beta": 2.318,
+      "current_ratio": 4.084,
+      "avg_daily_volume": 202143342,
+      "current_price": 132.82,
+      "analyst_rating_history": {
+        "num_analysts": 59,
+        "avg_target_price": 235.63,
+        "target_high": 369.0,
+        "target_low": 130.0,
+        "implied_upside_pct": 77.4,
+        "current_consensus": "Buy",
+        "consensus_source": "yahoo_finance_live"
+      },
+      "analyst_consensus_target": 235.63,
+      "analyst_target_upside_pct": 77.4,
+      "analyst_count": 59,
+      "setup_checklist": {
+        "fcf_positive": true
+      },
+      "candidate_score": 1.5,
+      "candidate_signals": [
+        "fresh_catalyst"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "fundamental_score": 38,
+      "direction": "SHORT",
+      "valuation_vs_peers": "Trailing P/E of 17.02 is 24.1% below the peer median of 22.42, but forward P/E of 78.47 and EV/EBITDA of 77.79 sit well above peers (GE 31.74, RTX 18.21, LMT 16.05, GD 15.69), and forward EPS consensus is negative (-$0.77 for 0q).",
+      "price_vs_intrinsic_value": "24.1% discount to peer median P/E (17.02 vs 22.42); on a forward basis the premium is substantial (78.47 vs 22.42 median).",
       "dislocation_opportunity": false,
-      "pe_ratio": 398.34,
-      "pe_peer_average": 19.6,
+      "pe_ratio": 17.02,
+      "pe_peer_average": 27.6,
+      "revenue_growth_yoy": 0.345,
+      "operating_margin": -0.003,
+      "roic": 0.053,
+      "net_debt_ebitda": 8.03,
+      "peers_used": [
+        "GE",
+        "RTX",
+        "LMT.TO",
+        "LMT",
+        "GD"
+      ],
+      "setup_type": "Distressed/Turnaround",
+      "margin_trend": "Stable",
+      "fcf_positive": true,
+      "leverage_vs_peers": "Higher",
+      "default_risk": "High",
+      "key_strengths": [
+        "Trailing P/E of 17.02 is 24.1% below the peer median of 22.42",
+        "Revenue growth YoY of 34.5% vs peer growth reported as N/A",
+        "FCF of $4.7B is positive"
+      ],
+      "key_concerns": [
+        "Operating margin of -0.3% vs peers GE 19.7%, RTX 13.1%, LMT 10.8%, GD 10.4%",
+        "D/E of 738.52 vs peer average of 101.9 (GE, RTX, LMT, GD)",
+        "Net Debt/EBITDA of 8.03 with EBITDA of $-3.5B",
+        "Current ratio of 1.13 is below the 1.5 threshold for low default risk",
+        "ROIC of 5.3% is low and forward EPS consensus is -$0.77 for 0q"
+      ],
+      "fundamental_summary": "BA screens cheap on trailing P/E (17.02 vs peer median 22.42) and generates $4.7B FCF with 34.5% revenue growth. However, operating margin of -0.3% trails all peers (10.4% to 19.7%), D/E of 738.52 is roughly 7x the peer average of 101.9, and Net Debt/EBITDA of 8.03 with a current ratio of 1.13 flags distress, so the score and SHORT direction reflect the deteriorating profitability and balance sheet versus peers rather than the headline P/E discount.",
+      "_data_sources": {
+        "fundamental_score": "live_api_only",
+        "direction": "live_api_only",
+        "dislocation_opportunity": "live_api_only",
+        "valuation_vs_peers": "live_api_only",
+        "key_strengths": "live_api_only",
+        "key_concerns": "live_api_only",
+        "historical_financials": "live_api",
+        "peer_comparables_multiples": "live_api",
+        "ownership_pct": "live_api",
+        "analyst_fwd_revenue": "yahoo_finance_consensus",
+        "analyst_fwd_eps": "yahoo_finance_consensus",
+        "company_info": "llm_knowledge_display_only",
+        "management_team": "llm_knowledge_display_only",
+        "analyst_rating_trend": "llm_knowledge_display_only",
+        "analyst_consensus_targets": "yahoo_finance_live",
+        "cap_table_holders": "llm_knowledge_display_only",
+        "market_analysis": "llm_knowledge_display_only",
+        "setup_checklist_narrative": "llm_knowledge_display_only"
+      },
+      "data_conflicts": [
+        {
+          "metric": "revenue (EDGAR override)",
+          "yfinance_value": 94913003520,
+          "sec_edgar_value": 77794000000.0,
+          "diff_pct": 18.0,
+          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
+        },
+        {
+          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
+          "yfinance_value": 9.54,
+          "sec_edgar_value": -3.67,
+          "diff_pct": 138.5,
+          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
+        },
+        {
+          "metric": "revenue_ttm (fmp vs reconciled)",
+          "yf_av_value": 77794000000.0,
+          "fmp_value": 89463000000,
+          "diff_pct": 15.0,
+          "conservative_value": 77794000000.0,
+          "resolution": "yf_av used (conservative)"
+        }
+      ],
+      "data_confidence": {
+        "level": "medium",
+        "sources_count": 3,
+        "sources_used": [
+          "yfinance",
+          "sec_edgar",
+          "fmp"
+        ],
+        "conflicts_count": 3
+      },
+      "market_cap": 128693862400,
+      "beta": 1.315,
+      "current_ratio": 1.134,
+      "avg_daily_volume": 8476144,
+      "current_price": 162.4,
+      "analyst_rating_history": {
+        "num_analysts": 27,
+        "avg_target_price": 233.07,
+        "target_high": 305.0,
+        "target_low": 153.0,
+        "implied_upside_pct": 43.5,
+        "current_consensus": "Strong Buy",
+        "consensus_source": "yahoo_finance_live"
+      },
+      "analyst_consensus_target": 233.07,
+      "analyst_target_upside_pct": 43.5,
+      "analyst_count": 27,
+      "setup_checklist": {
+        "fcf_positive": true
+      },
+      "candidate_score": 1.5,
+      "candidate_signals": [
+        "fresh_catalyst"
+      ]
+    },
+    {
+      "ticker": "TSLA",
+      "fundamental_score": 30,
+      "direction": "SHORT",
+      "valuation_vs_peers": "TSLA trades at a trailing P/E of 387.80 versus a peer average P/E of 20.50 (GM 18.30, THO 22.68), while P/S of 13.32 compares with a peer median of 0.38.",
+      "price_vs_intrinsic_value": "Premium of approximately 1,791% to the peer median P/E (20.49); approximately 3,405% premium to the peer median P/S (0.38).",
+      "dislocation_opportunity": false,
+      "pe_ratio": 387.8,
+      "pe_peer_average": 20.5,
       "revenue_growth_yoy": -0.029,
       "operating_margin": 0.034,
       "roic": 0.03,
@@ -1006,21 +772,21 @@
         "LCID"
       ],
       "setup_type": "Short",
-      "margin_trend": "Stable",
+      "margin_trend": "Contracting",
       "fcf_positive": true,
       "leverage_vs_peers": "Lower",
       "default_risk": "High",
       "key_strengths": [
-        "Operating margin of 3.4% is above the peer median of 2.1% (THO 2.1%, F 0.9%, GM 6.8%, RIVN -52.9%, LCID -251.2%).",
-        "Free cash flow of $5.2B is positive, and net debt/EBITDA is -2.64, indicating a net cash position.",
-        "Current ratio of 1.74 is above the 1.5 threshold."
+        "Current ratio of 1.74 is above the 1.5 threshold for low liquidity risk.",
+        "Operating margin of 3.4% is above the peer median of 0.9% (F), with the peer set spanning -251.2% to 6.8%.",
+        "FCF of $5.2B is positive, and net debt/EBITDA of -2.64 indicates a net cash position."
       ],
       "key_concerns": [
-        "Trailing P/E of 398.34 is roughly 20x the peer average of 19.60, and forward P/E of 165.59 remains far above peers.",
-        "Revenue growth YoY is -2.9%, and consensus revenue falls from $29.1B (0q) to $26.2B (+1q).",
-        "ROIC of 3.0% and ROE of 3.8% are thin, and D/E of 18.30 is well above the 5.0 high-default-risk threshold."
+        "Trailing P/E of 387.80 is roughly 19x the peer average of 20.50.",
+        "Revenue growth YoY is -2.9%, and the consensus next-quarter revenue of $26.2B is about 10% below the current-quarter estimate of $29.1B.",
+        "ROE of 3.8% and ROIC of 3.0% are low, and D/E of 18.30 is above the peer average D/E of 244.64 for the peer set only in relative terms but remains far above the 5.0 high-default threshold for the default-risk classification."
       ],
-      "fundamental_summary": "TSLA scores weakly because its trailing P/E of 398.34 is about 20x the peer average of 19.60, while revenue declines 2.9% YoY and consensus estimates decline further into the next quarter. Operating margin of 3.4% and positive FCF of $5.2B are modestly above the peer median, but ROIC of 3.0% and D/E of 18.30 leave the business-quality and balance-sheet case weak. Historical margin data is unavailable, so margin trend is treated as neutral.",
+      "fundamental_summary": "TSLA's valuation (trailing P/E 387.80 vs peer average 20.50) and negative revenue growth (-2.9%) place it at a severe disadvantage on the scored metrics, with forward consensus EPS falling from $0.50 to $0.46 and revenue from $29.1B to $26.2B. Profitability is modestly above the peer median (operating margin 3.4%) and FCF is positive at $5.2B, but ROIC of 3.0% and ROE of 3.8% offer weak support for the valuation. Default risk is rated High on the D/E of 18.30 (above the 5.0 threshold), despite a current ratio of 1.74.",
       "_data_sources": {
         "fundamental_score": "live_api_only",
         "direction": "live_api_only",
@@ -1067,36 +833,570 @@
         ],
         "conflicts_count": 2
       },
-      "market_cap": 1417077063680,
+      "market_cap": 1379591520256,
       "beta": 1.713,
       "current_ratio": 1.739,
-      "avg_daily_volume": 36382293,
-      "current_price": 358.50336,
+      "avg_daily_volume": 36384906,
+      "current_price": 349.02,
       "analyst_rating_history": {
         "num_analysts": 42,
         "avg_target_price": 409.74,
         "target_high": 600.0,
         "target_low": 128.11,
-        "implied_upside_pct": 14.3,
+        "implied_upside_pct": 17.4,
         "current_consensus": "Buy",
         "consensus_source": "yahoo_finance_live"
       },
       "analyst_consensus_target": 409.74,
-      "analyst_target_upside_pct": 14.3,
+      "analyst_target_upside_pct": 17.4,
       "analyst_count": 42,
       "setup_checklist": {
         "fcf_positive": true
       },
-      "candidate_score": 2.0,
+      "candidate_score": 1.5,
       "candidate_signals": [
-        "fresh_catalyst",
-        "macro_tailwind"
+        "fresh_catalyst"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "fundamental_score": 47,
+      "direction": "SHORT",
+      "valuation_vs_peers": "P/E of 13.20 is 19.1% above the peer median of 11.08 (peer average 11.10), and P/S of 4.35 is above the peer average of 2.90.",
+      "price_vs_intrinsic_value": "19.1% premium to peer median P/E (13.20 vs 11.08).",
+      "dislocation_opportunity": false,
+      "pe_ratio": 13.2,
+      "pe_peer_average": 11.1,
+      "revenue_growth_yoy": 0.033,
+      "operating_margin": 0.448,
+      "roic": 0.042,
+      "net_debt_ebitda": 7.36,
+      "peers_used": [
+        "BAC",
+        "WFC",
+        "C",
+        "USB",
+        "PNC"
+      ],
+      "setup_type": "Event-Driven",
+      "margin_trend": "Stable",
+      "fcf_positive": false,
+      "leverage_vs_peers": "Similar",
+      "default_risk": "High",
+      "key_strengths": [
+        "Operating margin of 44.8% vs peer average of 35.7%",
+        "Net margin of 34.6% vs peer average of 28.1%",
+        "ROE of 18.0% with positive revenue growth of 3.3% YoY"
+      ],
+      "key_concerns": [
+        "Current ratio of 0.52 (below 1.0 distress threshold, triggers High default risk)",
+        "FCF of -$147.8B (negative)",
+        "P/E of 13.20 is 19.1% above peer median of 11.08 while ROIC is only 4.2%",
+        "Net debt/EBITDA of 7.36 with three unresolved cross-source conflicts (EPS differs 31.5%, revenue differs 17.1%)"
+      ],
+      "fundamental_summary": "JPM screens above peers on operating margin (44.8% vs 35.7%) and net margin (34.6% vs 28.1%), but trades at a 19.1% P/E premium to the peer median (13.20 vs 11.08). Balance sheet metrics are weak: current ratio of 0.52, net debt/EBITDA of 7.36, and FCF of -$147.8B, which trigger a High default risk flag and override the directional hint. Score is 47 with direction SHORT.",
+      "fund_mandate": {
+        "asset_class": "Equity",
+        "exchange": "NYSE",
+        "sector": "Financial Services",
+        "market_cap_figure": "Mega Cap \u2014 $830.4B",
+        "avg_daily_volume_usd": 2360333273,
+        "geography_flags": {
+          "russia_exposure": false,
+          "mongolia_exposure": false,
+          "cambodia_exposure": false,
+          "exposure_detail": "Approximately 80% of revenue is generated in the United States, with the balance from Europe, the Middle East and Africa, Asia-Pacific and Latin America (training knowledge, approximate; not verified against filings)."
+        },
+        "peps_check": {
+          "clean": null,
+          "notes": "Unverified \u2014 manual check required"
+        },
+        "setup_type": "Event-Driven",
+        "float_pct": 99.5
+      },
+      "company_info": {
+        "hq": "New York, NY, USA",
+        "employees": 317000,
+        "overview": "Training knowledge, not live data: JPMorgan Chase & Co. is the largest US bank by assets and a global financial services firm. It operates four main segments: Consumer & Community Banking, Commercial & Investment Bank, Asset & Wealth Management, and Corporate. Its franchise spans retail and commercial banking, investment banking and markets, payments, and wealth management. Headcount and segment weights are approximate and should be checked against the latest 10-K.",
+        "revenue_segments": [
+          {
+            "segment": "fiscalYear",
+            "weight_pct": 100.0
+          }
+        ],
+        "geography_breakdown": [
+          {
+            "region": "United States",
+            "pct": 80.0
+          },
+          {
+            "region": "Europe, Middle East & Africa",
+            "pct": 11.0
+          },
+          {
+            "region": "Asia-Pacific",
+            "pct": 6.0
+          },
+          {
+            "region": "Latin America & Caribbean",
+            "pct": 3.0
+          }
+        ],
+        "revenue_segments_source": "fmp"
+      },
+      "financial_snapshot": {
+        "historical": [],
+        "forward": [
+          {
+            "year": "0q",
+            "revenue": 51055147590.0,
+            "ebitda": null,
+            "net_income": 5.84299,
+            "source": "analyst consensus from Yahoo Finance"
+          },
+          {
+            "year": "+1q",
+            "revenue": 53980915990.0,
+            "ebitda": null,
+            "net_income": 6.23411,
+            "source": "analyst consensus from Yahoo Finance"
+          }
+        ]
+      },
+      "comparables": [
+        {
+          "ticker": "JPM",
+          "company": "JPMorgan Chase & Co.",
+          "is_subject": true,
+          "revenue_bn": 158.1,
+          "gross_margin_pct": 59.9,
+          "ebitda_margin_pct": 47.8,
+          "net_margin_pct": 34.6,
+          "de_ratio": null
+        },
+        {
+          "ticker": "BAC",
+          "company": "Bank of America Corp.",
+          "revenue_bn": 114.9,
+          "gross_margin_pct": null,
+          "ebitda_margin_pct": 38.3,
+          "net_margin_pct": 28.1,
+          "de_ratio": null
+        },
+        {
+          "ticker": "WFC",
+          "company": "Wells Fargo & Co.",
+          "revenue_bn": 83.1,
+          "gross_margin_pct": null,
+          "ebitda_margin_pct": 35.9,
+          "net_margin_pct": 27.6,
+          "de_ratio": null
+        },
+        {
+          "ticker": "C",
+          "company": "Citigroup Inc.",
+          "revenue_bn": 83.3,
+          "gross_margin_pct": null,
+          "ebitda_margin_pct": 35.0,
+          "net_margin_pct": 23.2,
+          "de_ratio": null
+        },
+        {
+          "ticker": "USB",
+          "company": "U.S. Bancorp",
+          "revenue_bn": 27.9,
+          "gross_margin_pct": null,
+          "ebitda_margin_pct": 42.3,
+          "net_margin_pct": 30.0,
+          "de_ratio": null
+        },
+        {
+          "ticker": "PNC",
+          "company": "PNC Financial Services Group",
+          "revenue_bn": 24.9,
+          "gross_margin_pct": null,
+          "ebitda_margin_pct": 42.0,
+          "net_margin_pct": 31.7,
+          "de_ratio": null
+        }
+      ],
+      "market_analysis": {
+        "tam_usd": "US and global banking and capital markets revenue pools are very large, in the range of several trillion dollars annually (training knowledge, approximate). JPM is a leading share holder across most of these pools.",
+        "growth_rate": "Mid-single-digit nominal growth is typical for large-bank revenue pools over the long run; cyclical swings are significant (training knowledge, approximate).",
+        "competition_intensity": "High",
+        "sector_trends": "Large banks are gaining share against smaller regional lenders in payments, wealth, and investment banking. Digital and private-credit competitors are pressuring parts of lending.",
+        "macro_factors": "Interest rate path, the shape of the yield curve, credit cycle health, and the regulatory capital regime (including Basel III endgame changes) are the main drivers of net interest income and capital return."
+      },
+      "quality_of_earnings": {
+        "moat": "Wide",
+        "competitive_advantages": [
+          "Scale in deposits and payments, giving low-cost funding",
+          "Leading global investment banking and markets franchise",
+          "Diversified revenue across consumer, commercial, markets, and wealth",
+          "Technology spending capacity that smaller peers struggle to match"
+        ],
+        "barriers_to_entry": "Heavy regulatory capital and liquidity requirements, a banking licence, deposit franchise scale, and large fixed technology and compliance costs make entry very difficult (training knowledge).",
+        "sustainability": "Net margin of 34.6% against peers ranging from 23.2% to 31.7% suggests durable profitability. Earnings remain sensitive to rate and credit cycles, so sustainability is good but cyclical."
+      },
+      "management_team": {
+        "ceo": "Jamie Dimon, Chairman and CEO since 2005 (training knowledge). He has led JPMorgan through the 2008 financial crisis and the 2023 First Republic acquisition.",
+        "track_record": "Generally regarded as one of the most effective large-bank leaders, with consistent capital return, disciplined risk management, and a long record of strategic investment (training knowledge). Succession planning is a recurring topic.",
+        "red_flags": null
+      },
+      "analyst_rating_history": {
+        "current_consensus": "Buy",
+        "num_analysts": 24,
+        "avg_target_price": 372.92,
+        "implied_upside_pct": 19.3,
+        "trend_24m": "Stable",
+        "summary": "Training knowledge, not live data: JPM has generally carried a Buy-leaning consensus with a mix of Hold ratings, and coverage is broad. Current target and analyst count were not provided and should be checked live.",
+        "target_high": 425.0,
+        "target_low": 312.0,
+        "consensus_source": "yahoo_finance_live"
+      },
+      "cap_table": {
+        "institutional_pct": 75.5,
+        "insider_pct": 0.4,
+        "float_pct": 99.5,
+        "major_holders": [
+          {
+            "name": "The Vanguard Group",
+            "pct": 8.5
+          },
+          {
+            "name": "BlackRock, Inc.",
+            "pct": 7.0
+          }
+        ]
+      },
+      "setup_checklist": {
+        "setup_type": "Event-Driven",
+        "revenue_cagr_3yr": null,
+        "above_20pct_threshold": null,
+        "margin_trend": "Stable",
+        "sustainability_assessment": "Revenue is $158.1B and net margin is 34.6%, with an EBITDA-style margin of 47.8% from comps data; these are the only verified margin figures. Revenue YoY growth is unavailable from the verified data, so the direction is not established. Operating margin trend is not provided and is treated as stable per the setup. FCF yield and ROIC are unavailable; FCF is not verified and fcf_positive is recorded as false per the pre-filled template value. Forward consensus net income rises from 5.84 to 6.23 in the next period (about +6.7%), which is improving on the forward basis.",
+        "tam_room_to_grow": "Large US and global banking and capital markets revenue pools run to several trillion dollars annually (training knowledge, approximate). JPM is a leading share holder in US investment banking fees, card, and commercial banking, and is gaining share against regional banks. Addressable market growth is roughly mid-single-digit nominal, with cyclical variance.",
+        "eps_growth_consistent": null,
+        "fcf_positive": false,
+        "leverage_vs_peers": "Similar",
+        "default_risk": "High",
+        "upcoming_catalysts": [
+          "Regulatory \u2014 Federal Reserve annual stress test results and resulting stress capital buffer (~late June 2026)",
+          "Earnings \u2014 Q2 2026 results (~mid-July 2026), date unverified; consensus EPS not in verified data",
+          "Capital return \u2014 Dividend and buyback announcement following stress test results (~late June to early July 2026)",
+          "Regulatory \u2014 Basel III endgame capital rule developments and related comment or finalisation steps (timing uncertain, 2026)"
+        ],
+        "key_risks": [
+          "Regulatory \u2014 Basel III endgame and capital surcharge changes could raise required CET1 and reduce buyback capacity (Regulatory)",
+          "Macro \u2014 Interest rate path compresses net interest income, which is a major share of bank revenue (Macro)",
+          "Financial \u2014 Credit losses rise in card and commercial real estate portfolios if the consumer or credit cycle weakens (Financial)",
+          "Competitive \u2014 Private credit and fintech lenders take share in lending and payments margins (Competitive)",
+          "Operational \u2014 Cyber incident or technology outage at a systemically important bank causing losses and reputational damage (Operational)",
+          "Regulatory \u2014 Litigation and conduct enforcement penalties in trading, consumer, or sanctions matters (Regulatory)"
+        ],
+        "moat_strength": "Wide",
+        "near_term_catalyst": "Fed stress test results (~late June 2026) and the subsequent capital return announcement. Q2 earnings are expected around mid-July, date and consensus EPS unverified."
+      },
+      "valuation": {
+        "methodology": "Comps+multiples",
+        "analyst_consensus_target": 372.92,
+        "implied_multiples": "P/E of 13.20 is 19.1% above the peer median of 11.08 (peer average 11.10), and P/S of 4.35 is above the peer average of 2.90.",
+        "cheap_vs_peers": "expensive",
+        "near_term_upside_pct": null,
+        "analyst_target_upside_pct": 19.3
+      },
+      "market_timing": "Verified signals are limited in this display set. The stress test and capital return cycle in late June is the most likely near-term price driver, and the premium P/E versus peers leaves less room for disappointment.",
+      "investment_thesis_bullets": [
+        "Net margin of 34.6% on $158.1B revenue is the highest among the six banks in the comparables set.",
+        "P/E of 13.20 sits 19.1% above the peer median of 11.08, so the stock is priced at a premium to peers.",
+        "Training knowledge: scale in deposits, payments, and investment banking supports a wide moat and durable through-cycle earnings. Verify all figures against current filings."
+      ],
+      "_data_sources": {
+        "fundamental_score": "live_api_only",
+        "direction": "live_api_only",
+        "dislocation_opportunity": "live_api_only",
+        "valuation_vs_peers": "live_api_only",
+        "key_strengths": "live_api_only",
+        "key_concerns": "live_api_only",
+        "historical_financials": "live_api",
+        "peer_comparables_multiples": "live_api",
+        "ownership_pct": "live_api",
+        "analyst_fwd_revenue": "yahoo_finance_consensus",
+        "analyst_fwd_eps": "yahoo_finance_consensus",
+        "company_info": "llm_knowledge_display_only",
+        "management_team": "llm_knowledge_display_only",
+        "analyst_rating_trend": "llm_knowledge_display_only",
+        "analyst_consensus_targets": "yahoo_finance_live",
+        "cap_table_holders": "llm_knowledge_display_only",
+        "market_analysis": "llm_knowledge_display_only",
+        "setup_checklist_narrative": "llm_knowledge_display_only"
+      },
+      "data_conflicts": [
+        {
+          "metric": "revenue (EDGAR override)",
+          "yfinance_value": 190732992512,
+          "sec_edgar_value": 158104000000.0,
+          "diff_pct": 17.1,
+          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
+        },
+        {
+          "metric": "eps (EDGAR override)",
+          "yfinance_value": 23.68,
+          "sec_edgar_value": 16.23,
+          "diff_pct": 31.5,
+          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
+        },
+        {
+          "metric": "revenue_ttm (fmp vs reconciled)",
+          "yf_av_value": 158104000000.0,
+          "fmp_value": 279745000000,
+          "diff_pct": 76.9,
+          "conservative_value": 158104000000.0,
+          "resolution": "yf_av used (conservative)"
+        }
+      ],
+      "data_confidence": {
+        "level": "medium",
+        "sources_count": 3,
+        "sources_used": [
+          "yfinance",
+          "sec_edgar",
+          "fmp"
+        ],
+        "conflicts_count": 3
+      },
+      "market_cap": 830382604288,
+      "beta": 1.026,
+      "current_ratio": 0.5237872854571897,
+      "avg_daily_volume": 7548477,
+      "current_price": 312.69,
+      "analyst_consensus_target": 372.92,
+      "analyst_target_upside_pct": 19.3,
+      "analyst_count": 24,
+      "candidate_score": 1.0,
+      "candidate_signals": [
+        "fresh_catalyst"
+      ]
+    },
+    {
+      "ticker": "AVGO",
+      "fundamental_score": 51,
+      "direction": "LONG",
+      "valuation_vs_peers": "Trailing P/E of 40.15 sits 61.8% above the peer median P/E of 24.81 (NVDA 14.06, MU 9.12, AMD 93.56, TXN 35.56; INTC N/A), but forward P/E of 16.41 implies the earnings estimates drive a much lower multiple.",
+      "price_vs_intrinsic_value": "61.8% premium to peer median trailing P/E (40.15 vs 24.81); 5.4% premium to peer average P/E of 38.10.",
+      "dislocation_opportunity": false,
+      "pe_ratio": 40.15,
+      "pe_peer_average": 38.1,
+      "revenue_growth_yoy": null,
+      "operating_margin": 0.488,
+      "roic": null,
+      "net_debt_ebitda": 1.02,
+      "peers_used": [
+        "NVDA",
+        "MU",
+        "AMD",
+        "INTC",
+        "TXN"
+      ],
+      "setup_type": "Distressed/Turnaround",
+      "margin_trend": "Stable",
+      "fcf_positive": true,
+      "leverage_vs_peers": "Higher",
+      "default_risk": "High",
+      "key_strengths": [
+        "Operating margin of 48.8% is above the peer median of 41.1% (TXN 41.1%, NVDA 66.1%, MU 74.6%, AMD 17.8%, INTC 10.3%)",
+        "ROE of 44.2% and net margin of 42.9% (peer median 34.3%) indicate strong profitability",
+        "Free cash flow of $30.6B is positive, and net debt/EBITDA of 1.02 is modest"
+      ],
+      "key_concerns": [
+        "D/E of 59.60 is more than double the peer average D/E of 28.06, and above the 5.0 threshold that triggers High default risk",
+        "Trailing P/E of 40.15 is 61.8% above the peer median of 24.81",
+        "Revenue growth YoY is N/A, and ROIC is N/A, so growth and capital efficiency cannot be verified; EPS conflict (yfinance 7.88 vs SEC EDGAR 3.30) means the P/E could be understated by roughly 2.4x if the EDGAR figure is correct"
+      ],
+      "fundamental_summary": "AVGO's profitability screens above peers (operating margin 48.8% vs peer median 41.1%, ROE 44.2%) and it generates $30.6B of FCF with net debt/EBITDA of 1.02. Valuation is a 61.8% premium on trailing P/E (40.15 vs peer median 24.81), partly offset by a forward P/E of 16.41, while D/E of 59.60 versus a peer average of 28.06 flags high leverage and High default risk under the stated rule. Growth and ROIC are unavailable, and the EPS conflict between sources limits confidence in the P/E.",
+      "_data_sources": {
+        "fundamental_score": "live_api_only",
+        "direction": "live_api_only",
+        "dislocation_opportunity": "live_api_only",
+        "valuation_vs_peers": "live_api_only",
+        "key_strengths": "live_api_only",
+        "key_concerns": "live_api_only",
+        "historical_financials": "live_api",
+        "peer_comparables_multiples": "live_api",
+        "ownership_pct": "live_api",
+        "analyst_fwd_revenue": "yahoo_finance_consensus",
+        "analyst_fwd_eps": "yahoo_finance_consensus",
+        "company_info": "llm_knowledge_display_only",
+        "management_team": "llm_knowledge_display_only",
+        "analyst_rating_trend": "llm_knowledge_display_only",
+        "analyst_consensus_targets": "yahoo_finance_live",
+        "cap_table_holders": "llm_knowledge_display_only",
+        "market_analysis": "llm_knowledge_display_only",
+        "setup_checklist_narrative": "llm_knowledge_display_only"
+      },
+      "data_conflicts": [
+        {
+          "metric": "revenue (EDGAR concept mismatch \u2014 skipped)",
+          "yfinance_value": 89103998976,
+          "sec_edgar_value": 13240000000.0,
+          "diff_pct": 85.1,
+          "resolution": "yfinance used \u2014 EDGAR discrepancy >80% indicates wrong XBRL concept"
+        },
+        {
+          "metric": "eps (EDGAR override)",
+          "yfinance_value": 7.88,
+          "sec_edgar_value": 3.3,
+          "diff_pct": 58.1,
+          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
+        }
+      ],
+      "data_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources_used": [
+          "yfinance",
+          "sec_edgar"
+        ],
+        "conflicts_count": 2
+      },
+      "market_cap": 1510233341952,
+      "beta": 1.503,
+      "current_ratio": 2.504,
+      "avg_daily_volume": 26008142,
+      "current_price": 316.37,
+      "analyst_rating_history": {
+        "num_analysts": 47,
+        "avg_target_price": 516.62,
+        "target_high": 660.0,
+        "target_low": 398.4699,
+        "implied_upside_pct": 63.3,
+        "current_consensus": "Strong Buy",
+        "consensus_source": "yahoo_finance_live"
+      },
+      "analyst_consensus_target": 516.62,
+      "analyst_target_upside_pct": 63.3,
+      "analyst_count": 47,
+      "setup_checklist": {
+        "fcf_positive": true
+      },
+      "candidate_score": 1.0,
+      "candidate_signals": [
+        "fresh_catalyst"
+      ]
+    },
+    {
+      "ticker": "INTC",
+      "fundamental_score": 43,
+      "direction": "SHORT",
+      "valuation_vs_peers": "Trailing P/E is N/A (net loss) and forward P/E of 32.18 sits below the 38.50 peer average, while P/S of 5.11 is well below the 12.52 peer median, but the discount is offset by -20.1% net margin, -9.6% ROE and -0.5% revenue growth against peers.",
+      "price_vs_intrinsic_value": "-59.2% discount vs peer median P/S of 12.52 (P/E unavailable on a trailing basis)",
+      "dislocation_opportunity": false,
+      "pe_ratio": null,
+      "pe_peer_average": 38.5,
+      "revenue_growth_yoy": -0.005,
+      "operating_margin": 0.103,
+      "roic": 0.0,
+      "net_debt_ebitda": -0.33,
+      "peers_used": [
+        "NVDA",
+        "AVGO",
+        "MU",
+        "AMD",
+        "TXN"
+      ],
+      "setup_type": "Distressed/Turnaround",
+      "margin_trend": "Stable",
+      "fcf_positive": true,
+      "leverage_vs_peers": "Higher",
+      "default_risk": "High",
+      "key_strengths": [
+        "P/S of 5.11 is 59.2% below the 12.52 peer median",
+        "Free cash flow of $806M is positive",
+        "Current ratio of 2.21 is above the 1.5 threshold"
+      ],
+      "key_concerns": [
+        "Net margin of -20.1% vs peer net margins of 16.8% to 63.8%",
+        "D/E of 38.11 vs peer average of 32.35 (Higher leverage)",
+        "Revenue growth YoY of -0.5% vs no peer growth advantage in data",
+        "ROE of -9.6% and ROIC of -0.0% fail to confirm business quality",
+        "Beta of 2.44 in a RISK-OFF macro regime"
+      ],
+      "fundamental_summary": "INTC trades at a 59.2% P/S discount to the peer median and has positive FCF of $806M and a current ratio of 2.21. However, net margin of -20.1%, ROE of -9.6%, revenue growth of -0.5%, and D/E of 38.11 (above the 32.35 peer average) place it below peers on profitability, growth and leverage, supporting a SHORT bias with High default risk classification.",
+      "_data_sources": {
+        "fundamental_score": "live_api_only",
+        "direction": "live_api_only",
+        "dislocation_opportunity": "live_api_only",
+        "valuation_vs_peers": "live_api_only",
+        "key_strengths": "live_api_only",
+        "key_concerns": "live_api_only",
+        "historical_financials": "live_api",
+        "peer_comparables_multiples": "live_api",
+        "ownership_pct": "live_api",
+        "analyst_fwd_revenue": "yahoo_finance_consensus",
+        "analyst_fwd_eps": "yahoo_finance_consensus",
+        "company_info": "llm_knowledge_display_only",
+        "management_team": "llm_knowledge_display_only",
+        "analyst_rating_trend": "llm_knowledge_display_only",
+        "analyst_consensus_targets": "yahoo_finance_live",
+        "cap_table_holders": "llm_knowledge_display_only",
+        "market_analysis": "llm_knowledge_display_only",
+        "setup_checklist_narrative": "llm_knowledge_display_only"
+      },
+      "data_conflicts": [
+        {
+          "metric": "revenue (EDGAR override)",
+          "yfinance_value": 59891998720,
+          "sec_edgar_value": 54228000000.0,
+          "diff_pct": 9.5,
+          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
+        },
+        {
+          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
+          "yfinance_value": -2.34,
+          "sec_edgar_value": 0.4,
+          "diff_pct": 117.1,
+          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
+        }
+      ],
+      "data_confidence": {
+        "level": "medium",
+        "sources_count": 3,
+        "sources_used": [
+          "yfinance",
+          "sec_edgar",
+          "fmp"
+        ],
+        "conflicts_count": 2
+      },
+      "market_cap": 305878237184,
+      "beta": 2.437,
+      "current_ratio": 2.208,
+      "avg_daily_volume": 121264987,
+      "current_price": 57.55,
+      "analyst_rating_history": {
+        "num_analysts": 42,
+        "avg_target_price": 88.95,
+        "target_high": 160.0,
+        "target_low": 60.0,
+        "implied_upside_pct": 54.6,
+        "current_consensus": "Buy",
+        "consensus_source": "yahoo_finance_live"
+      },
+      "analyst_consensus_target": 88.95,
+      "analyst_target_upside_pct": 54.6,
+      "analyst_count": 42,
+      "setup_checklist": {
+        "fcf_positive": true
+      },
+      "candidate_score": 1.0,
+      "candidate_signals": [
+        "fresh_catalyst"
       ]
     }
   ],
-  "total_analysed": 8,
-  "macro_regime": "NEUTRAL",
-  "av_calls_used": 8,
+  "total_analysed": 9,
+  "macro_regime": "RISK-OFF",
+  "av_calls_used": 9,
   "fmp_enabled": true,
-  "generated_at": "2026-12-09 15:50 UTC"
+  "generated_at": "2026-12-10 06:22 UTC"
 }
