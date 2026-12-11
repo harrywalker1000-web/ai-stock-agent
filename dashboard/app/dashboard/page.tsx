@@ -116,7 +116,7 @@ export default function DashboardPage() {
   const [timeframe, setTimeframe] = useState<(typeof TIMEFRAMES)[number]>("All");
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [showAllPositions, setShowAllPositions] = useState(false);
+  const [showAllPositions, setShowAllPositions] = useState(true);
   const [runModal, setRunModal] = useState<"review" | "full" | null>(null);
   const [runStatus, setRunStatus] = useState<"idle" | "running" | "done" | "error">("idle");
   const [runLog, setRunLog] = useState<string[]>([]);
@@ -230,6 +230,9 @@ export default function DashboardPage() {
   const stats = data?.stats;
   const positions = [...(data?.positions ?? [])].sort((a, b) => b.pct_portfolio - a.pct_portfolio);
   const visiblePositions = showAllPositions ? positions : positions.slice(0, 10);
+  const isShort = (p: { direction?: string }) => String(p.direction ?? "").toLowerCase() === "short";
+  const shortCount = positions.filter(isShort).length;
+  const longCount = positions.length - shortCount;
 
   const agentConviction = data?.agent_conviction ?? [];
 
@@ -406,13 +409,14 @@ export default function DashboardPage() {
       {/* ── Positions ── */}
       <Panel className="mb-6" padded={false}>
         <div className="px-6 pt-6">
-          <SectionTitle description={`${positions.length} open positions, largest first`}>Positions</SectionTitle>
+          <SectionTitle description={`${positions.length} open positions (${longCount} long, ${shortCount} short), largest first`}>Positions</SectionTitle>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] text-body">
+          <table className="w-full min-w-[920px] text-body">
             <thead>
               <tr className="border-y border-line text-left text-label text-ink-3">
                 <th scope="col" className="py-2.5 pl-6 pr-3 font-medium">Holding</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Side</th>
                 <th scope="col" className="px-3 py-2.5 text-right font-medium">Return</th>
                 <th scope="col" className="px-3 py-2.5 text-right font-medium">Weight</th>
                 <th scope="col" className="px-3 py-2.5 font-medium">Setup</th>
@@ -424,12 +428,12 @@ export default function DashboardPage() {
             <tbody>
               {loading ? Array.from({ length: 6 }).map((_, i) => (
                 <tr key={i} className="border-b border-line">
-                  {[140, 60, 50, 70, 80, 70, 70].map((w, j) => (
+                  {[140, 40, 60, 50, 70, 80, 70, 70].map((w, j) => (
                     <td key={j} className={`py-3.5 ${j === 0 ? "pl-6 pr-3" : "px-3"}`}><Skeleton className="h-4" /></td>
                   ))}
                 </tr>
               )) : visiblePositions.length === 0 ? (
-                <tr><td colSpan={7} className="p-6"><EmptyState title={loadError ? "Positions unavailable" : "No open positions"}>{loadError ?? "New positions appear after the next pipeline run."}</EmptyState></td></tr>
+                <tr><td colSpan={8} className="p-6"><EmptyState title={loadError ? "Positions unavailable" : "No open positions"}>{loadError ?? "New positions appear after the next pipeline run."}</EmptyState></td></tr>
               ) : visiblePositions.map((pos) => {
                 const breached = !pos.has_native_stop && pos.stop_price != null &&
                   (pos.direction === "short" ? pos.current_price >= pos.stop_price : pos.current_price <= pos.stop_price);
@@ -441,6 +445,11 @@ export default function DashboardPage() {
                         <Ticker className="w-14 shrink-0">{pos.ticker}</Ticker>
                         <span className="truncate text-label text-ink-3">{pos.company}</span>
                       </a>
+                    </td>
+                    <td className="px-3 py-3">
+                      {isShort(pos)
+                        ? <Badge tone="accent" title="Short: profits if the price falls">Short</Badge>
+                        : <Badge tone="neutral" title="Long: profits if the price rises">Long</Badge>}
                     </td>
                     <td className="px-3 py-3 text-right">
                       <Signed value={pos.pct_change} className="block" />
