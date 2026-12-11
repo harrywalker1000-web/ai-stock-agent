@@ -1,60 +1,64 @@
 {
   "position_decisions": [
     {
-      "ticker": "V",
-      "action": "hold",
-      "conviction": 62,
-      "size_pct": 1.0,
-      "investment_thesis": "UNANALYSED \u2014 position entered outside pipeline. Full analysis required before management.",
-      "key_catalysts": []
+      "ticker": "UNH",
+      "action": "skip",
+      "conviction": 43,
+      "stop_loss": null,
+      "target_price": null,
+      "investment_thesis": "The risk-off tape and the confirmed downtrend below SMA50 ($380.66) and SMA200 ($368.43) argue against a long, but the Fundamental agent's 27% P/E discount and the Quant agent's 0/100 mean-reversion score argue against a short. The Research synthesis rates entry timing NEUTRAL and recommends waiting for an SMA50 reclaim, and no near-term catalyst is identified. The fundamental signals conflict (EDGAR-reconciled margins are very thin, while the cheap P/E is trailing), so this is genuine uncertainty and passing is the correct decision.",
+      "key_catalysts": [
+        "Reclaim of SMA50 ($380.66) on a daily close, which would confirm a bottom",
+        "Medical cost / MLR commentary from managed-care peers"
+      ],
+      "key_risks": [
+        "Further MLR expansion compressing already-thin margins",
+        "Continued risk-off selling in defensive-looking names"
+      ],
+      "conflict_resolution": "Fundamental (dislocation/cheap) conflicts with Quant (bearish, momentum) and Research (NEUTRAL). Quant has the stronger recent directional record, but its bearish signal is trend-only and does not clear the Scenario A bar given conflicting fundamentals. Result: skip.",
+      "skip_reason": "Direction is unresolved: the stock is in a confirmed downtrend, but the mean-reversion score is 0, fundamentals are contradictory, and there is no near-term catalyst to time either a long or a short."
     },
     {
-      "ticker": "JNJ",
-      "action": "hold",
-      "conviction": 59,
-      "size_pct": 2.5,
-      "investment_thesis": "Johnson & Johnson (JNJ) is a strong candidate for a long position due to its robust fundamentals and upcoming catalysts, including Q1 earnings and FDA decisions. The stock is trading below its 52-week high, and the bullish analyst sentiment indicates potential for price appreciation. The risk-off environment may have temporarily depressed the stock price, creating a buying opportunity. An exit condition would be if the stock falls below $255.47, indicating a breakdown in support.",
-      "key_catalysts": []
+      "ticker": "TSLA",
+      "action": "enter_short",
+      "conviction": 57,
+      "stop_loss": 387.5,
+      "target_price": 335.0,
+      "investment_thesis": "This is a Scenario A momentum short: the Quant agent (directional accuracy 100%) shows price below both the 50-day ($382.13) and 200-day ($380.11) averages with bearish MACD and distribution-style OBV, and the mean-reversion score of 23 signals continuation rather than a bounce. Fundamentals support the direction: a trailing P/E of 386.52 is roughly 19x the peer median against revenue growth near zero and operating margin near 0.03%, so the stock is down because it deserves to be, not only because the tape is risk-off. The entry is timed by the broken $354 support, which the Research synthesis flags as already lost, with the next downside level near $335. Exit if price reclaims $380 on a daily close (thesis invalidation) or if the target at $335 is reached and momentum flattens. Concentration: this adds a Consumer Discretionary short, a sector absent from the current book, so it diversifies away from the Technology-heavy exposure; it is not correlated with any existing long in the concentration flags, and it partly offsets AI-beta risk.",
+      "key_catalysts": [
+        "Confirmed daily close below $354 support (already broken intraday)",
+        "Continued AI/high-multiple growth de-rating during the risk-off regime"
+      ],
+      "key_risks": [
+        "Sharp short squeeze on any autonomy, robotaxi, or energy-storage headline",
+        "Analyst consensus target near $410 may attract value buyers after a 30% drawdown"
+      ],
+      "conflict_resolution": "Majority vote is SHORT. Quant (strong recent accuracy, bearish momentum) takes precedence on timing; Fundamental (bearish, F 37) corroborates direction. Sentiment is mixed with bullish analyst targets, so it is given lower weight. Scenario C does not apply because the sentiment euphoria warning is False.",
+      "use_native_stop": true,
+      "native_order_type": "stop",
+      "native_limit_price": null,
+      "native_trail_percent": null,
+      "native_take_profit_price": null,
+      "reverse_direction": null,
+      "reverse_size_pct": null,
+      "size_pct": -2.0
     },
     {
-      "ticker": "CVX",
-      "action": "hold",
-      "conviction": 67,
-      "size_pct": 1.5,
-      "investment_thesis": "Chevron (CVX) is currently trading at a slight discount from its 52-week high, with a strong market presence and a commitment to sustainability. The macro tailwind from rising geopolitical tensions could support oil prices, making this a favorable entry point. The stock's fundamentals indicate it is relatively undervalued with a P/E of 15.99. An exit condition will be triggered if the stock does not show upward momentum within the next 30 days.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "ORCL",
-      "action": "hold",
-      "conviction": 72,
-      "size_pct": 1.0,
-      "investment_thesis": "Oracle is currently undervalued, trading significantly below its 52-week high, with strong revenue growth and a solid operating margin. The high mean reversion score indicates a potential bounce, and the bullish sentiment from analysts supports this view. The upcoming cloud computing initiatives present a near-term catalyst for growth. Exit if the stock fails to recover or if market conditions worsen.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "PG",
-      "action": "hold",
-      "conviction": 62,
-      "size_pct": 2.5,
-      "investment_thesis": "In the current risk-off environment, Procter & Gamble (PG) is well-positioned due to its strong fundamentals, including a high ROE of 29.6% and stable operating margins. The stock is trading near its 52-week high, but the bullish sentiment and institutional signals suggest a potential for further upside. The upcoming earnings report within the next 30 days could act as a catalyst for price appreciation. An exit condition would be if the stock falls below $153.51, indicating a breakdown in momentum.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "MA",
-      "action": "hold",
-      "conviction": 66,
-      "size_pct": 3.0,
-      "investment_thesis": "Mastercard (MA) is well-positioned to capitalize on the expanding digital payments sector, supported by strong profitability metrics and a bullish technical setup. The stock is currently trading near its all-time high, indicating strong market confidence, and analysts project significant upside potential. The lack of recent catalysts suggests a cautious approach, but the overall momentum remains positive. An exit will be considered if the stock falls below $620, indicating a potential shift in market sentiment.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "PEP",
-      "action": "hold",
-      "conviction": 68,
-      "size_pct": 2.8,
-      "investment_thesis": "PEP's strong brand recognition and market leadership position make it a solid candidate for a long position, especially as it trades below its 52-week high. The stock has shown bullish momentum signals, and the current macro environment favors stable consumer staples. The exit condition would be if the stock fails to break through resistance or if broader market conditions deteriorate significantly.",
-      "key_catalysts": []
+      "ticker": "SATS",
+      "action": "skip",
+      "conviction": 37,
+      "stop_loss": null,
+      "target_price": null,
+      "investment_thesis": "The Quant mean-reversion setup (RSI 25, stochastic 3.6, price at the lower Bollinger Band, bullish forward bias) would suggest a bounce, but this is not a Scenario B dislocation long: the fundamentals are distressed (F-score 33/37, operating margin about -25.6%), and the sentiment is leading rather than lagging. The Research synthesis describes this as a tactical bounce trade for short-term players, not a conviction entry, and the stock is in a confirmed downtrend with no support level and no fresh catalyst. Risk-off conditions and the lack of earnings visibility make the downside tail too wide for the reward on a bounce.",
+      "key_catalysts": [
+        "A confirmed reversal candle off the $68.17 52-week low with volume expansion"
+      ],
+      "key_risks": [
+        "Cash burn with no visible path to breakeven",
+        "Break of the 52-week low opening a further leg down"
+      ],
+      "conflict_resolution": "Majority vote is LONG (Quant mean-reversion and Sentiment bullish) against Fundamental (distressed, F 33) and Quant technicals (Q 47, bearish MACD and OBV). Fundamental weakness outweighs the bounce signal because the trade is not supported by a dislocation story. Result: skip.",
+      "skip_reason": "This is a distressed tactical bounce, not a dislocation long. Fundamentals are weak (negative operating margin, F-score 33), sentiment is leading rather than stale, and technicals remain in a downtrend, so there is no clear mispricing to buy."
     },
     {
       "ticker": "GOOGL",
@@ -62,6 +66,14 @@
       "conviction": 73,
       "size_pct": 4.0,
       "investment_thesis": "GOOGL is currently trading at a significant discount to its intrinsic value, with a P/E ratio below the peer average. The stock's oversold conditions and bullish analyst sentiment indicate a potential for mean reversion. The upcoming earnings report could provide a catalyst for recovery. An exit condition would be if the stock does not show upward momentum in the next 30 days.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "MSFT",
+      "action": "hold",
+      "conviction": 73,
+      "size_pct": 1.0,
+      "investment_thesis": "Microsoft is currently trading 14.2% below its 52-week high, presenting a potential opportunity for entry given its strong fundamentals and market position in cloud computing. The stock's robust operating margin and year-over-year revenue growth indicate strong earnings quality. Despite the risk-off environment, the bullish sentiment from analysts suggests a favorable outlook. An exit condition will be triggered if the stock falls below $460.00.",
       "key_catalysts": []
     },
     {
@@ -76,15 +88,115 @@
       "ticker": "AAPL",
       "action": "hold",
       "conviction": 61,
-      "size_pct": 1.2,
+      "size_pct": 1.5,
       "investment_thesis": "AAPL is near key support levels and has shown oversold conditions, making it a potential rebound candidate. The company's strong fundamentals, including a high net margin and brand loyalty, provide a solid foundation for growth. The absence of recent catalysts suggests a cautious approach, but the current price presents an opportunity. Exit if the stock falls below $329.33.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "V",
+      "action": "hold",
+      "conviction": 62,
+      "size_pct": 2.5,
+      "investment_thesis": "UNANALYSED \u2014 position entered outside pipeline. Full analysis required before management.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "MA",
+      "action": "hold",
+      "conviction": 66,
+      "size_pct": 4.5,
+      "investment_thesis": "Mastercard (MA) is well-positioned to capitalize on the expanding digital payments sector, supported by strong profitability metrics and a bullish technical setup. The stock is currently trading near its all-time high, indicating strong market confidence, and analysts project significant upside potential. The lack of recent catalysts suggests a cautious approach, but the overall momentum remains positive. An exit will be considered if the stock falls below $620, indicating a potential shift in market sentiment.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "JNJ",
+      "action": "hold",
+      "conviction": 59,
+      "size_pct": 3.0,
+      "investment_thesis": "JNJ trades at a 12.2% trailing P/E discount to the peer median (39.03 vs 44.47) with ROIC of 13.7% and FCF of $18.5B. Operating margin of 26.6% trails the peer average of 42.5%, and its D/E of 54.77 is below the peer average of 118.6 but still triggers the high-risk threshold, so the setup carries mixed signals on valuation and balance sheet.",
+      "key_catalysts": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "PG",
+      "action": "hold",
+      "conviction": 62,
+      "size_pct": 3.0,
+      "investment_thesis": "In the current risk-off environment, Procter & Gamble (PG) is well-positioned due to its strong fundamentals, including a high ROE of 29.6% and stable operating margins. The stock is trading near its 52-week high, but the bullish sentiment and institutional signals suggest a potential for further upside. The upcoming earnings report within the next 30 days could act as a catalyst for price appreciation. An exit condition would be if the stock falls below $153.51, indicating a breakdown in momentum.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "PEP",
+      "action": "hold",
+      "conviction": 68,
+      "size_pct": 3.0,
+      "investment_thesis": "PEP's strong brand recognition and market leadership position make it a solid candidate for a long position, especially as it trades below its 52-week high. The stock has shown bullish momentum signals, and the current macro environment favors stable consumer staples. The exit condition would be if the stock fails to break through resistance or if broader market conditions deteriorate significantly.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "WMT",
+      "action": "hold",
+      "conviction": 58,
+      "size_pct": 1.5,
+      "investment_thesis": "WMT's strong competitive position in the retail sector and stable growth trajectory make it an attractive long opportunity, especially as it trades near resistance levels. The upcoming earnings report could provide a catalyst for further gains. An exit condition would be if the stock fails to maintain upward momentum or if broader market conditions worsen.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "LLY",
+      "action": "hold",
+      "conviction": 58,
+      "size_pct": 2.0,
+      "investment_thesis": "LLY's profitability is well above peers (51.3% operating margin vs 32.4% peer median; 86.0% ROE), and net debt/EBITDA of 1.41 is moderate. However, its trailing P/E of 44.47 sits at a 9.4% premium to the peer median of 40.65, and its D/E of 122.92 exceeds the peer average of 104.97, which triggers the distress flag. Revenue growth and ROIC are unavailable, so the score is held near neutral on those components.",
+      "key_catalysts": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "action": "hold",
+      "conviction": 67,
+      "size_pct": 1.0,
+      "investment_thesis": "Chevron (CVX) is currently trading at a slight discount from its 52-week high, with a strong market presence and a commitment to sustainability. The macro tailwind from rising geopolitical tensions could support oil prices, making this a favorable entry point. The stock's fundamentals indicate it is relatively undervalued with a P/E of 15.99. An exit condition will be triggered if the stock does not show upward momentum within the next 30 days.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "XOM",
+      "action": "hold",
+      "conviction": 53,
+      "size_pct": 0.5,
+      "investment_thesis": "XOM trades at a 41.0% P/E premium to the peer median (16.51 vs 11.71) while operating margin (12.9%) and net margin (10.5%) trail peer medians of 25.5% and 33.0%. Revenue is declining (-4.5% YoY) and forward consensus implies further contraction, though net debt/EBITDA of 0.37 and positive FCF of $28.3B offset some of the weakness.",
+      "key_catalysts": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "VLO",
+      "action": "hold",
+      "conviction": 67,
+      "size_pct": 0.8,
+      "investment_thesis": "Valero (VLO) is currently trading at a significant discount, 29.1% below its 52-week high, and shows potential for upside based on analyst consensus and price targets. The stock is oversold, with a mean reversion score of 50, suggesting a potential bounce. The upcoming earnings report could serve as a catalyst for price recovery. An exit condition would be if the stock does not reach $350 within the next 30 days.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "CTVA",
+      "action": "hold",
+      "conviction": 54,
+      "size_pct": 0.6,
+      "investment_thesis": "In the current risk-off environment, CTVA is trading at a significant discount of 48% compared to its peer median P/E, indicating potential for price appreciation. The agricultural sector is projected to grow at a CAGR of 4-5%, providing a favorable backdrop for CTVA's growth. With strong mean reversion signals and bullish analyst sentiment, this is an opportune time to enter. An exit condition would be if the stock falls below $7.50, indicating a breakdown in the bullish thesis.",
       "key_catalysts": []
     },
     {
       "ticker": "VST",
       "action": "hold",
       "conviction": 68,
-      "size_pct": 3.5,
+      "size_pct": 2.5,
       "investment_thesis": "VST is currently undervalued, trading 42.5% below its 52-week high, and shows strong mean reversion signals with a score of 85. The company's strategic focus on renewable energy and a significant discount to peer P/E ratios suggest a favorable entry point. Despite the risk-off environment, VST's operational performance remains strong, and an exit will be considered if it falls below $109.58.",
       "key_catalysts": []
     },
@@ -92,80 +204,88 @@
       "ticker": "VRT",
       "action": "hold",
       "conviction": 67,
-      "size_pct": 2.5,
+      "size_pct": 1.8,
       "investment_thesis": "VRT shows strong revenue growth and is currently trading significantly below its 52-week high, indicating a potential mean reversion opportunity. The stock's technical indicators suggest oversold conditions, and despite the risk-off environment, analysts maintain a bullish outlook. An exit will be considered if it falls below $169.69, indicating a breakdown.",
       "key_catalysts": []
     },
     {
-      "ticker": "MU",
-      "action": "hold",
-      "conviction": 53,
-      "size_pct": 1.0,
-      "investment_thesis": "MU is currently undervalued with a P/E ratio significantly lower than the industry average, presenting a strong mean reversion opportunity. Despite the risk-off environment, the stock's fundamentals remain robust, with a gross margin of 80.7% and a bullish sentiment from analysts. The upcoming earnings report could serve as a catalyst for price recovery. An exit condition would be if the stock does not show upward movement within the next 30 days.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "WDC",
+      "ticker": "ORCL",
       "action": "hold",
       "conviction": 72,
-      "size_pct": 2.0,
-      "investment_thesis": "WDC's current price reflects a significant dislocation from its intrinsic value, trading at a 58.3% discount compared to peer median P/E. The stock's strong profitability metrics and bullish analyst sentiment suggest a potential for recovery. The upcoming earnings report could act as a catalyst for price appreciation. An exit condition would be if the stock fails to recover in the next 30 days.",
+      "size_pct": 1.0,
+      "investment_thesis": "Oracle is currently undervalued, trading significantly below its 52-week high, with strong revenue growth and a solid operating margin. The high mean reversion score indicates a potential bounce, and the bullish sentiment from analysts supports this view. The upcoming cloud computing initiatives present a near-term catalyst for growth. Exit if the stock fails to recover or if market conditions worsen.",
       "key_catalysts": []
     },
     {
       "ticker": "DELL",
       "action": "hold",
       "conviction": 68,
-      "size_pct": 1.8,
+      "size_pct": 1.2,
       "investment_thesis": "DELL is currently undervalued, trading 48.3% below its 52-week high, with a P/E ratio of 17.84 compared to the industry average of 20.40. The company has a stable revenue growth trajectory and is well-positioned in the growing cloud computing market. The absence of specific catalysts suggests a potential for mean reversion as the stock may be oversold. An exit condition will be triggered if the stock fails to show upward momentum within the next 30 days.",
       "key_catalysts": []
     },
     {
-      "ticker": "XOM",
-      "action": "hold",
-      "conviction": 53,
-      "size_pct": 1.5,
-      "investment_thesis": "ExxonMobil (XOM) is currently trading 12.7% below its 52-week high, and despite the risk-off environment, it shows potential for a mean reversion bounce due to oversold conditions. The stock's fundamentals remain strong, with a commitment to sustainability and investment in renewables, positioning it well for future growth. An exit condition would be if the stock fails to reach the target price of $185.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "LRCX",
+      "ticker": "HPE",
       "action": "hold",
       "conviction": 68,
-      "size_pct": 0.5,
-      "investment_thesis": "LRCX is currently undervalued relative to its peers, with strong revenue growth and a solid net margin. The stock's significant drop from its 52-week high presents a mean reversion opportunity, especially given the bullish sentiment from analysts. An exit condition would be if the stock fails to recover above $230.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "FTNT",
-      "action": "hold",
-      "conviction": 67,
-      "size_pct": 2.5,
-      "investment_thesis": "Fortinet (FTNT) is currently trading at a significant discount of 95.7% compared to its peer median P/E, despite showing strong profitability with a gross margin of 79.8%. The stock has been oversold, and the technical setup indicates potential for mean reversion. Given the increasing demand for cybersecurity solutions, this is a timely entry point. An exit will be considered if the stock drops below $122.0.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "WMT",
-      "action": "hold",
-      "conviction": 58,
       "size_pct": 0.8,
-      "investment_thesis": "WMT's strong competitive position in the retail sector and stable growth trajectory make it an attractive long opportunity, especially as it trades near resistance levels. The upcoming earnings report could provide a catalyst for further gains. An exit condition would be if the stock fails to maintain upward momentum or if broader market conditions worsen.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "HOOD",
-      "action": "hold",
-      "conviction": 66,
-      "size_pct": 0.7,
-      "investment_thesis": "Robinhood (HOOD) is showing strong revenue growth of 51.6% YoY and is currently trading significantly below its 52-week high, indicating a potential entry point for investors. The trend towards commission-free trading is likely to benefit its growth, and the current price presents a dislocation opportunity. An exit condition will be triggered if the stock falls below $68.",
+      "investment_thesis": "HPE is trading significantly below its 52-week high, indicating a potential entry point due to oversold conditions. The company's P/E ratio of 12.57 is below the peer average, suggesting undervaluation. The shift towards cloud computing presents a significant growth opportunity for HPE, and analyst sentiment remains bullish. An exit condition will be triggered if the stock falls below $36.00.",
       "key_catalysts": []
     },
     {
       "ticker": "SMCI",
       "action": "hold",
       "conviction": 72,
-      "size_pct": 1.2,
+      "size_pct": 1.0,
       "investment_thesis": "The technology sector is experiencing robust growth driven by cloud computing and data center expansions, providing a favorable macro tailwind for SMCI. Currently trading at a significant discount of 54.5% from its 52-week high, the stock shows strong fundamentals with a low P/E ratio of 4.97 and revenue growth of 77.8%. This presents a compelling opportunity for mean reversion as the market may be overreacting to recent price declines. An exit condition will be triggered if the stock fails to show upward momentum within the next 30 days.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "WDC",
+      "action": "hold",
+      "conviction": 72,
+      "size_pct": 1.8,
+      "investment_thesis": "WDC's current price reflects a significant dislocation from its intrinsic value, trading at a 58.3% discount compared to peer median P/E. The stock's strong profitability metrics and bullish analyst sentiment suggest a potential for recovery. The upcoming earnings report could act as a catalyst for price appreciation. An exit condition would be if the stock fails to recover in the next 30 days.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "STX",
+      "action": "hold",
+      "conviction": 68,
+      "size_pct": 0.6,
+      "investment_thesis": "STX's strong revenue growth and solid operating margin position it well in the growing data storage market. The significant price drop from its 52-week high indicates a potential entry point, especially given the bullish sentiment from analysts. An exit condition would be if the stock fails to hold above $550.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "MU",
+      "action": "hold",
+      "conviction": 53,
+      "size_pct": 0.8,
+      "investment_thesis": "MU is currently undervalued with a P/E ratio significantly lower than the industry average, presenting a strong mean reversion opportunity. Despite the risk-off environment, the stock's fundamentals remain robust, with a gross margin of 80.7% and a bullish sentiment from analysts. The upcoming earnings report could serve as a catalyst for price recovery. An exit condition would be if the stock does not show upward movement within the next 30 days.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "LRCX",
+      "action": "hold",
+      "conviction": 68,
+      "size_pct": 0.6,
+      "investment_thesis": "LRCX is currently undervalued relative to its peers, with strong revenue growth and a solid net margin. The stock's significant drop from its 52-week high presents a mean reversion opportunity, especially given the bullish sentiment from analysts. An exit condition would be if the stock fails to recover above $230.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "AMAT",
+      "action": "hold",
+      "conviction": 73,
+      "size_pct": 0.8,
+      "investment_thesis": "In the current risk-off environment, AMAT is trading significantly below its 52-week high, indicating potential undervaluation. The strong mean reversion score and bullish forward bias suggest a likely bounce in the next 5-10 days. Additionally, AMAT's robust operating margin and favorable P/E ratio compared to peers position it well for recovery. Exit if the thesis weakens or if the stock fails to show upward momentum in the near term.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "GLW",
+      "action": "hold",
+      "conviction": 71,
+      "size_pct": 1.0,
+      "investment_thesis": "Corning is showing strong revenue growth and is currently trading below its 52-week high, indicating potential for mean reversion. The bullish sentiment from analysts and the strong operating margin suggest a solid foundation for recovery. The upcoming product launches in optical communications could serve as a catalyst for price appreciation. Exit if the stock fails to gain traction or if market conditions deteriorate.",
       "key_catalysts": []
     },
     {
@@ -185,365 +305,85 @@
       "key_catalysts": []
     },
     {
-      "ticker": "STX",
+      "ticker": "FTNT",
       "action": "hold",
-      "conviction": 68,
+      "conviction": 67,
+      "size_pct": 2.5,
+      "investment_thesis": "Fortinet (FTNT) is currently trading at a significant discount of 95.7% compared to its peer median P/E, despite showing strong profitability with a gross margin of 79.8%. The stock has been oversold, and the technical setup indicates potential for mean reversion. Given the increasing demand for cybersecurity solutions, this is a timely entry point. An exit will be considered if the stock drops below $122.0.",
+      "key_catalysts": []
+    },
+    {
+      "ticker": "HOOD",
+      "action": "hold",
+      "conviction": 66,
       "size_pct": 0.8,
-      "investment_thesis": "STX's strong revenue growth and solid operating margin position it well in the growing data storage market. The significant price drop from its 52-week high indicates a potential entry point, especially given the bullish sentiment from analysts. An exit condition would be if the stock fails to hold above $550.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "AMAT",
-      "action": "hold",
-      "conviction": 73,
-      "size_pct": 0.5,
-      "investment_thesis": "In the current risk-off environment, AMAT is trading significantly below its 52-week high, indicating potential undervaluation. The strong mean reversion score and bullish forward bias suggest a likely bounce in the next 5-10 days. Additionally, AMAT's robust operating margin and favorable P/E ratio compared to peers position it well for recovery. Exit if the thesis weakens or if the stock fails to show upward momentum in the near term.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "GLW",
-      "action": "hold",
-      "conviction": 71,
-      "size_pct": 1.0,
-      "investment_thesis": "Corning is showing strong revenue growth and is currently trading below its 52-week high, indicating potential for mean reversion. The bullish sentiment from analysts and the strong operating margin suggest a solid foundation for recovery. The upcoming product launches in optical communications could serve as a catalyst for price appreciation. Exit if the stock fails to gain traction or if market conditions deteriorate.",
+      "investment_thesis": "Robinhood (HOOD) is showing strong revenue growth of 51.6% YoY and is currently trading significantly below its 52-week high, indicating a potential entry point for investors. The trend towards commission-free trading is likely to benefit its growth, and the current price presents a dislocation opportunity. An exit condition will be triggered if the stock falls below $68.",
       "key_catalysts": []
     },
     {
       "ticker": "FIS",
       "action": "hold",
       "conviction": 69,
-      "size_pct": 0.8,
+      "size_pct": 0.9,
       "investment_thesis": "FIS is currently undervalued with a P/E ratio of 3.94 compared to the peer average of 51.40, indicating a significant valuation discount. The fintech sector is poised for recovery, and FIS's recent price drop of -60% from its 52-week high presents a dislocation opportunity. The stock shows strong mean reversion signals, suggesting a potential bounce in the near term. An exit will be considered if the stock does not show improvement towards $28 within the next month.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "VLO",
-      "action": "hold",
-      "conviction": 67,
-      "size_pct": 1.0,
-      "investment_thesis": "Valero (VLO) is currently trading at a significant discount, 29.1% below its 52-week high, and shows potential for upside based on analyst consensus and price targets. The stock is oversold, with a mean reversion score of 50, suggesting a potential bounce. The upcoming earnings report could serve as a catalyst for price recovery. An exit condition would be if the stock does not reach $350 within the next 30 days.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "CTVA",
-      "action": "hold",
-      "conviction": 54,
-      "size_pct": 0.6,
-      "investment_thesis": "CTVA trades at a 27.7% P/E discount to the peer median (6.41 vs 8.87), with operating margin of 15.5% above the peer median of 13.9% and net debt/EBITDA of 0.39. Leverage is high in absolute terms (D/E 30.85), which triggers the distress setup and High default-risk flags, but it is below the peer average D/E excluding FMC. Growth and ROIC data are unavailable, so the score is pulled toward neutral on those components.",
-      "key_catalysts": [
-        "dislocation_screen(-33%_1m)",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "MSFT",
-      "action": "hold",
-      "conviction": 73,
-      "size_pct": 1.0,
-      "investment_thesis": "Microsoft is currently trading 14.2% below its 52-week high, presenting a potential opportunity for entry given its strong fundamentals and market position in cloud computing. The stock's robust operating margin and year-over-year revenue growth indicate strong earnings quality. Despite the risk-off environment, the bullish sentiment from analysts suggests a favorable outlook. An exit condition will be triggered if the stock falls below $460.00.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "HPE",
-      "action": "hold",
-      "conviction": 68,
-      "size_pct": 1.0,
-      "investment_thesis": "HPE is trading significantly below its 52-week high, indicating a potential entry point due to oversold conditions. The company's P/E ratio of 12.57 is below the peer average, suggesting undervaluation. The shift towards cloud computing presents a significant growth opportunity for HPE, and analyst sentiment remains bullish. An exit condition will be triggered if the stock falls below $36.00.",
-      "key_catalysts": []
-    },
-    {
-      "ticker": "LLY",
-      "action": "hold",
-      "conviction": 58,
-      "size_pct": 2.4,
-      "investment_thesis": "Risk-off tapes tend to favour defensive, cash-generative franchises, and LLY's 51.3% operating margin and positive FCF fit that profile, though the 46.5x P/E leaves it exposed to multiple compression if risk appetite worsens. The entry is a Scenario A momentum trade: the stock is in a confirmed uptrend, 26% above its 200-day average, and sits 2.6% below its 52-week high, with a fresh positive drug-result catalyst supporting the move. Versus the peer median P/E of 42.08, the stock trades at a 10.6% premium, so this is a continuation buy into strength rather than a valuation entry, and I have sized the conviction down for the bearish MACD cross. Sector: healthcare is not among current exposures (Technology 30%, Financial Services 8%, Consumer Defensive 6%), so this adds diversification; it is only loosely correlated with the existing JNJ long. Exit if price closes below the 1356 stop, if the bullish MA stack breaks, or if the incretin pricing or share thesis deteriorates.",
       "key_catalysts": []
     }
   ],
-  "total_decisions": 32,
+  "total_decisions": 35,
   "actions_taken": {
-    "enter": 0,
+    "enter": 1,
     "hold": 32,
     "increase": 0,
     "decrease": 0,
     "exit": 0,
-    "skip": 0
+    "skip": 2
   },
   "portfolio_allocation": {
     "cash_reserve": 100
   },
-  "committee_narrative": "The committee holds all nine positions with no adds or trims in a RISK-OFF regime. The highest-conviction names are GOOGL (73), held on a P/E below peers and oversold conditions, and ORCL (72), held on a mean-reversion signal and a price well below its 52-week high. PG (62) and PEP (68) serve as defensive ballast, with PG supported by a 29.6% ROE, while CVX (67) is held on geopolitical tailwinds and JNJ (59), the lowest-conviction name, is held pending Q1 earnings and FDA decisions that warrant a dated review. V (62) is flagged UNANALYSED because it was entered outside the pipeline, so its hold is provisional until a full analysis is completed, and MA (66) is held on digital payments exposure and a bullish technical setup without a stated risk-off mitigant.",
+  "committee_narrative": "In a RISK-OFF regime, the committee's only new directional trade is a TSLA short at 57/100 conviction. The Quant read shows price below the 50-day ($382.13) and 200-day ($380.11) averages, with bearish MACD and distribution-style OBV. The trigger is a confirmed daily close below $354, which has already broken intraday, and the key risk is a sharp squeeze on any autonomy, robotaxi, or energy-storage headline. The other seven positions are held, with the highest conviction in GOOGL and MSFT (both 73/100), followed by MA (66/100), V (62/100), AAPL (61/100), JNJ (59/100), and AMZN (58/100), but V was entered outside the pipeline and has not been analysed, so it should not be treated as validated until full review is complete. Several hold theses rest on drawdown or discount-to-peer framing rather than catalysts: MSFT is 14.2% below its 52-week high, AMZN is 12.2% below, and JNJ trades at a 12.2% P/E discount to peers (39.03 vs 44.47) despite a 26.6% operating margin that trails the 42.5% peer average and a D/E of 54.77, so JNJ's only listed catalyst (\"fresh_catalyst\") should be treated as unverified.",
   "macro_regime": "RISK-OFF",
   "weights_used": {
     "fundamental": 0.4,
     "quant": 0.3,
     "sentiment": 0.3
   },
-  "candidates_evaluated": 9,
-  "candidates_debated": 8,
+  "candidates_evaluated": 6,
+  "candidates_debated": 3,
   "scorecards": [
     {
-      "ticker": "NVDA",
-      "composite_score": 62,
-      "fundamental_score": 72,
-      "quant_score": 64,
-      "sentiment_score": 67,
-      "macro_score": 25,
-      "news_score": 55,
-      "agent_spread": 47,
-      "conflict_flag": true,
-      "overall_confidence": "medium",
-      "direction": "SHORT",
-      "atr_pct": 8.03,
-      "suggested_size_pct": 11.5,
-      "candidate_signals": [
-        "fresh_catalyst"
-      ],
-      "candidate_score": 1.5,
-      "fundamental_summary": "NVDA screens at a 62.9% P/E discount to the peer median (14.06 vs 37.86), with operating margin of 66.1% and ROIC of 62.9% well above peers. Balance sheet leverage is lower than the peer average D/E of 37.11 but still exceeds the 5.0 high-risk threshold at 14.31, and beta of 2.32 combined with RISK-OFF macro favors a SHORT direction hint despite the valuation discount.",
-      "quant_summary": "NVDA is in a confirmed downtrend with a death cross, bearish MA stack, and bearish MACD, and it is trading just above $124.3 support with declining volume and OBV. The mean reversion score of 80 suggests a bounce toward the $171 resistance is possible, but without confirmed strong fundamentals the dislocation case is not established, so continuation is the more likely 5-10 day path. A decisive break below $124.3 would target lower levels, while a failed rally below $171 would reinforce the bearish bias.",
-      "sentiment_summary": "Analyst sentiment is strongly bullish, with Buy consensus from both yfinance and Finnhub and a mean target of $235.63 implying 77.4% upside from $132.82. The only news catalyst is a weak, non-structural item (a 10-Q filing alongside a poll on public views of Jensen Huang and AI), which is net negative but unlikely to justify a fundamental repricing, and the target trend is stable rather than being cut. Because the analyst view is forward-looking while the bearish tone reflects fear in a risk-off regime, sentiment is best described as mixed, and the shorting thesis is weakened by low short interest (1.3%) and the absence of a material negative catalyst.",
-      "analyst_consensus": "Buy",
-      "upside_pct": 77.4,
-      "retail_euphoria_warning": false,
-      "mean_reversion_score": 80,
-      "forward_bias": "bearish",
-      "trade_type": "momentum",
-      "dislocation_opportunity": true,
-      "price_vs_intrinsic_value": "62.9% discount to peer median P/E (14.06 vs 37.86)",
-      "contrarian_signal": true,
-      "sentiment_type": "mixed",
-      "thesis_intact": null,
-      "entry_vs_today": null,
-      "pnl_pct": null,
-      "key_conflicts": [
-        {
-          "metric": "revenue (EDGAR concept mismatch \u2014 skipped)",
-          "yfinance_value": 361808003072,
-          "sec_edgar_value": 60922000000.0,
-          "diff_pct": 83.2,
-          "resolution": "yfinance used \u2014 EDGAR discrepancy >80% indicates wrong XBRL concept"
-        },
-        {
-          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
-          "yfinance_value": 9.45,
-          "sec_edgar_value": 1.19,
-          "diff_pct": 87.4,
-          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
-        },
-        {
-          "metric": "revenue_ttm (fmp vs reconciled)",
-          "yf_av_value": 361808003072,
-          "fmp_value": 215938000000,
-          "diff_pct": 40.3,
-          "conservative_value": 215938000000,
-          "resolution": "fmp used (conservative)"
-        }
-      ],
-      "mandate_pass": null,
-      "mandate_fail_reasons": [],
-      "valuation_summary": 235.63,
-      "intrinsic_value": null,
-      "expected_return_12m": null,
-      "thesis_bullets": [],
-      "scenario_bull_target": null,
-      "scenario_base_target": null,
-      "scenario_bear_target": null,
-      "was_debated": true,
-      "debate_reason": "high_spread",
-      "agent_debate": {
-        "dissenter": "Quant",
-        "high_agent": "Fundamental",
-        "original_dissenter_score": 64,
-        "high_agent_score": 72,
-        "spread": 8,
-        "tension_identified": "Fundamental sees a deeply discounted, high-margin, high-ROIC name that the market is mispricing, while Quant sees a confirmed downtrend with declining volume and OBV that it expects to continue, so the two disagree on whether valuation can act as a floor against technical momentum.",
-        "committee_challenge": "Fundamental cites a 62.9% P/E discount to peers, 66.1% operating margin, and 62.9% ROIC, yet you read the tape as a confirmed downtrend with continuation as the more likely 5-10 day path. Given that Fundamental also flags beta of 2.32 and a RISK-OFF regime, does your continuation call reflect price momentum alone, or does it incorporate the beta and macro context in a way that would make the valuation discount irrelevant over your horizon, and what specific signal would you need to see (volume on a reclaim of $171, OBV divergence, or a close below $124.3) to treat the discount as a potential floor rather than a value trap?",
-        "analyst_response": "The continuation call rests mainly on price structure: a death cross, a bearish MA stack, bearish MACD, and distribution volume with declining OBV. Beta of 2.32 and the RISK-OFF regime reinforce that bias over a 5-10 day horizon, but my signal does not explicitly model them, and a 62.9% P/E discount is a slow-moving valuation fact that cannot override tape over that window. My mean reversion score of 80 is a real counterpoint, so a bounce toward $171 remains possible. To treat the discount as a floor, I would need a sustained reclaim of $171 on expanding volume, or bullish OBV divergence with volume turning up while price holds above $124.3, and I see neither in the current data.",
-        "analyst_outcome": "held",
-        "analyst_score_delta": 0,
-        "analyst_revised_score": 64,
-        "committee_resolution": "The Quant analyst's continuation call rests on verifiable price structure (death cross, bearish MA stack, bearish MACD, declining OBV, price hugging $124.3 support), and the response honestly concedes that beta 2.32 and RISK-OFF are not explicitly modeled while naming the mean-reversion score of 80 as a real counterpoint. The Fundamental analyst's 62.9% P/E discount is a slow-moving valuation fact that the challenge correctly noted cannot be assessed as a near-term floor without a catalyst, and the Fundamental side itself reads the discount as potentially a short hint, which weakens its claim to override the tape over 5-10 days. The Quant response gives specific, falsifiable triggers ($171 reclaim on expanding volume, bullish OBV divergence above $124.3) and states plainly that neither is present, so holding at 64 is well supported by the data cited.",
-        "committee_resolution_reasoning": "The Quant score is held because its bearish 5-10 day call is anchored in observable, currently confirmed price and volume signals, and its stated reversal conditions are specific and unmet, outweighing the valuation argument that operates on a much longer horizon.",
-        "final_dissenter_score": 64
-      }
-    },
-    {
-      "ticker": "CTVA",
-      "composite_score": 59,
-      "fundamental_score": 62,
-      "quant_score": 54,
-      "sentiment_score": 67,
-      "macro_score": 50,
-      "news_score": 50,
-      "agent_spread": 17,
-      "conflict_flag": false,
-      "overall_confidence": "medium",
-      "direction": "LONG",
-      "atr_pct": 5.22,
-      "suggested_size_pct": 11.2,
-      "candidate_signals": [
-        "dislocation_screen(-33%_1m)",
-        "macro_tailwind"
-      ],
-      "candidate_score": 2.5,
-      "fundamental_summary": "CTVA trades at a 27.7% P/E discount to the peer median (6.41 vs 8.87), with operating margin of 15.5% above the peer median of 13.9% and net debt/EBITDA of 0.39. Leverage is high in absolute terms (D/E 30.85), which triggers the distress setup and High default-risk flags, but it is below the peer average D/E excluding FMC. Growth and ROIC data are unavailable, so the score is pulled toward neutral on those components.",
-      "quant_summary": "CTVA remains in a downtrend below its SMA50 and SMA200, with lower highs and lower lows, and the price sits within 4.4% of its 52-week low at $7.74. The mean-reversion score of 65, with RSI near 32.9 and a 31% dislocation below the SMA200, points to a likely bounce toward the $8.44 resistance over the next 5-10 days, provided $7.77 support holds. Distribution in OBV and the risk-off regime cap conviction, so a break below $7.74 would invalidate the long bias.",
-      "sentiment_summary": "Analyst consensus is Buy (yfinance mean 1.72 across 17 analysts; Finnhub 67% bullish across 30), with a mean target of $12.72 implying 57.5% upside, though the $10 low target sits 24% above the $8.08 price and the targets may predate the selloff. Sentiment is therefore mixed: the forward-looking analyst view is leading, while the price weakness reflects a lagging market reaction in a risk-off regime. No news catalysts were found and short interest is low at 7.7%, so the contrarian LONG case rests on analyst targets alone and confidence is low until targets are re-dated or news confirms the view.",
-      "analyst_consensus": "Buy",
-      "upside_pct": 57.5,
-      "retail_euphoria_warning": false,
-      "mean_reversion_score": 65,
-      "forward_bias": "bullish",
-      "trade_type": "mean_reversion",
-      "dislocation_opportunity": false,
-      "price_vs_intrinsic_value": "27.7% discount to peer median P/E (6.41 vs 8.87)",
-      "contrarian_signal": true,
-      "sentiment_type": "mixed",
-      "thesis_intact": null,
-      "entry_vs_today": null,
-      "pnl_pct": null,
-      "key_conflicts": [
-        {
-          "metric": "revenue (EDGAR concept mismatch \u2014 skipped)",
-          "yfinance_value": 7856999936,
-          "sec_edgar_value": 17226000000.0,
-          "diff_pct": 119.2,
-          "resolution": "yfinance used \u2014 EDGAR discrepancy >80% indicates wrong XBRL concept"
-        },
-        {
-          "metric": "eps (EDGAR override)",
-          "yfinance_value": 1.26,
-          "sec_edgar_value": 1.03,
-          "diff_pct": 18.3,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        "RSI at 32.9 is labeled neutral in the input but sits near oversold territory, so the label understates the setup."
-      ],
-      "mandate_pass": null,
-      "mandate_fail_reasons": [],
-      "valuation_summary": 12.72,
-      "intrinsic_value": null,
-      "expected_return_12m": null,
-      "thesis_bullets": [],
-      "scenario_bull_target": null,
-      "scenario_base_target": null,
-      "scenario_bear_target": null,
-      "was_debated": false,
-      "debate_reason": null
-    },
-    {
-      "ticker": "AVGO",
-      "composite_score": 57,
-      "fundamental_score": 53,
-      "quant_score": 57,
-      "sentiment_score": 79,
-      "macro_score": 35,
-      "news_score": 40,
-      "agent_spread": 44,
-      "conflict_flag": true,
-      "overall_confidence": "medium",
-      "direction": "LONG",
-      "atr_pct": 5.56,
-      "suggested_size_pct": 10.6,
-      "candidate_signals": [
-        "fresh_catalyst"
-      ],
-      "candidate_score": 1.0,
-      "fundamental_summary": "AVGO's profitability screens above peers (operating margin 48.8% vs peer median 41.1%, ROE 44.2%) and it generates $30.6B of FCF with net debt/EBITDA of 1.02. Valuation is a 61.8% premium on trailing P/E (40.15 vs peer median 24.81), partly offset by a forward P/E of 16.41, while D/E of 59.60 versus a peer average of 28.06 flags high leverage and High default risk under the stated rule. Growth and ROIC are unavailable, and the EPS conflict between sources limits confidence in the P/E.",
-      "quant_summary": "AVGO remains in a downtrend below its SMA50 ($335) and SMA200 ($366), with bearish MACD and a mean reversion score of 18 indicating continuation rather than a bounce. Over the next 5-10 days, the bias is bearish, and a failed rally into $346 resistance would target a retest of $289.77 support, with a break below opening the path toward $278. The main risk to this view is a reclaim of $346, which would weaken the short setup.",
-      "sentiment_summary": "Analyst consensus is strongly bullish (yfinance 1.28, Finnhub 0.93) and the single news catalyst is positive, but the stock at $316.37 trades below the lowest target of $398.47, so the 63% implied upside likely reflects pre-selloff targets that have not been revised. This makes current sentiment look more lagging than leading, and the signal is weakened by the risk-off macro regime, zero recent analyst rating changes, and only one catalyst. Short interest is low at 1.2% of float, so squeeze risk is minimal and the LONG lean rests on analyst conviction rather than positioning.",
-      "analyst_consensus": "Strong Buy",
-      "upside_pct": 63.3,
-      "retail_euphoria_warning": false,
-      "mean_reversion_score": 18,
-      "forward_bias": "bearish",
-      "trade_type": "momentum",
-      "dislocation_opportunity": false,
-      "price_vs_intrinsic_value": "61.8% premium to peer median trailing P/E (40.15 vs 24.81); 5.4% premium to peer average P/E of 38.10.",
-      "contrarian_signal": false,
-      "sentiment_type": "mixed",
-      "thesis_intact": null,
-      "entry_vs_today": null,
-      "pnl_pct": null,
-      "key_conflicts": [
-        {
-          "metric": "revenue (EDGAR concept mismatch \u2014 skipped)",
-          "yfinance_value": 89103998976,
-          "sec_edgar_value": 13240000000.0,
-          "diff_pct": 85.1,
-          "resolution": "yfinance used \u2014 EDGAR discrepancy >80% indicates wrong XBRL concept"
-        },
-        {
-          "metric": "eps (EDGAR override)",
-          "yfinance_value": 7.88,
-          "sec_edgar_value": 3.3,
-          "diff_pct": 58.1,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        "Candidate direction hint is LONG, but mean_reversion_score of 18 (<30) with negative trend favors continuation, so the rule-based direction is SHORT"
-      ],
-      "mandate_pass": null,
-      "mandate_fail_reasons": [],
-      "valuation_summary": 516.62,
-      "intrinsic_value": null,
-      "expected_return_12m": null,
-      "thesis_bullets": [],
-      "scenario_bull_target": null,
-      "scenario_base_target": null,
-      "scenario_bear_target": null,
-      "was_debated": true,
-      "debate_reason": "high_spread",
-      "agent_debate": {
-        "dissenter": "Fundamental",
-        "high_agent": "Sentiment",
-        "original_dissenter_score": 51,
-        "high_agent_score": 79,
-        "spread": 28,
-        "tension_identified": "Sentiment reads the price-below-targets gap as a sign that bullish views are lagging and possibly outdated, while Fundamental reads the strong cash generation and a 16.41 forward P/E as supportive, yet it still scores lower on the basis of a 61.8% trailing P/E premium and a High default-risk flag from D/E that Sentiment's view does not weigh.",
-        "committee_challenge": "Sentiment treats the stock's sharp drop below the lowest analyst target ($398.47 vs $316.37 price) as evidence that consensus is stale, while your screen shows strong margins, $30.6B FCF, and a forward P/E of 16.41 that looks cheap next to a trailing 40.15. Can you explain whether the forward P/E and FCF yield you see are consistent with the price already reflecting a lower earnings trajectory, and whether the D/E of 59.60 flag is distorted by buybacks or cash-heavy balance sheet structure rather than true default risk given net debt/EBITDA of only 1.02?",
-        "analyst_response": "The forward P/E of 16.41 does not yet show that the price reflects a lower earnings trajectory. It implies forward EPS about 2.45x trailing (7.88), and the unresolved EPS conflict (yfinance 7.88 vs SEC EDGAR 3.30) means the trailing and forward multiples cannot be reconciled with confidence. The D/E of 59.60 is more likely distorted by a compressed equity base from buybacks than by default risk, since net debt/EBITDA of 1.02 and $30.6B of FCF point to strong debt service capacity. I therefore discount the mechanical High default-risk flag, but growth and ROIC remain unverified, so I revise modestly upward rather than further.",
-        "analyst_outcome": "revised_up",
-        "analyst_score_delta": 3,
-        "analyst_revised_score": 54,
-        "committee_resolution": "The challenge was well targeted: it forced the analyst to test whether the 16.41 forward P/E and $30.6B FCF are consistent with a lower earnings path, and whether the 59.60 D/E is a real risk signal. The response answers the leverage question convincingly, since net debt/EBITDA of 1.02 and $30.6B of FCF make the mechanical High default-risk flag look like a balance-sheet-structure artifact, so I accept that discount. It answers the valuation question less well: the 2.45x implied forward-to-trailing EPS ratio is unreconciled with the yfinance 7.88 vs SEC 3.30 conflict, and growth and ROIC remain unverified, so the cheap-looking forward multiple cannot yet be trusted as evidence of value. The +3 revision is therefore justified only in part, and I settle at 53, slightly above the original 51 to reflect the sound leverage rebuttal but short of 54 because the core valuation input is still unresolved.",
-        "committee_resolution_reasoning": "The leverage rebuttal is well supported by net debt/EBITDA of 1.02 and $30.6B FCF, but the unresolved EPS conflict (7.88 vs 3.30) prevents the forward P/E from validating a valuation upgrade.",
-        "final_dissenter_score": 53
-      }
-    },
-    {
       "ticker": "UNH",
-      "composite_score": 52,
-      "fundamental_score": 57,
-      "quant_score": 48,
-      "sentiment_score": 58,
+      "composite_score": 57,
+      "fundamental_score": 54,
+      "quant_score": 61,
+      "sentiment_score": 63,
       "macro_score": 50,
-      "news_score": 35,
-      "agent_spread": 23,
+      "news_score": 45,
+      "agent_spread": 18,
       "conflict_flag": false,
       "overall_confidence": "medium",
       "direction": "SHORT",
-      "atr_pct": 3.38,
-      "suggested_size_pct": 10.3,
+      "atr_pct": 3.55,
+      "suggested_size_pct": 11.0,
       "candidate_signals": [
         "fresh_catalyst",
         "sector_momentum",
         "macro_tailwind"
       ],
       "candidate_score": 2.75,
-      "fundamental_summary": "UNH screens cheap on trailing P/E (20.47 vs peer median 27.58, a 25.8% discount) and has above-median operating (5.9%) and net (3.5%) margins with 11.8% revenue growth. However, a current ratio of 0.74 and D/E of 70.43 trigger distress flags, which block a LONG signal, so the direction is SHORT. Because the valuation discount is paired with ROE of 15.8%, the dislocation flag is true, but the score is held down by liquidity and data-quality concerns.",
-      "quant_summary": "UNH trades below both its SMA50 ($381.03) and SMA200 ($368.09) with lower highs and lower lows, and the mean reversion score of 0 gives no oversold bounce case, so continuation is favored. The price is pressing the $360.28 support; a daily close below it opens a move toward $317.09 over the next 5-10 sessions, while a reclaim of $368 would weaken the short thesis. Signal confidence is low because MACD, OBV and stochastics conflict with the bearish price action, so position size should be reduced.",
-      "sentiment_summary": "Analyst consensus is strongly bullish, with a mean target about 31% above the current price of $359.68 and both the yfinance and Finnhub sources agreeing. The only news catalyst is a single political item (Sen. Wyden's Medicare for All backing and planned hearing on health insurers), which is bearish but not a company-specific fundamental shock, so the sentiment is mixed. The analyst targets are forward-looking and therefore lean leading, but the news overhang is a forward-looking regulatory risk, so the overall read is mixed rather than clearly leading or lagging. Short interest is low at 1.6% of float, so squeeze risk is low, and the 'SHORT' hint from the candidate generator is overridden because the analyst and price-target evidence outweighs one thin negative catalyst.",
-      "analyst_consensus": "Strong Buy",
-      "upside_pct": 31.2,
+      "fundamental_summary": "UNH screens cheap versus peers on trailing P/E (19.75 vs peer median 27.06) and has above-median operating margin (5.9% vs 1.9%) with ROE of 15.8%. Balance sheet is weak on liquidity (current ratio 0.74) and leverage is similar to peers (D/E 70.43 vs peer average 70.76), so the SHORT direction reflects the High default-risk flag despite the valuation discount. Historical data is unavailable and three cross-source conflicts were resolved conservatively, which limits confidence in the score.",
+      "quant_summary": "UNH is in a confirmed downtrend, trading below both the SMA50 ($380.66) and SMA200 ($368.43) with lower highs and lower lows, and OBV is declining on flat volume, which points to distribution. The mean reversion score of 0 gives no oversold bounce signal, so continuation is the more likely path, with the next 5-10 days favoring a test of the $317 support zone. The most important level to watch is the SMA200 at $368.43: a reclaim on volume would invalidate the short thesis, while a failure there keeps the downside open.",
+      "sentiment_summary": "Analyst consensus is strongly bullish, with a mean target implying 36.4% upside, but the price has fallen to around the lowest target ($354), which suggests the targets may predate the selloff and are not yet revised. News flow is net negative (fair value trim after guidance and a Medicare update), and short interest is low at 1.6% of float, so squeeze risk is limited. Sentiment is largely lagging, reacting to a price decline that has already occurred, so it carries less predictive weight; the candidate SHORT hint is overridden on the basis of the analyst signal and the score of 63.",
+      "analyst_consensus": "buy",
+      "upside_pct": 36.4,
       "retail_euphoria_warning": false,
       "mean_reversion_score": 0,
       "forward_bias": "bearish",
       "trade_type": "momentum",
       "dislocation_opportunity": true,
-      "price_vs_intrinsic_value": "-25.8% discount to the peer median P/E of 27.58 (20.47 vs 27.58).",
+      "price_vs_intrinsic_value": "19.75 vs peer median P/E of 27.06 = 27.0% discount",
       "contrarian_signal": false,
-      "sentiment_type": "mixed",
+      "sentiment_type": "lagging",
       "thesis_intact": null,
       "entry_vs_today": null,
       "pnl_pct": null,
@@ -557,9 +397,9 @@
         },
         {
           "metric": "eps (EDGAR override)",
-          "yfinance_value": 17.57,
+          "yfinance_value": 17.52,
           "sec_edgar_value": 23.86,
-          "diff_pct": 35.8,
+          "diff_pct": 36.2,
           "resolution": "sec_edgar used (ground truth \u2014 filed document)"
         },
         {
@@ -580,389 +420,193 @@
       "scenario_bull_target": null,
       "scenario_base_target": null,
       "scenario_bear_target": null,
+      "was_debated": false,
+      "debate_reason": null
+    },
+    {
+      "ticker": "JNJ",
+      "composite_score": 53,
+      "fundamental_score": 53,
+      "quant_score": 47,
+      "sentiment_score": 67,
+      "macro_score": 50,
+      "news_score": 40,
+      "agent_spread": 27,
+      "conflict_flag": true,
+      "overall_confidence": "medium",
+      "direction": "LONG",
+      "atr_pct": 2.47,
+      "suggested_size_pct": 10.3,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ],
+      "candidate_score": 2.75,
+      "fundamental_summary": "JNJ trades at a 12.2% trailing P/E discount to the peer median (39.03 vs 44.47) with ROIC of 13.7% and FCF of $18.5B. Operating margin of 26.6% trails the peer average of 42.5%, and its D/E of 54.77 is below the peer average of 118.6 but still triggers the high-risk threshold, so the setup carries mixed signals on valuation and balance sheet.",
+      "quant_summary": "JNJ is trading sideways between SMA200 ($250.17, support) and SMA50 ($266.37, overhead resistance), with bearish MACD, falling OBV, and a low mean reversion score of 20 that favors continuation over a bounce despite oversold stochastics. The most important level to watch is $259.39; a daily close below it would likely extend the decline toward the SMA200 at $250.17 and then $243.95 over the next 5-10 sessions. A reclaim of $263.08 with volume would invalidate the bearish bias.",
+      "sentiment_summary": "Analyst consensus is Buy across yfinance (mean 2.0) and Finnhub (bullish 0.7), with a mean target of $284.67 implying about 10.7% upside from $257.19. The single catalyst, FDA approval of TALVEY plus DARZALEX FASPRO, is positive and forward-looking, so current sentiment is leading rather than reacting to a price collapse. Upside is moderate, below the 15% threshold for a contrarian signal, and the thin news flow and missing Reddit data limit confidence. Short interest of 1.1% of float gives low squeeze risk and no sign of deserved skepticism.",
+      "analyst_consensus": "Buy",
+      "upside_pct": 10.7,
+      "retail_euphoria_warning": false,
+      "mean_reversion_score": 20,
+      "forward_bias": "bearish",
+      "trade_type": "momentum",
+      "dislocation_opportunity": false,
+      "price_vs_intrinsic_value": "12.2% discount to peer median P/E (44.47); 22.2% premium to peer median P/S (5.10).",
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "thesis_intact": null,
+      "entry_vs_today": null,
+      "pnl_pct": null,
+      "key_conflicts": [
+        {
+          "metric": "revenue (EDGAR override)",
+          "yfinance_value": 99334995968,
+          "sec_edgar_value": 85159000000.0,
+          "diff_pct": 14.3,
+          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
+        },
+        {
+          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
+          "yfinance_value": 6.59,
+          "sec_edgar_value": 13.72,
+          "diff_pct": 108.2,
+          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
+        },
+        {
+          "metric": "revenue_ttm (fmp vs reconciled)",
+          "yf_av_value": 85159000000.0,
+          "fmp_value": 94193000000,
+          "diff_pct": 10.6,
+          "conservative_value": 85159000000.0,
+          "resolution": "yf_av used (conservative)"
+        }
+      ],
+      "mandate_pass": null,
+      "mandate_fail_reasons": [],
+      "valuation_summary": 284.67,
+      "intrinsic_value": null,
+      "expected_return_12m": null,
+      "thesis_bullets": [],
+      "scenario_bull_target": null,
+      "scenario_base_target": null,
+      "scenario_bear_target": null,
       "was_debated": true,
       "debate_reason": "high_spread",
       "agent_debate": {
         "dissenter": "Quant",
         "high_agent": "Sentiment",
-        "original_dissenter_score": 52,
-        "high_agent_score": 58,
-        "spread": 6,
-        "tension_identified": "Quant reads the price structure below SMA50 and SMA200 with a daily close under $360 as confirmation of continuation toward $317, while Sentiment reads the same price as undervalued against a 31% analyst target upside and a regulatory risk it considers non-fundamental, so the two disagree on whether current weakness reflects momentum that persists or a discount that will be recognized.",
-        "committee_challenge": "Sentiment treats the Wyden Medicare for All item as a forward-looking regulatory overhang rather than a fundamental shock, and points to a ~31% analyst target upside and low 1.6% short interest. Given that, how do you reconcile your bearish continuation call with the fact that price is sitting on the $360 support while analysts are still anchored well above it: does the lack of an oversold reading (mean reversion score 0) and the conflicting MACD, OBV and stochastics signal that selling pressure is genuinely exhausted or simply not yet visible in your indicators, and what observable price or volume behavior would make you revise the continuation view?",
-        "analyst_response": "The challenge exposes a real weakness: my bearish call rests mainly on structure (price below SMA50 at $381 and SMA200 at $368, with lower highs and lower lows) rather than on momentum confirmation. The mean reversion score of 0 only shows the absence of an oversold bounce signal, not evidence that selling is exhausted. Meanwhile, MACD reads bullish, RSI is neutral at 45.1, volume is neutral, and the 1M and 3M returns are essentially flat, so the indicators do not yet show the acceleration a $360 breakdown would need. I was too generous in rating the continuation case, so I am reducing the score, and I would only restore it on a daily close below $360.28 with volume expansion and a MACD turn bearish.",
-        "analyst_outcome": "revised_down",
-        "analyst_score_delta": -4,
-        "analyst_revised_score": 48,
-        "committee_resolution": "The Sentiment position is stronger on the target-upside data (mean target ~31% above $359.68, both sources agreeing) and correctly treats the Wyden item as a forward-looking regulatory overhang rather than a fundamental shock, but its 58 overstates a 'lean leading' read given that analyst targets are slow-moving and not a timing signal. The Quant position's structural bearishness (price below SMA50 $381.03 and SMA200 $368.09, lower highs/lows) is valid, yet its own indicators are mixed: MACD reads bullish, RSI is neutral at 45.1, volume is neutral, and 1M/3M returns are flat, so the bearish call lacks momentum confirmation. The challenge was fair and the Quant response concedes the real gap honestly, but a 4-point cut to 48 is a modest adjustment that still leans bearish on structure while acknowledging the lack of confirmation; I will adopt it as the Quant's final score, which correctly reflects low signal confidence without overstating a breakdown that has not yet occurred.",
-        "committee_resolution_reasoning": "Structure is bearish (below both SMAs with lower highs/lows) but MACD, RSI, volume and flat multi-month returns show no confirmed breakdown, so the Quant's concession and modest downgrade to 48 is the calibrated outcome.",
-        "final_dissenter_score": 48
+        "original_dissenter_score": 47,
+        "high_agent_score": 67,
+        "spread": 20,
+        "tension_identified": "Sentiment sees about 10.7% upside driven by a positive forward catalyst and analyst targets, while Quant sees bearish momentum and downside toward $250 and $244 with the tape not yet confirming the catalyst.",
+        "committee_challenge": "Sentiment points to a 10.7% upside to a $284.67 mean target and a forward-looking FDA catalyst, while your view has the stock sliding toward $250 and $244 with bearish MACD and falling OBV. Given that the stock sits between SMA200 and SMA50 and the analyst targets imply a large gap from current price, how do you reconcile a continuation-of-decline call with the possibility that analysts are pricing in a catalyst that the tape has not yet reflected, and what specific price or volume behavior would tell you the market is ignoring that catalyst rather than delaying its reaction?",
+        "analyst_response": "The tape is currently showing distribution, not accumulation: OBV is falling, the volume trend is distribution, and MACD is bearish, while the 1M (-0.08%) and 3M (-0.03%) returns show the stock has not yet priced in any catalyst. If analysts were correctly anticipating the FDA event, I would expect volume to build on up-days and OBV to stabilize, and neither is happening. I am not treating the mean target as a signal, because a $284.67 target is a forward valuation view, not evidence of current buying. The market would be ignoring the catalyst if price closes above $263.08 on rising volume, OBV turns up, and distribution flips to accumulation, and my bearish bias would be invalidated by that combination. Until then, the sideways trend between SMA200 and SMA50 and my low mean-reversion score (20) keep the score unchanged, though conviction is modest because the price action is flat rather than sharply down.",
+        "analyst_outcome": "held",
+        "analyst_score_delta": 0,
+        "analyst_revised_score": 47,
+        "committee_resolution": "I weight the Quant position more heavily because its bearish read rests on observable tape data: falling OBV, bearish MACD, flat 1M (-0.08%) and 3M (-0.03%) returns, and a defined invalidation level at $263.08 on rising volume. Its response also answers the challenge directly by naming the price and volume behavior that would show the market is pricing in the catalyst. The Sentiment position is reasonable on the FDA catalyst and consensus Buy ratings, but its 10.7% upside depends on a forward target that the tape has not confirmed, and the 1.1% short interest only shows low squeeze risk, not accumulation. Because the Quant's bearish conviction is modest, with price flat rather than sharply down, I hold the score at 47 rather than moving it lower.",
+        "committee_resolution_reasoning": "The Quant's score is supported by observable distribution signals and explicit invalidation levels, while the Sentiment case relies on analyst targets that the price and volume data do not yet confirm.",
+        "final_dissenter_score": 47
       }
     },
     {
-      "ticker": "JPM",
-      "composite_score": 56,
-      "fundamental_score": 55,
-      "quant_score": 57,
-      "sentiment_score": 67,
-      "macro_score": 45,
-      "news_score": 40,
+      "ticker": "LLY",
+      "composite_score": 49,
+      "fundamental_score": 54,
+      "quant_score": 43,
+      "sentiment_score": 46,
+      "macro_score": 50,
+      "news_score": 55,
+      "agent_spread": 12,
+      "conflict_flag": false,
+      "overall_confidence": "medium",
+      "direction": "SHORT",
+      "atr_pct": 2.91,
+      "suggested_size_pct": 9.5,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ],
+      "candidate_score": 3.25,
+      "fundamental_summary": "LLY's profitability is well above peers (51.3% operating margin vs 32.4% peer median; 86.0% ROE), and net debt/EBITDA of 1.41 is moderate. However, its trailing P/E of 44.47 sits at a 9.4% premium to the peer median of 40.65, and its D/E of 122.92 exceeds the peer average of 104.97, which triggers the distress flag. Revenue growth and ROIC are unavailable, so the score is held near neutral on those components.",
+      "quant_summary": "LLY remains above its SMA50 ($1,327.72) and SMA200 ($1,139.07), but it is 7.1% below its 52-week high of $1,475.25 with a bearish MACD cross and flat short-term momentum. The mean reversion score of 0 shows no oversold bounce setup, so the more likely path over the next 5-10 days is a drift lower toward the $1,341 support, with a break below that level opening the $1,332 area. Signal confidence is low, so the SHORT view should be sized small and invalidated by a reclaim of $1,375 or higher.",
+      "sentiment_summary": "Sell-side consensus remains Buy (mean 1.625, Finnhub 0.81 bullish) with a 10.2% upside to the mean target, but this is a lagging-to-mixed read because analyst positioning has not yet responded to the FDA warning letter, the single and fully bearish catalyst. The news flow is the only leading indicator and it points down, while the risk-off macro regime compounds the downside. Upside is below the 15% contrarian threshold, so the bearish tilt is a modest SHORT lean rather than a fear-driven dislocation; short interest at 0.9% of float gives low squeeze risk, and Reddit data is unavailable.",
+      "analyst_consensus": "Buy",
+      "upside_pct": 10.2,
+      "retail_euphoria_warning": false,
+      "mean_reversion_score": 0,
+      "forward_bias": "bearish",
+      "trade_type": "momentum",
+      "dislocation_opportunity": false,
+      "price_vs_intrinsic_value": "+9.4% premium vs peer median P/E (44.47 vs 40.65)",
+      "contrarian_signal": false,
+      "sentiment_type": "mixed",
+      "thesis_intact": null,
+      "entry_vs_today": null,
+      "pnl_pct": null,
+      "key_conflicts": [
+        {
+          "metric": "revenue (EDGAR override)",
+          "yfinance_value": 86461997056,
+          "sec_edgar_value": 34124000000.0,
+          "diff_pct": 60.5,
+          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
+        },
+        {
+          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
+          "yfinance_value": 30.81,
+          "sec_edgar_value": 5.8,
+          "diff_pct": 81.2,
+          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
+        },
+        "MACD (17.10) is below its signal (22.94), which is bearish, while price is above both SMA50 and SMA200 with a bullish MA stack"
+      ],
+      "mandate_pass": null,
+      "mandate_fail_reasons": [],
+      "valuation_summary": 1509.59,
+      "intrinsic_value": null,
+      "expected_return_12m": null,
+      "thesis_bullets": [],
+      "scenario_bull_target": null,
+      "scenario_base_target": null,
+      "scenario_bear_target": null,
+      "was_debated": false,
+      "debate_reason": null
+    },
+    {
+      "ticker": "TSLA",
+      "composite_score": 50,
+      "fundamental_score": 37,
+      "quant_score": 61,
+      "sentiment_score": 58,
+      "macro_score": 35,
+      "news_score": 60,
       "agent_spread": 27,
       "conflict_flag": true,
       "overall_confidence": "medium",
       "direction": "SHORT",
-      "atr_pct": 2.33,
-      "suggested_size_pct": 10.4,
+      "atr_pct": 5.66,
+      "suggested_size_pct": 9.3,
       "candidate_signals": [
         "fresh_catalyst"
       ],
-      "candidate_score": 1.0,
-      "fundamental_summary": "JPM screens above peers on operating margin (44.8% vs 35.7%) and net margin (34.6% vs 28.1%), but trades at a 19.1% P/E premium to the peer median (13.20 vs 11.08). Balance sheet metrics are weak: current ratio of 0.52, net debt/EBITDA of 7.36, and FCF of -$147.8B, which trigger a High default risk flag and override the directional hint. Score is 47 with direction SHORT.",
-      "quant_summary": "JPM is in a downtrend, trading below both its SMA50 ($331.01) and SMA200 ($323.72), with lower highs and lower lows, bearish MACD, and OBV showing distribution. A mean reversion score of 10 indicates momentum continuation rather than a bounce, so the next 5-10 days favor a test of support at $309.18, with a break below opening room toward the 52W low at $275.06. A reclaim of $329.91 resistance would invalidate the bearish bias.",
-      "sentiment_summary": "Analyst consensus is a Buy (yfinance mean 2.0, Finnhub 0.59 bullish), with a mean target of about $373 implying roughly 19% upside, and the FMP target has been unchanged across the month and quarter with no upgrades or downgrades. The single news catalyst is a macro-linked warning about merger activity rather than a company-specific negative, and the regime is risk-off, so the drag looks like market fear rather than structural weakness. Sentiment is mixed in timing: the forward-looking analyst targets are leading indicators, but the stalled target revisions and a price that has already fallen toward the $312 low suggest the market has partly reacted to past moves. Short interest is low at 0.9% of float, so squeeze risk is low. Treat the contrarian long setup as moderate conviction given thin news flow and only two confirming sources.",
-      "analyst_consensus": "Buy",
-      "upside_pct": 19.26,
-      "retail_euphoria_warning": false,
-      "mean_reversion_score": 10,
-      "forward_bias": "bearish",
-      "trade_type": "momentum",
-      "dislocation_opportunity": false,
-      "price_vs_intrinsic_value": "19.1% premium to peer median P/E (13.20 vs 11.08).",
-      "contrarian_signal": true,
-      "sentiment_type": "mixed",
-      "thesis_intact": null,
-      "entry_vs_today": null,
-      "pnl_pct": null,
-      "key_conflicts": [
-        {
-          "metric": "revenue (EDGAR override)",
-          "yfinance_value": 190732992512,
-          "sec_edgar_value": 158104000000.0,
-          "diff_pct": 17.1,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "eps (EDGAR override)",
-          "yfinance_value": 23.68,
-          "sec_edgar_value": 16.23,
-          "diff_pct": 31.5,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "revenue_ttm (fmp vs reconciled)",
-          "yf_av_value": 158104000000.0,
-          "fmp_value": 279745000000,
-          "diff_pct": 76.9,
-          "conservative_value": 158104000000.0,
-          "resolution": "yf_av used (conservative)"
-        }
-      ],
-      "mandate_pass": null,
-      "mandate_fail_reasons": [],
-      "valuation_summary": 372.92,
-      "intrinsic_value": null,
-      "expected_return_12m": null,
-      "thesis_bullets": [
-        "Net margin of 34.6% on $158.1B revenue is the highest among the six banks in the comparables set.",
-        "P/E of 13.20 sits 19.1% above the peer median of 11.08, so the stock is priced at a premium to peers.",
-        "Training knowledge: scale in deposits, payments, and investment banking supports a wide moat and durable through-cycle earnings. Verify all figures against current filings."
-      ],
-      "scenario_bull_target": null,
-      "scenario_base_target": null,
-      "scenario_bear_target": null,
-      "was_debated": true,
-      "debate_reason": "high_spread",
-      "agent_debate": {
-        "dissenter": "Fundamental",
-        "high_agent": "Sentiment",
-        "original_dissenter_score": 47,
-        "high_agent_score": 67,
-        "spread": 20,
-        "tension_identified": "Fundamental treats JPM's balance sheet metrics (current ratio 0.52, net debt/EBITDA 7.36, FCF -$147.8B) as a High default risk override, while Sentiment reads the same period as a risk-off fear drag on a company whose analyst targets and Buy consensus imply about 19% upside.",
-        "committee_challenge": "Your report flags a current ratio of 0.52, net debt/EBITDA of 7.36, and FCF of -$147.8B as a High default risk trigger, yet Sentiment points to a Buy consensus with roughly 19% implied upside and no target revisions. For a bank, how are current ratio, net debt/EBITDA, and negative reported FCF being interpreted, given that deposits, repo funding, and trading-book flows distort these measures, and what specifically in JPM's liquidity coverage, capital ratios, or deposit base would make the default flag a meaningful signal rather than a classification artifact?",
-        "analyst_response": "For a bank, current ratio and net debt/EBITDA are poorly defined: deposits, repo, and trading liabilities have no current/non-current split, and EBITDA ignores the funding model, so a 0.52 current ratio and 7.36x leverage mostly reflect balance-sheet structure rather than default risk. Negative reported FCF of -$147.8B is likely driven by loan growth and trading-book flows, which I did not decompose. My dataset contains no CET1 ratio, LCR, or deposit-mix data, so I cannot confirm the liquidity or capital strength that would make the default flag meaningful, which means I should discount it as a classification artifact. That removes the main override behind my SHORT, but the 19.1% P/E premium and 4.2% ROIC remain valid concerns, so I am revising up modestly rather than fully aligning with Sentiment.",
-        "analyst_outcome": "revised_up",
-        "analyst_score_delta": 6,
-        "analyst_revised_score": 53,
-        "committee_resolution": "The challenge was well targeted: it asked how bank-specific measures should be read and what data would make the default flag meaningful, and the response answered candidly. It correctly conceded that current ratio and net debt/EBITDA don't apply cleanly to a deposit-funded, repo-heavy balance sheet, and that the -$147.8B FCF reflects loan and trading flows, so the High default override is unsupported. However, it did not show the flag is an artifact; it only admitted missing CET1, LCR, and deposit data, so the honest conclusion is 'unverified,' which justifies removing the override but not a full discount. The 19.1% P/E premium is partly explained by JPM's 44.8% operating margin versus the peer 35.7%, and the 4.2% ROIC is a weak comparator for a bank, so both concerns are weaker than the response implies. I'm moving to 55, above its 53 because the override is removed and the premium is partly earned, but holding short of Sentiment's Buy-leaning view because the stalled target revisions and the missing capital data keep the fundamental case unconfirmed.",
-        "committee_resolution_reasoning": "The default-risk override rests on bank-inapplicable metrics and was properly removed, but the response's own lack of CET1/LCR data means the flag is unverified rather than disproven, so the score should move only partly toward neutral.",
-        "final_dissenter_score": 55
-      }
-    },
-    {
-      "ticker": "SATS",
-      "composite_score": 50,
-      "fundamental_score": 43,
-      "quant_score": 48,
-      "sentiment_score": 67,
-      "macro_score": 35,
-      "news_score": 50,
-      "agent_spread": 32,
-      "conflict_flag": true,
-      "overall_confidence": "medium",
-      "direction": "LONG",
-      "atr_pct": 5.02,
-      "suggested_size_pct": 9.5,
-      "candidate_signals": [
-        "dislocation_screen(-23%_1m)",
-        "sector_momentum"
-      ],
-      "candidate_score": 2.75,
-      "fundamental_summary": "SATS has the strongest balance sheet in the peer group (D/E 0.12 vs. peer average 25.14; current ratio 9.87), but its profitability is far below peers, with an operating margin of -2557.8% against a peer median near -34.5%, a TTM net loss of -$22M, and FCF of -$103M. Valuation and growth cannot be computed from the supplied data (P/E, P/S, and revenue growth are N/A), so those components are scored neutrally. The LONG criteria (above-peer metrics and no distress signals) are not met, so the direction is SHORT despite the LONG hint.",
-      "quant_summary": "SATS sits near its 52-week low with RSI at 28, Stochastic at 15, and price at the lower Bollinger band, which points to a possible short-term bounce toward the $95.82 resistance. The bearish MACD, falling OBV, and risk-off regime limit conviction, and with no defined support the downside is open, so any long should be sized small with a stop below the recent low. Over the next 5-10 days, a bounce is more likely than a sustained recovery unless price reclaims a level that establishes support.",
-      "sentiment_summary": "Finnhub reports a strongly bullish analyst consensus (0.91 across 11 analysts), but no price targets, FMP analyst data, or news catalysts are available to corroborate it, so the signal rests on a single source. The bullish rating is a forward-looking view, which suggests leading sentiment, though the absence of target and revision data means its timing relative to price moves cannot be verified, leaving the classification mixed. Short interest is low (0.11 days to cover), so squeeze risk is low, and the LONG hint is consistent with the analyst view but should be weighed against the risk-off macro regime and low signal confidence.",
-      "analyst_consensus": "bullish",
-      "upside_pct": null,
-      "retail_euphoria_warning": false,
-      "mean_reversion_score": 55,
-      "forward_bias": "bullish",
-      "trade_type": "mean_reversion",
-      "dislocation_opportunity": false,
-      "price_vs_intrinsic_value": "N/A: SATS P/E and P/S are unavailable, so no % premium or discount to peer median valuation can be calculated.",
-      "contrarian_signal": false,
-      "sentiment_type": "mixed",
-      "thesis_intact": null,
-      "entry_vs_today": null,
-      "pnl_pct": null,
-      "key_conflicts": [
-        {
-          "metric": "revenue (EDGAR concept mismatch \u2014 skipped)",
-          "yfinance_value": 9654000,
-          "sec_edgar_value": 277038.0,
-          "diff_pct": 97.1,
-          "resolution": "yfinance used \u2014 EDGAR discrepancy >80% indicates wrong XBRL concept"
-        },
-        "SMA50 and SMA200 are unavailable, so trend is inferred from the 52-week range and momentum rather than moving averages",
-        "Oversold RSI and Stochastic conflict with bearish MACD and falling OBV"
-      ],
-      "mandate_pass": null,
-      "mandate_fail_reasons": [],
-      "valuation_summary": null,
-      "intrinsic_value": null,
-      "expected_return_12m": null,
-      "thesis_bullets": [
-        "Live data shows revenue of $10M against EBITDA and net income of -$22M each, a severely loss-making profile with no computable valuation multiples.",
-        "Versus peers, SATS shows the most negative EBITDA margin in the set (-2554.8%), far below BFLY (-33.1%) and PRCT (-31.5%), and the 0.0 D/E figure is not comparable to peers' 0.1\u20130.77.",
-        "Training knowledge, unverified: value depends on spectrum asset monetisation and the outcome of the Hughes broadband business against LEO competitors, so hold decisions should rest on verified transaction and financing news."
-      ],
-      "scenario_bull_target": null,
-      "scenario_base_target": null,
-      "scenario_bear_target": null,
-      "was_debated": true,
-      "debate_reason": "high_spread",
-      "agent_debate": {
-        "dissenter": "Fundamental",
-        "high_agent": "Sentiment",
-        "original_dissenter_score": 43,
-        "high_agent_score": 67,
-        "spread": 24,
-        "tension_identified": "Sentiment reads the strongly bullish analyst consensus as a forward-looking signal that offsets weak fundamentals, whereas Fundamental treats the same company's deeply negative margins and negative FCF as disqualifying for any LONG, so the two views disagree on whether future expectations can outweigh current profitability.",
-        "committee_challenge": "Sentiment treats the 0.91 bullish analyst consensus across 11 analysts as a leading signal, while your analysis reads SATS's -2557.8% operating margin and -$103M FCF as disqualifying for a LONG. Given that the analysts issuing those bullish ratings presumably had access to the same financials, what specific cash-runway, path-to-breakeven, or revenue-scaling evidence do you think they may be weighting that the fundamental metrics you cited do not capture, and would that change how you weigh the 0.12 D/E and 9.87 current ratio against the burn rate?",
-        "analyst_response": "The bullish consensus cannot be verified from the data I was given: the analyst target is N/A across 'None analysts', so the 0.91 figure has no visible revenue, cash-runway, or breakeven model behind it, and I cannot infer what those analysts are weighting. Even granting that they may expect revenue scaling from the $10M TTM base toward the $3M quarterly consensus run-rate, that consensus implies revenue contraction rather than growth, which argues against the thesis rather than for it. The 0.12 D/E and 9.87 current ratio are real strengths, but they reflect a balance sheet that is not being strained by debt; the binding constraint is the -$103M FCF against a -$22M net loss, which means the cash cushion is being consumed by operations, so the current ratio measures how long the burn can be funded, not whether the business is profitable. Holding the score, since no data here supports a higher view.",
-        "analyst_outcome": "held",
-        "analyst_score_delta": 0,
-        "analyst_revised_score": 43,
-        "committee_resolution": "The challenge was well-targeted: it asked what cash-runway or revenue-scaling evidence could justify a bullish consensus despite the burn, and whether that changes the weight on the 0.12 D/E and 9.87 current ratio. The response correctly holds that the 0.91 consensus has no visible model behind it (target N/A, no revenue or breakeven data), and that the balance sheet is a runway measure, not evidence of profitability, given -$103M FCF against a -$22M net loss. It has one arithmetic flaw: a $3M quarterly consensus annualizes to about $12M, above the $10M TTM base, so it implies modest growth, not contraction. That error weakens the rebuttal but not the conclusion, because the -2557.8% operating margin and cash burn still dominate. The score stays at 43.",
-        "committee_resolution_reasoning": "The burn-rate data (-$103M FCF, -2557.8% operating margin) is verified and decisive, and the unverifiable analyst consensus cannot offset it, so the score holds despite the response's contraction error.",
-        "final_dissenter_score": 43
-      }
-    },
-    {
-      "ticker": "INTC",
-      "composite_score": 48,
-      "fundamental_score": 43,
-      "quant_score": 54,
-      "sentiment_score": 61,
-      "macro_score": 25,
-      "news_score": 40,
-      "agent_spread": 36,
-      "conflict_flag": true,
-      "overall_confidence": "medium",
-      "direction": "SHORT",
-      "atr_pct": 7.93,
-      "suggested_size_pct": 8.9,
-      "candidate_signals": [
-        "fresh_catalyst"
-      ],
-      "candidate_score": 1.0,
-      "fundamental_summary": "INTC trades at a 59.2% P/S discount to the peer median and has positive FCF of $806M and a current ratio of 2.21. However, net margin of -20.1%, ROE of -9.6%, revenue growth of -0.5%, and D/E of 38.11 (above the 32.35 peer average) place it below peers on profitability, growth and leverage, supporting a SHORT bias with High default risk classification.",
-      "quant_summary": "INTC is in a confirmed downtrend with a death cross, bearish MA stack, and lower highs, and it trades 35% below its SMA200 with a mean reversion score of only 25, so continuation is favored over a bounce. Over the next 5-10 days, the base case is a failed rally into the $64.06 resistance, with rejection there opening a retest of the $51.51 support and a possible break toward $49.16. A close above $64.06 on expanding volume would invalidate the bearish read, and the low-volume, low-confidence signal mix means the setup warrants a reduced position size.",
-      "sentiment_summary": "Analysts maintain a moderate buy stance with a mean target of $88.95, implying 54.6% upside from $57.55, and the single news catalyst on AI CPU demand is net positive, though it is offset by supply-constraint risk. Sentiment is mixed in timing: the forward-looking AI thesis is leading, but the wide target range ($60 to $160) and the absence of any upgrades or downgrades in the last quarter suggest targets may not yet reflect the recent selloff, and the FMP target of $104.61 diverges from the yfinance mean. Short interest is low at 3.2% of float, so squeeze risk is limited, and the risk-off macro regime argues for sizing the long position conservatively.",
-      "analyst_consensus": "Moderate Buy (yfinance mean 2.5; Finnhub neutral, bullish 0.31)",
-      "upside_pct": 54.6,
-      "retail_euphoria_warning": false,
-      "mean_reversion_score": 25,
-      "forward_bias": "bearish",
-      "trade_type": "momentum",
-      "dislocation_opportunity": false,
-      "price_vs_intrinsic_value": "-59.2% discount vs peer median P/S of 12.52 (P/E unavailable on a trailing basis)",
-      "contrarian_signal": false,
-      "sentiment_type": "mixed",
-      "thesis_intact": null,
-      "entry_vs_today": null,
-      "pnl_pct": null,
-      "key_conflicts": [
-        {
-          "metric": "revenue (EDGAR override)",
-          "yfinance_value": 59891998720,
-          "sec_edgar_value": 54228000000.0,
-          "diff_pct": 9.5,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
-          "yfinance_value": -2.34,
-          "sec_edgar_value": 0.4,
-          "diff_pct": 117.1,
-          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
-        },
-        "Candidate direction hint is LONG, but mean reversion score of 25 (<30) with negative momentum favors continuation, so the setup is SHORT. The hint is overridden."
-      ],
-      "mandate_pass": null,
-      "mandate_fail_reasons": [],
-      "valuation_summary": 88.95,
-      "intrinsic_value": null,
-      "expected_return_12m": null,
-      "thesis_bullets": [],
-      "scenario_bull_target": null,
-      "scenario_base_target": null,
-      "scenario_bear_target": null,
-      "was_debated": true,
-      "debate_reason": "high_spread",
-      "agent_debate": {
-        "dissenter": "Fundamental",
-        "high_agent": "Sentiment",
-        "original_dissenter_score": 43,
-        "high_agent_score": 61,
-        "spread": 18,
-        "tension_identified": "Sentiment treats the forward AI-driven catalyst and a $88.95 mean target (54.6% upside) as a positive offset to risk, while Fundamental weighs the current -0.5% revenue growth, -20.1% net margin, and 38.11 D/E as dominant and classifies default risk as High despite positive FCF and a 2.21 current ratio.",
-        "committee_challenge": "Sentiment cites a mean target of $88.95, a 54.6% implied upside, and a positive AI CPU demand catalyst, while your analysis rests on a 59.2% P/S discount, -0.5% revenue growth, and D/E of 38.11. Given that Sentiment's upside is built on forward AI demand and FCF of $806M with a 2.21 current ratio is already in your data, what specifically about the balance sheet and the negative growth trajectory leads you to conclude that the market's forward expectations are not a credible offset, and would a return to positive revenue growth or margin expansion change your leverage or default-risk classification?",
-        "analyst_response": "The balance sheet does not show near-term default stress: net debt/EBITDA is -0.33 (a net cash position), FCF is $806M, and the current ratio is 2.21, so my 'High default risk' label leans too heavily on gross D/E of 38.11. The short case rests instead on earnings quality and growth: revenue is shrinking (-0.5%), ROIC is 0.0, ROE is -9.6%, and net margin is -20.1% against a positive 10.3% operating margin, which points to large below-the-line charges that have not yet resolved. Sentiment's $88.95 target and AI CPU catalyst are forward claims that the current revenue trajectory does not yet confirm, so I am not treating them as an offset. A return to positive growth or sustained margin expansion would lower my default-risk and leverage concerns, and I would expect to reassess the score, but the current data does not yet support moving it.",
-        "analyst_outcome": "held",
-        "analyst_score_delta": 0,
-        "analyst_revised_score": 43,
-        "committee_resolution": "The Fundamental analyst's response is substantive: it concedes that the 'High default risk' label leaned too heavily on gross D/E of 38.11, given net debt/EBITDA of -0.33, FCF of $806M and a 2.21 current ratio, and it shifts the short case to earnings quality (net margin -20.1% against a 10.3% operating margin, ROE -9.6%, ROIC 0.0) and shrinking revenue (-0.5%). That is a defensible rebuttal to the challenge, which asked why forward AI demand is not an offset. Sentiment's 54.6% upside rests on a $60-$160 target range with a $104.61 FMP divergence and no recent rating changes, so it is a forward claim the trailing data does not yet confirm. The short bias survives on profitability and growth, but the default-risk classification is overstated and should be relabeled as earnings-quality risk, so I am holding the 43 score while noting the classification issue for the composite.",
-        "committee_resolution_reasoning": "The response concedes the overstated default-risk label while defending the score on the verified gap between a 10.3% operating margin and -20.1% net margin plus negative revenue growth, which justifies holding at 43.",
-        "final_dissenter_score": 43
-      }
-    },
-    {
-      "ticker": "BA",
-      "composite_score": 47,
-      "fundamental_score": 41,
-      "quant_score": 41,
-      "sentiment_score": 68,
-      "macro_score": 35,
-      "news_score": 40,
-      "agent_spread": 33,
-      "conflict_flag": true,
-      "overall_confidence": "medium",
-      "direction": "LONG",
-      "atr_pct": 3.2,
-      "suggested_size_pct": 8.9,
-      "candidate_signals": [
-        "fresh_catalyst"
-      ],
-      "candidate_score": 1.5,
-      "fundamental_summary": "BA screens cheap on trailing P/E (17.02 vs peer median 22.42) and generates $4.7B FCF with 34.5% revenue growth. However, operating margin of -0.3% trails all peers (10.4% to 19.7%), D/E of 738.52 is roughly 7x the peer average of 101.9, and Net Debt/EBITDA of 8.03 with a current ratio of 1.13 flags distress, so the score and SHORT direction reflect the deteriorating profitability and balance sheet versus peers rather than the headline P/E discount.",
-      "quant_summary": "BA is in a confirmed downtrend below both SMA50 and SMA200, sitting about 4% above its 52W low of $155.56, with a bearish MA stack and lower highs. Mean reversion score of 35 and a bullish MACD cross point to a possible short-term bounce toward $165 to $178, but OBV distribution and the risk-off regime argue against a sustained rally. A close below $155.56 would signal continuation toward new lows, while a reclaim of $177.80 would be needed to shift the bias bullish over the next 5 to 10 days.",
-      "sentiment_summary": "Analyst consensus is strongly bullish (yfinance Strong Buy at 1.39, Finnhub 0.92 bullish) with a mean target about 43.5% above the current $162.4, and the quarterly average target ($235) matches the current mean, so the targets do not appear stale. The single news catalyst is mixed: planned 2,500 job cuts offset by deliveries at their best since 2018, and the net score of +1.0 rests on one item. Sentiment is best classed as mixed: the forward-looking analyst view is leading, but the depressed price and risk-off macro backdrop reflect lagging fear, which supports a contrarian LONG with moderate confidence.",
-      "analyst_consensus": "Strong Buy",
-      "upside_pct": 43.5,
-      "retail_euphoria_warning": false,
-      "mean_reversion_score": 35,
-      "forward_bias": "neutral",
-      "trade_type": "mean_reversion",
-      "dislocation_opportunity": false,
-      "price_vs_intrinsic_value": "24.1% discount to peer median P/E (17.02 vs 22.42); on a forward basis the premium is substantial (78.47 vs 22.42 median).",
-      "contrarian_signal": true,
-      "sentiment_type": "mixed",
-      "thesis_intact": null,
-      "entry_vs_today": null,
-      "pnl_pct": null,
-      "key_conflicts": [
-        {
-          "metric": "revenue (EDGAR override)",
-          "yfinance_value": 94913003520,
-          "sec_edgar_value": 77794000000.0,
-          "diff_pct": 18.0,
-          "resolution": "sec_edgar used (ground truth \u2014 filed document)"
-        },
-        {
-          "metric": "eps (EDGAR period mismatch \u2014 skipped)",
-          "yfinance_value": 9.54,
-          "sec_edgar_value": -3.67,
-          "diff_pct": 138.5,
-          "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
-        },
-        {
-          "metric": "revenue_ttm (fmp vs reconciled)",
-          "yf_av_value": 77794000000.0,
-          "fmp_value": 89463000000,
-          "diff_pct": 15.0,
-          "conservative_value": 77794000000.0,
-          "resolution": "yf_av used (conservative)"
-        }
-      ],
-      "mandate_pass": null,
-      "mandate_fail_reasons": [],
-      "valuation_summary": 233.07,
-      "intrinsic_value": null,
-      "expected_return_12m": null,
-      "thesis_bullets": [],
-      "scenario_bull_target": null,
-      "scenario_base_target": null,
-      "scenario_bear_target": null,
-      "was_debated": true,
-      "debate_reason": "high_spread",
-      "agent_debate": {
-        "dissenter": "Fundamental",
-        "high_agent": "Sentiment",
-        "original_dissenter_score": 38,
-        "high_agent_score": 68,
-        "spread": 30,
-        "tension_identified": "Sentiment treats the $4.7B FCF, 34.5% revenue growth, and consensus upside as evidence of a recovering business, while Fundamental reads the -0.3% operating margin, 8.03x Net Debt/EBITDA, and D/E of 738.52 as evidence of distress that justifies a SHORT.",
-        "committee_challenge": "Your score rests heavily on operating margin of -0.3% and D/E of 738.52, yet Sentiment points to $4.7B of free cash flow, 34.5% revenue growth, and analyst targets about 43.5% above the current price. Can you explain how much of the negative margin and leverage reflects one-time or cyclical items (such as the planned 2,500 job cuts or delivery-timing effects) versus structural impairment, and whether the $4.7B FCF and debt structure change your view on whether the balance sheet is a near-term solvency risk or a financing-cost issue?",
-        "analyst_response": "Part of the negative margin is cyclical or one-time: the 34.5% revenue growth reflects recovery from a depressed delivery base, and the job cuts and delivery-timing effects are likely to be non-recurring. However, the forward EPS consensus of -$0.77 and ROIC of 5.3% still point to earnings that are not yet recovering, so I can't classify the margin problem as purely temporary. The $4.7B FCF is real, but it may be flattered by working-capital timing such as customer deposits, and the D/E of 738 and Net Debt/EBITDA of 8.03 are distorted by a thin book-equity base and negative EBITDA. On that basis, I now see near-term solvency risk as overstated and the main issue as financing cost and earnings-recovery risk, so I am revising my score up modestly while keeping the SHORT direction.",
-        "analyst_outcome": "revised_up",
-        "analyst_score_delta": 4,
-        "analyst_revised_score": 42,
-        "committee_resolution": "The challenge was legitimate: the original score leaned on operating margin of -0.3% and D/E of 738 without separating cyclical from structural causes. The response partly answers it. It reasonably argues that the D/E is inflated by a thin book-equity base and that the margin is not purely temporary, given forward EPS of -$0.77 and ROIC of 5.3%. However, it calls EBITDA negative while also relying on Net Debt/EBITDA of 8.03, which implies positive EBITDA, and it does not test whether the $4.7B FCF is sustainable beyond customer-deposit timing. I therefore accept the modest upward revision on solvency risk, but not a full reframing, and set the score at 41.",
-        "committee_resolution_reasoning": "The response's concession that solvency risk is overstated is supported by the thin equity base, but its internal EBITDA inconsistency and unverified FCF quality leave the bearish earnings-recovery case intact, so only a small move is warranted.",
-        "final_dissenter_score": 41
-      }
-    },
-    {
-      "ticker": "TSLA",
-      "composite_score": 46,
-      "fundamental_score": 35,
-      "quant_score": 61,
-      "sentiment_score": 47,
-      "macro_score": 35,
-      "news_score": 55,
-      "agent_spread": 31,
-      "conflict_flag": true,
-      "overall_confidence": "medium",
-      "direction": "SHORT",
-      "atr_pct": 5.7,
-      "suggested_size_pct": 8.5,
-      "candidate_signals": [
-        "fresh_catalyst"
-      ],
-      "candidate_score": 1.5,
-      "fundamental_summary": "TSLA's valuation (trailing P/E 387.80 vs peer average 20.50) and negative revenue growth (-2.9%) place it at a severe disadvantage on the scored metrics, with forward consensus EPS falling from $0.50 to $0.46 and revenue from $29.1B to $26.2B. Profitability is modestly above the peer median (operating margin 3.4%) and FCF is positive at $5.2B, but ROIC of 3.0% and ROE of 3.8% offer weak support for the valuation. Default risk is rated High on the D/E of 18.30 (above the 5.0 threshold), despite a current ratio of 1.74.",
-      "quant_summary": "TSLA is in a downtrend trading below both the SMA50 and SMA200 with a bearish MACD, a declining OBV, and a mean reversion score of 23, which favors continuation over a dislocation bounce. Over the next 5-10 days the bias is lower, with the key level at $354.05 support: a daily close below it opens a move toward $345.88, while failure to hold and a reclaim of $366.50 would invalidate the short. Oversold stochastics mean a short-term relief bounce toward resistance is possible before any renewed decline.",
-      "sentiment_summary": "Sentiment is mildly bearish overall (score 47). Analyst consensus remains a Buy with a mean target about 17% above the current price, but the single news catalyst (the collapsed Tesla deal) is fully negative, and the risk-off macro regime supports the SHORT hint. Sentiment looks lagging rather than leading: the targets have fallen alongside the price (last-quarter average $429.63 versus $349.02 now), so they may be stale, and the bearish news reflects a deal failure that has already happened. Short interest is low at 2% of float, so squeeze risk is low, and the contrarian signal is not triggered because the negative news is company-specific rather than pure market fear.",
-      "analyst_consensus": "buy",
-      "upside_pct": 17.4,
+      "candidate_score": 2.0,
+      "fundamental_summary": "TSLA's trailing P/E of 386.52 is roughly 19x the peer average of 19.90, and its ROIC of 3.0% and ROE of 3.8% do not justify that premium. Revenue growth is -2.9% with consensus revenue and EPS both declining into the next quarter, and D/E of 18.30 triggers a Distressed setup and High default risk. Only the operating margin (3.4% vs peer median 0.9%) and net cash position are favorable, so the score and SHORT direction reflect the deteriorating trajectory and valuation gap rather than the macro hint.",
+      "quant_summary": "TSLA trades below both its 50-day ($382.13) and 200-day ($380.11) moving averages with bearish MACD and distribution-style OBV, and the mean reversion score of 23 indicates momentum continuation rather than a dislocation bounce. Over the next 5-10 days the bias is lower, with $354.05 as the key level to watch: a break below it opens a move toward $345.88, while a reclaim of $366.50 would weaken the bearish case. Oversold stochastics and proximity to the lower Bollinger band leave room for a short-term relief bounce before any further decline.",
+      "sentiment_summary": "Analyst sentiment is moderately bullish, with a mean target of $409.74 implying 17.8% upside, and recent FMP targets have drifted lower ($432 last quarter to $403 last month), suggesting ongoing revision rather than stale pre-selloff figures. The single news catalyst is thin and ambiguous, so news sentiment is treated as neutral despite its positive net score. Under a risk-off macro regime, the sentiment is partly forward-looking through analyst targets but also partly reactive to recent target cuts, so it is classed as mixed with moderate predictive value.",
+      "analyst_consensus": "moderate buy",
+      "upside_pct": 17.8,
       "retail_euphoria_warning": false,
       "mean_reversion_score": 23,
       "forward_bias": "bearish",
       "trade_type": "momentum",
       "dislocation_opportunity": false,
-      "price_vs_intrinsic_value": "Premium of approximately 1,791% to the peer median P/E (20.49); approximately 3,405% premium to the peer median P/S (0.38).",
+      "price_vs_intrinsic_value": "Premium of approximately 1,842% to the peer median P/E of 19.90 (386.52 / 19.90 - 1).",
       "contrarian_signal": false,
-      "sentiment_type": "lagging",
+      "sentiment_type": "mixed",
       "thesis_intact": null,
       "entry_vs_today": null,
       "pnl_pct": null,
@@ -981,11 +625,88 @@
           "diff_pct": 377.8,
           "resolution": "yfinance used \u2014 EDGAR EPS >80% different (likely prior fiscal year vs TTM)"
         },
-        "Golden cross (SMA50 above SMA200) conflicts with price trading below both averages and a downtrend classification"
+        "Golden cross is listed as a pattern, but price is below both SMA50 ($382.13) and SMA200 ($380.11), so the cross is lagging and not a current bullish signal"
       ],
       "mandate_pass": null,
       "mandate_fail_reasons": [],
       "valuation_summary": 409.74,
+      "intrinsic_value": null,
+      "expected_return_12m": null,
+      "thesis_bullets": [
+        "Live data: revenue of $96.8B, net income of $3.8B, and net margin of 3.1% leave little earnings cushion against its valuation.",
+        "Peer comparison: TSLA's trailing P/E of 386.52 is roughly 19x the peer average of 19.90, while its D/E of 0.18 is the lowest in the group.",
+        "Training knowledge: The thesis depends on autonomy, energy storage, and robotics optionality, which are unproven at scale and not reflected in current margins."
+      ],
+      "scenario_bull_target": null,
+      "scenario_base_target": null,
+      "scenario_bear_target": null,
+      "was_debated": true,
+      "debate_reason": "high_spread",
+      "agent_debate": {
+        "dissenter": "Fundamental",
+        "high_agent": "Quant",
+        "original_dissenter_score": 34,
+        "high_agent_score": 61,
+        "spread": 27,
+        "tension_identified": "Quant sees a near-term oversold bounce and a bearish-but-recoverable technical picture, while Fundamental treats the same stock as structurally impaired (Distressed, High default risk, 386x P/E) with no stated horizon or condition under which the bearish case would be weakened.",
+        "committee_challenge": "Quant reads the tape as a bearish-but-oversold setup with a likely short-term relief bounce, while your 34 score rests on deteriorating fundamentals and a 386.5x trailing P/E. Given that Quant's bounce thesis and your SHORT direction could both hold over different horizons, what specifically in your framework (e.g., the -2.9% revenue trend, declining consensus EPS, or the D/E-driven Distressed flag) would you expect to play out within the 5-10 day window Quant is targeting, and would a bounce toward $366.50 change your view on the fundamental trajectory?",
+        "analyst_response": "My framework's near-term drivers are the consensus revenue decline from $29.1B to $26.2B and the -2.9% YoY growth, but neither is a scheduled catalyst that I can place inside a 5-10 day window, so I would not claim a short-horizon payoff. A bounce to $366.50 (about 5% above the implied current price of roughly $348 from the $409.74 target and 17.8% upside) would not change the fundamental trajectory, given ROIC of 3.0% and a 386.5x trailing P/E. However, my Distressed flag rests on D/E of 18.3, which conflicts with net debt/EBITDA of -2.64 and a net cash position, so the default-risk leg is weaker than my score implies. I am therefore revising modestly upward to reflect that inconsistency, while keeping the SHORT view on valuation and margin trajectory.",
+        "analyst_outcome": "revised_up",
+        "analyst_score_delta": 3,
+        "analyst_revised_score": 37,
+        "committee_resolution": "The Fundamental analyst's answer to the challenge is honest and well supported: it concedes that the -2.9% revenue trend and the consensus revenue decline from $29.1B to $26.2B are not scheduled catalysts inside Quant's 5-10 day window, and it does not claim a short-horizon payoff. The upward revision to 37 is justified because the Distressed flag rests on D/E of 18.3 while net debt/EBITDA of -2.64 and a net cash position point to low default risk, so that leg is overstated. The valuation case (386.5x trailing P/E against a 19.9x peer average, ROIC of 3.0%) and the margin advantage (3.4% vs 0.9% peer median) are unaffected and still support a SHORT lean, but the 34 score overweighted the default-risk component. I weight Quant's timing view for the 5-10 day horizon and the fundamental view for the longer trajectory, and I accept the modest revision.",
+        "committee_resolution_reasoning": "The D/E-versus-net-cash inconsistency is a verifiable data conflict that weakens the Distressed flag, which justifies the modest upward revision while the valuation and ROIC evidence keeps the SHORT view intact.",
+        "final_dissenter_score": 37
+      }
+    },
+    {
+      "ticker": "SATS",
+      "composite_score": 46,
+      "fundamental_score": 33,
+      "quant_score": 47,
+      "sentiment_score": 67,
+      "macro_score": 35,
+      "news_score": 50,
+      "agent_spread": 32,
+      "conflict_flag": true,
+      "overall_confidence": "medium",
+      "direction": "LONG",
+      "atr_pct": 5.38,
+      "suggested_size_pct": 9.1,
+      "candidate_signals": [
+        "dislocation_screen(-27%_1m)"
+      ],
+      "candidate_score": 2.0,
+      "fundamental_summary": "SATS shows a strong liquidity and leverage profile (current ratio 9.87, D/E 0.12 vs peer average 47.95), but its operating margin of -2557.8% and FCF of $-103M are far below every peer with available data. With no computable P/E or P/S, the valuation cannot be compared to peers, and the negative profitability and cash flow point to a SHORT bias despite the LONG direction hint.",
+      "quant_summary": "SATS is deeply oversold (RSI 25.3, stochastic 3.6, price at the lower Bollinger Band) and sits about 1% above its 52-week low at $68.17, which is the key level to watch. Momentum is still bearish, MACD is below its signal line, and OBV is falling, so the setup favors a short-term bounce rather than a trend reversal. Over the next 5-10 days, a bounce toward the mid-$70s is plausible if $68.17 holds, but a break below that low would likely extend the decline toward the next unidentified support.",
+      "sentiment_summary": "Finnhub's bullish analyst consensus (11 analysts, 0.91 bullish) is the only substantive signal, and it is forward-looking rather than a reaction to price action, which makes the sentiment leading in character. Price-target data is unavailable, so upside cannot be quantified and target staleness cannot be assessed. With neutral news, no upgrades or downgrades, and low short interest (0.74 days to cover), squeeze risk is low, but the risk-off macro regime and single-source confidence keep the LONG view tentative.",
+      "analyst_consensus": "bullish",
+      "upside_pct": null,
+      "retail_euphoria_warning": false,
+      "mean_reversion_score": 60,
+      "forward_bias": "bullish",
+      "trade_type": "mean_reversion",
+      "dislocation_opportunity": false,
+      "price_vs_intrinsic_value": "N/A: SATS P/S is unavailable, so no premium or discount to the peer median P/S of 1.16 can be calculated.",
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "thesis_intact": null,
+      "entry_vs_today": null,
+      "pnl_pct": null,
+      "key_conflicts": [
+        {
+          "metric": "revenue (EDGAR concept mismatch \u2014 skipped)",
+          "yfinance_value": 9654000,
+          "sec_edgar_value": 277038.0,
+          "diff_pct": 97.1,
+          "resolution": "yfinance used \u2014 EDGAR discrepancy >80% indicates wrong XBRL concept"
+        },
+        "Reported 'volume confirms price: True' conflicts with OBV trending down and a 0.91x volume ratio",
+        "Signal confidence is labeled 'high' while MACD is bearish and OBV is down, which are contradicting signals"
+      ],
+      "mandate_pass": null,
+      "mandate_fail_reasons": [],
+      "valuation_summary": null,
       "intrinsic_value": null,
       "expected_return_12m": null,
       "thesis_bullets": [],
@@ -996,61 +717,138 @@
       "debate_reason": "high_spread",
       "agent_debate": {
         "dissenter": "Fundamental",
-        "high_agent": "Quant",
-        "original_dissenter_score": 30,
-        "high_agent_score": 61,
-        "spread": 31,
-        "tension_identified": "Quant interprets the price decline as a trend-driven setup with possible near-term relief, while Fundamental scores TSLA at 30 on valuation and negative growth without addressing whether the price already reflects those deteriorations.",
-        "committee_challenge": "Quant reads the stock's price action as a downtrend with stretched but not yet capitulated oversold conditions, while your score treats the same $349 price as the output of a fundamentally expensive and shrinking business. Given that the price has fallen from a last-quarter average target near $429.63 while forward EPS only moved from $0.50 to $0.46, how much of the 30/100 score reflects a view that the current price is still too high, versus a view that the business itself deteriorated, and which of your metrics (P/E, revenue growth, ROIC, or D/E) would need to change for your score to move toward Quant's 61?",
-        "analyst_response": "Most of the 30 reflects valuation rather than business deterioration. Price fell about 19% from $429.63 to $349, while forward EPS fell only about 8% ($0.50 to $0.46) and revenue growth is -2.9%, so multiple compression explains most of the move. I still think the trailing P/E of 387.8 against a peer average of 20.5 overstates how expensive the stock is, since it reflects depressed earnings, and the 17.4% upside to the $409.74 consensus target argues against a strong short. The High default-risk flag rests on a D/E of 18.3 that conflicts with the net cash position (net debt/EBITDA of -2.64) and positive FCF of $5.2B, so I'm reducing that penalty. Reconsidering both the valuation framing and the default flag, I'm raising the score modestly, and the metrics that would move it further are a sustained P/E decline toward peer range and ROIC above roughly 8%.",
-        "analyst_outcome": "revised_up",
-        "analyst_score_delta": 5,
-        "analyst_revised_score": 35,
-        "committee_resolution": "I accept the Fundamental analyst's revision to 35 because the default-risk penalty was overstated: a D/E of 18.3 conflicts with net debt/EBITDA of -2.64 and $5.2B of positive FCF, so the High flag is weakly supported. The response also correctly attributes most of the 19% price decline to multiple compression, since forward EPS fell only about 8%, but it does not fully reconcile this with ROIC of 3.0% and ROE of 3.8%, which remain well below any reasonable cost of capital and keep the valuation case weak. The score should stay in the low 30s rather than move toward Quant's 61, because Quant's signal is a short-horizon technical read (SMA, MACD, OBV) and is not evidence that the business has improved.",
-        "committee_resolution_reasoning": "The net-cash position and positive FCF justify reducing the D/E-driven default penalty, while weak ROIC and the still-extreme trailing P/E of 387.8 justify keeping the overall score well below 50.",
-        "final_dissenter_score": 35
+        "high_agent": "Sentiment",
+        "original_dissenter_score": 37,
+        "high_agent_score": 67,
+        "spread": 30,
+        "tension_identified": "Sentiment reads the bullish 0.91 analyst consensus as forward-looking support for LONG, whereas Fundamental reads the -2557.8% operating margin and -$103M FCF as grounds for a SHORT bias, without accounting for why informed analysts would be bullish on the same financials.",
+        "committee_challenge": "Sentiment treats the 0.91 bullish analyst consensus across 11 analysts as the one substantive, forward-looking signal, while your view rests on operating margin of -2557.8% and FCF of $-103M. Given that the consensus is bullish despite these figures, what specifically in the fundamental data do you think the covering analysts are likely weighting differently, such as liquidity runway, a path to profitability, or a non-cash or one-time component in the losses, and can you point to any metric in the data you have that would distinguish a temporary cash burn from a structural one?",
+        "analyst_response": "The committee is right to press on this, but my data cannot separate a temporary cash burn from a structural one. Capex and cash balances are not in the data, so the runway can't be computed directly. I also overstated the balance sheet: a net debt/EBITDA of -14.8 on negative EBITDA of -$22M implies positive net debt of roughly $325M, which contradicts my 'net cash' strength label. The current ratio of 9.87 and D/E of 0.12 still support liquidity, but the FCF burn of -$103M against $10M revenue is structural until capex and cash data show otherwise.",
+        "analyst_outcome": "revised_down",
+        "analyst_score_delta": -4,
+        "analyst_revised_score": 33,
+        "committee_resolution": "The challenge was well targeted: it asked the analyst to name a metric that separates temporary cash burn from structural burn, and the response admitted that capex and cash balances are missing, so runway can't be computed. The response also corrected its own 'net cash' label, since net debt/EBITDA of -14.8 on -$22M EBITDA implies roughly $325M of positive net debt, which weakens the balance-sheet case. I accept the downward revision to 33: the liquidity ratios (current ratio 9.87, D/E 0.12) remain real support, but a -$103M FCF burn against $10M revenue with undisclosed runway and positive net debt justifies a bearish fundamental score.",
+        "committee_resolution_reasoning": "The self-correction of the net debt sign, which materially undermines the 'net cash' strength claim, is a substantiated data-driven reason to lower the score, while the unresolved runway gap keeps it from falling further.",
+        "final_dissenter_score": 33
       }
+    },
+    {
+      "ticker": "XOM",
+      "composite_score": 47,
+      "fundamental_score": 39,
+      "quant_score": 48,
+      "sentiment_score": 57,
+      "macro_score": 50,
+      "news_score": 40,
+      "agent_spread": 18,
+      "conflict_flag": false,
+      "overall_confidence": "medium",
+      "direction": "SHORT",
+      "atr_pct": 2.1,
+      "suggested_size_pct": 9.2,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ],
+      "candidate_score": 2.75,
+      "fundamental_summary": "XOM trades at a 41.0% P/E premium to the peer median (16.51 vs 11.71) while operating margin (12.9%) and net margin (10.5%) trail peer medians of 25.5% and 33.0%. Revenue is declining (-4.5% YoY) and forward consensus implies further contraction, though net debt/EBITDA of 0.37 and positive FCF of $28.3B offset some of the weakness.",
+      "quant_summary": "XOM is below its 50-day SMA ($168.26) and has been printing lower highs and lower lows, with a mean reversion score of 0 and no oversold readings, which points to momentum continuation rather than a bounce. Although MACD is bullish and the price remains above the 200-day SMA, volume is not confirming the move, so the setup is weak. Over the next 5-10 days the bias is modestly bearish, and a close below the $159.11 support would confirm further downside toward $156.67 to $154.87, while a reclaim of $163.88 would invalidate the short case.",
+      "sentiment_summary": "Sentiment is modestly bullish (57/100): analyst targets imply 14.6% upside to a $184.5 mean, and the single Guyana offshore approval catalyst is positive, though the thin news base and Finnhub's neutral reading limit conviction. The positioning is leading rather than lagging, since the Guyana catalyst and forward price targets reflect expected future production rather than past price moves. Macro is risk-off and signal confidence is low, so the LONG lean should be sized conservatively.",
+      "analyst_consensus": "Moderate Buy (yfinance) vs Neutral (Finnhub) - split",
+      "upside_pct": 14.6,
+      "retail_euphoria_warning": false,
+      "mean_reversion_score": 0,
+      "forward_bias": "bearish",
+      "trade_type": "momentum",
+      "dislocation_opportunity": false,
+      "price_vs_intrinsic_value": "41.0% premium vs peer median P/E (16.51 vs 11.71); 32.1% premium vs peer average P/E of 12.50",
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "thesis_intact": null,
+      "entry_vs_today": null,
+      "pnl_pct": null,
+      "key_conflicts": [
+        {
+          "metric": "revenue_ttm (fmp vs reconciled)",
+          "yf_av_value": 388231987200,
+          "fmp_value": 323905000000,
+          "diff_pct": 16.6,
+          "conservative_value": 323905000000,
+          "resolution": "fmp used (conservative)"
+        },
+        "RSI (43.1) reads bearish while MACD is bullish (MACD above signal)",
+        "Volume ratio is 0.82x and not confirming price, yet OBV trend is up"
+      ],
+      "mandate_pass": null,
+      "mandate_fail_reasons": [],
+      "valuation_summary": 184.5,
+      "intrinsic_value": null,
+      "expected_return_12m": null,
+      "thesis_bullets": [],
+      "scenario_bull_target": null,
+      "scenario_base_target": null,
+      "scenario_bear_target": null,
+      "was_debated": false,
+      "debate_reason": null
     }
   ],
-  "generated_at": "2026-12-10 06:30 UTC",
+  "generated_at": "2026-12-11 08:16 UTC",
   "portfolio_construction": {
     "target_weights": {
-      "V": 1.0,
-      "JNJ": 2.5,
-      "CVX": 1.5,
-      "ORCL": 1.0,
-      "PG": 2.5,
-      "MA": 3.0,
-      "PEP": 2.8,
+      "V": 2.5,
+      "MA": 4.5,
+      "JNJ": 3.0,
+      "PG": 3.0,
+      "PEP": 3.0,
+      "WMT": 1.5,
       "GOOGL": 4.0,
       "AMZN": 1.0,
-      "AAPL": 1.2,
-      "VST": 3.5,
-      "VRT": 2.5,
-      "MU": 1.0,
-      "WDC": 2.0,
-      "DELL": 1.8,
-      "XOM": 1.5,
-      "LRCX": 0.5,
-      "FTNT": 2.5,
-      "WMT": 0.8,
-      "HOOD": 0.7,
-      "SMCI": 1.2,
-      "MCHP": 2.0,
-      "DDOG": 0.3,
-      "STX": 0.8,
-      "AMAT": 0.5,
-      "GLW": 1.0,
-      "FIS": 0.8,
-      "VLO": 1.0,
-      "CTVA": 0.6,
+      "AAPL": 1.5,
       "MSFT": 1.0,
-      "HPE": 1.0,
-      "LLY": 2.4
+      "ORCL": 1.0,
+      "CVX": 1.0,
+      "XOM": 0.5,
+      "VLO": 0.8,
+      "VST": 2.5,
+      "VRT": 1.8,
+      "MU": 0.8,
+      "WDC": 1.8,
+      "STX": 0.6,
+      "DELL": 1.2,
+      "HPE": 0.8,
+      "SMCI": 1.0,
+      "LRCX": 0.6,
+      "AMAT": 0.8,
+      "GLW": 1.0,
+      "MCHP": 2.0,
+      "FTNT": 2.5,
+      "LLY": 2.0,
+      "HOOD": 0.8,
+      "FIS": 0.9,
+      "DDOG": 0.3,
+      "CTVA": 0.6,
+      "TSLA": -2.0
     },
-    "reasoning": "With a risk-off regime, a hawkish Fed, and a book beta of 1.42, I cut gross exposure from about 60% to about 50% and hold the remainder in cash. The largest allocations go to defensive, cash-generative names (GOOGL trimmed to 4.0% but kept as the top holding, MA/V reduced for their 0.96 correlation and rate sensitivity, plus JNJ, PG, PEP, LLY) and to energy (XOM and CVX raised modestly) as a hedge against Gulf supply risk. I trimmed the most crowded AI hardware and semi cluster (WDC/STX at 0.97 correlation, SMCI, DELL, VRT, LRCX/AMAT, MU) and the rate-sensitive names (ORCL, HOOD, AMZN). Because all changes are reductions or small increases funded from existing cash, no forced exits are required. The main tradeoff is giving up some upside if the AI buildout rally continues, and V's unanalysed thesis argues for re-underwriting it before any further sizing.",
+    "reasoning": "In a risk-off regime with an AI-led selloff, I cut the AI-hardware and high-correlation cluster hardest (VST, VRT, WDC, DELL, SMCI, MU, STX, HPE), since these names share a factor bet and are most exposed to AI-capex sentiment and the Texas grid setback. I added to the defensive staples and payments names (V, MA, JNJ, PG, PEP, WMT), which benefit from rotation and resilient consumer spending, and trimmed GOOGL and ORCL where AI-spend and rate pressure weigh on the thesis. The added buying is about 3.6% of portfolio, well inside the 36.1% free cash, so no exits are needed to fund it and the book finishes roughly 50% invested. The TSLA short is sized at -2% as a small momentum hedge against the high-multiple growth de-rating, given its 30% drawdown and squeeze risk. Tradeoffs: V and MA are correlated at 0.96, so that defensive sleeve is effectively one bet, and the unanalysed V position still needs full review before any further add.",
     "rebalancing": {
       "V": {
+        "from_pct": 1.5,
+        "to_pct": 2.5
+      },
+      "JNJ": {
+        "from_pct": 2.3,
+        "to_pct": 3.0
+      },
+      "PG": {
+        "from_pct": 2.5,
+        "to_pct": 3.0
+      },
+      "GOOGL": {
+        "from_pct": 5.0,
+        "to_pct": 4.0
+      },
+      "AMZN": {
         "from_pct": 1.5,
         "to_pct": 1.0
       },
@@ -1058,51 +856,43 @@
         "from_pct": 1.6,
         "to_pct": 1.0
       },
-      "MA": {
-        "from_pct": 4.1,
-        "to_pct": 3.0
-      },
-      "GOOGL": {
-        "from_pct": 5.1,
-        "to_pct": 4.0
-      },
-      "AMZN": {
+      "CVX": {
         "from_pct": 1.5,
         "to_pct": 1.0
       },
-      "VST": {
-        "from_pct": 4.2,
-        "to_pct": 3.5
-      },
-      "VRT": {
-        "from_pct": 3.3,
-        "to_pct": 2.5
-      },
-      "WDC": {
-        "from_pct": 3.2,
-        "to_pct": 2.0
-      },
-      "DELL": {
-        "from_pct": 2.4,
-        "to_pct": 1.8
-      },
       "XOM": {
         "from_pct": 1.0,
-        "to_pct": 1.5
+        "to_pct": 0.5
       },
-      "SMCI": {
-        "from_pct": 2.0,
+      "VST": {
+        "from_pct": 4.2,
+        "to_pct": 2.5
+      },
+      "VRT": {
+        "from_pct": 3.1,
+        "to_pct": 1.8
+      },
+      "WDC": {
+        "from_pct": 3.1,
+        "to_pct": 1.8
+      },
+      "DELL": {
+        "from_pct": 2.2,
         "to_pct": 1.2
       },
-      "MCHP": {
-        "from_pct": 2.5,
-        "to_pct": 2.0
+      "SMCI": {
+        "from_pct": 1.9,
+        "to_pct": 1.0
+      },
+      "TSLA": {
+        "from_pct": 0,
+        "to_pct": -2.0
       }
     },
     "capital_swap_exits": [],
     "shortfall_resolution": "none_needed",
     "capital_cut_tickers": [],
     "capital_trimmed": {},
-    "generated_at": "2026-12-10 06:30 UTC"
+    "generated_at": "2026-12-11 08:16 UTC"
   }
 }

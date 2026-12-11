@@ -1,9 +1,9 @@
 {
   "fresh_catalysts": [
     {
-      "ticker": "MBX",
-      "catalyst": "MBX Biosciences shares surged more than 60% on weight-loss drug trial results. Tagged as LLY in the feed, but the headline names MBX.",
-      "catalyst_type": "FDA/regulatory",
+      "ticker": "TSLA",
+      "catalyst": "Reports that Tesla-SpaceX merger talks have ended, leaving only one of the stocks as a buy",
+      "catalyst_type": "M&A",
       "direction": "LONG",
       "freshness": "today",
       "priced_in_estimate": "partial",
@@ -16,15 +16,15 @@
         ],
         "note": "multi-source confirmation"
       },
-      "reasoning": "Clinical data catalyst with 2-source confirmation, but the 60% move means much of the gain is already priced in. Ticker mapping to LLY is wrong and needs verification before any LLY trade."
+      "reasoning": "Medium confidence. Ending of merger talks removes deal uncertainty, but the headline is ambiguous on direction and the event may already be reflected in the price. Treat as a high-priority name to verify against the price reaction."
     },
     {
-      "ticker": "NVDA",
-      "catalyst": "Nvidia filed its 10-Q, and a poll shows Americans souring on CEO Jensen Huang and AI.",
+      "ticker": "JPM",
+      "catalyst": "Longtime No. 2 executive to exit with a $115M package while the bank still seeks a successor to Jamie Dimon",
       "catalyst_type": "management_change",
       "direction": "SHORT",
       "freshness": "today",
-      "priced_in_estimate": "partial",
+      "priced_in_estimate": "not priced in",
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
@@ -34,29 +34,80 @@
         ],
         "note": "multi-source confirmation"
       },
-      "reasoning": "Two sources confirm negative public sentiment toward management, but the poll is a soft signal and the 10-Q is a routine filing. Medium confidence, modest directional tilt only."
+      "reasoning": "Medium confidence. Senior departure during a CEO succession process adds governance and continuity risk, a modest negative. Preferred-yield commentary is a secondary, neutral-to-positive point."
     },
     {
-      "ticker": "TSLA",
-      "catalyst": "Deutsche Bank says SpaceX stands to gain from the collapsed Tesla deal.",
-      "catalyst_type": "M&A",
+      "ticker": "LLY",
+      "catalyst": "FDA warning letter cites a clinical investigator's research conduct in a Lilly trial",
+      "catalyst_type": "FDA/regulatory",
       "direction": "SHORT",
+      "freshness": "today",
+      "priced_in_estimate": "not priced in",
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "finnhub",
+          "newsapi"
+        ],
+        "note": "multi-source confirmation"
+      },
+      "reasoning": "Medium confidence. Regulatory scrutiny of trial conduct can create data-integrity questions and delay timelines. The warning letter concerns one investigator, so the impact is likely limited unless it expands to other sites."
+    },
+    {
+      "ticker": "JNJ",
+      "catalyst": "FDA approval of TALVEY (talquetamab) plus DARZALEX FASPRO combination",
+      "catalyst_type": "FDA/regulatory",
+      "direction": "LONG",
       "freshness": "today",
       "priced_in_estimate": "partial",
       "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
+        "level": "low",
+        "sources_count": 1,
         "sources": [
-          "finnhub",
           "newsapi"
         ],
-        "note": "multi-source confirmation"
+        "note": "single source \u2014 treat with caution"
       },
-      "reasoning": "A dead Tesla-SpaceX deal removes M&A optionality from TSLA, with 2-source confirmation. Separately, SpaceX gas turbine and fuel cell orders are 1-source and are not used for this call."
+      "reasoning": "Low confidence, single source. FDA approvals are high-impact, so this warrants verification. Not eligible for top_catalyst_tickers on its own."
+    },
+    {
+      "ticker": "XOM",
+      "catalyst": "Guyana approval for a new offshore block",
+      "catalyst_type": "corporate_action",
+      "direction": "LONG",
+      "freshness": "today",
+      "priced_in_estimate": "not priced in",
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "newsapi"
+        ],
+        "note": "single source \u2014 treat with caution"
+      },
+      "reasoning": "Low confidence, single source. Adds to Guyana resource exposure, but the impact is incremental. Oil is falling on Iran de-escalation, which limits upside."
+    },
+    {
+      "ticker": "UNH",
+      "catalyst": "Fair value trim following guidance and Medicare update",
+      "catalyst_type": "analyst_action",
+      "direction": "SHORT",
+      "freshness": "today",
+      "priced_in_estimate": "likely priced in",
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "newsapi"
+        ],
+        "note": "single source \u2014 treat with caution"
+      },
+      "reasoning": "Low confidence. Fair-value trims are routine and the guidance is likely already reflected. Medicare Advantage commentary is relevant, but the signal is weak."
     },
     {
       "ticker": "AVGO",
-      "catalyst": "Broadcom reported strong earnings, and SK Hynix and Samsung shares rose in sympathy.",
+      "catalyst": "Broadcom strong fiscal Q4 results and AI revenue guidance, with shares jumping",
       "catalyst_type": "earnings",
       "direction": "LONG",
       "freshness": "today",
@@ -69,11 +120,11 @@
         ],
         "note": "single source \u2014 treat with caution"
       },
-      "reasoning": "Earnings beat is single-source, but the memory-sector rally in Asia corroborates the theme. Low confidence, so size small and verify the print against the primary release."
+      "reasoning": "Low confidence. Earnings beat with AI guidance is a positive read-through for AI infrastructure. Ticker attribution corrected from the feed, which tagged this under QCOM. Not eligible for top list alone."
     },
     {
-      "ticker": "UNH",
-      "catalyst": "Sen. Wyden backs Medicare for All and plans a hearing on health insurers.",
+      "ticker": "NVDA",
+      "catalyst": "Shares slide on possible fines and export-control risks flagged in late 10-Q",
       "catalyst_type": "regulatory_risk",
       "direction": "SHORT",
       "freshness": "today",
@@ -86,13 +137,64 @@
         ],
         "note": "single source \u2014 treat with caution"
       },
-      "reasoning": "Regulatory overhang on insurers is real but single-source, and a hearing is not yet a policy change. Low confidence; not a standalone trade."
+      "reasoning": "Low confidence. Export-control and fine risk is a real overhang. Ticker corrected from the feed, which tagged this under AMD. Consistent with the risk-off AI selloff."
     },
     {
-      "ticker": "JPM",
-      "catalyst": "JPMorgan warns that volatile markets are pushing CEOs to rush mergers.",
-      "catalyst_type": "M&A",
+      "ticker": "AMZN",
+      "catalyst": "Capex supercycle beginning in infrastructure, per outlook commentary",
+      "catalyst_type": "earnings",
       "direction": "LONG",
+      "freshness": "today",
+      "priced_in_estimate": "likely priced in",
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "newsapi"
+        ],
+        "note": "single source \u2014 treat with caution"
+      },
+      "reasoning": "Low confidence. Thematic commentary rather than a discrete event. Texas data-centre disqualifications create a counter-risk to AI capex."
+    },
+    {
+      "ticker": "PLTR",
+      "catalyst": "New AI partnerships and real-world deployments showcased at conference",
+      "catalyst_type": "contract/partnership",
+      "direction": "LONG",
+      "freshness": "today",
+      "priced_in_estimate": "likely priced in",
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "newsapi"
+        ],
+        "note": "single source \u2014 treat with caution"
+      },
+      "reasoning": "Low confidence. Conference showcases are generally marketing-driven, and no contract values were specified."
+    },
+    {
+      "ticker": "COIN",
+      "catalyst": "Modest fair-value cut as analysts trim growth views",
+      "catalyst_type": "analyst_action",
+      "direction": "SHORT",
+      "freshness": "today",
+      "priced_in_estimate": "likely priced in",
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "newsapi"
+        ],
+        "note": "single source \u2014 treat with caution"
+      },
+      "reasoning": "Low confidence. Modest analyst trim with limited new information in a risk-off tape."
+    },
+    {
+      "ticker": "GOOGL",
+      "catalyst": "Senior engineer resigns over abandoned pledge on AI weapons ban",
+      "catalyst_type": "regulatory_risk",
+      "direction": "SHORT",
       "freshness": "today",
       "priced_in_estimate": "not priced in",
       "signal_confidence": {
@@ -103,63 +205,44 @@
         ],
         "note": "single source \u2014 treat with caution"
       },
-      "reasoning": "M&A-advisory tailwind is a sector-level theme from a single source. Low confidence and no company-specific catalyst confirmed for JPM."
-    },
-    {
-      "ticker": "INTC",
-      "catalyst": "Intel sees AI CPU demand surging, but supply constraints threaten 2027 growth.",
-      "catalyst_type": "corporate_action",
-      "direction": "LONG",
-      "freshness": "today",
-      "priced_in_estimate": "not priced in",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "newsapi"
-        ],
-        "note": "single source \u2014 treat with caution"
-      },
-      "reasoning": "Demand commentary is positive but supply constraints cap the upside. Single source, low confidence."
-    },
-    {
-      "ticker": "BA",
-      "catalyst": "Boeing is preparing to cut 2,500 jobs, though deliveries are at their best since 2018.",
-      "catalyst_type": "corporate_action",
-      "direction": "LONG",
-      "freshness": "today",
-      "priced_in_estimate": "partial",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "newsapi"
-        ],
-        "note": "single source \u2014 treat with caution"
-      },
-      "reasoning": "Mixed signal: restructuring and cost cuts are bullish, but the headline also notes shortfalls. Single source, low confidence."
+      "reasoning": "Low confidence. Reputational and governance headline. Limited direct financial impact but a possible source of policy scrutiny."
     }
   ],
   "stale_catalysts": [
     {
-      "ticker": "GS",
-      "catalyst": "Opinion piece says Sandisk is 68% below its high, with an 8x fiscal 2028 earnings case.",
-      "reason_stale": "Long-running price decline and opinion-only content; the drawdown is already in the price."
+      "ticker": "AAPL",
+      "catalyst": "Dividend growth list and Berkshire stake commentary",
+      "reason_stale": "Recurring commentary and index-style lists, widely known holdings"
     },
     {
-      "ticker": "ORCL",
-      "catalyst": "Modest fair value cut as analysts weigh AI demand and costs.",
-      "reason_stale": "Minor revision with no new information; fully reflected in consensus."
+      "ticker": "MSFT",
+      "catalyst": "Tech forward earnings estimates topping 90% growth",
+      "reason_stale": "Consensus-level data already reflected in estimates"
+    },
+    {
+      "ticker": "WMT",
+      "catalyst": "Costco earnings beat on surging sales (ticker corrected from feed)",
+      "reason_stale": "Peer result, read-through to WMT is indirect and already traded"
+    },
+    {
+      "ticker": "UNH",
+      "catalyst": "Humana Medicare Advantage turnaround (ticker corrected from feed)",
+      "reason_stale": "Peer read-through, no direct UNH event"
+    },
+    {
+      "ticker": "CRM",
+      "catalyst": "Salesforce AI partnerships commentary",
+      "reason_stale": "General commentary without a discrete new event"
+    },
+    {
+      "ticker": "INTC",
+      "catalyst": "AI data collaboration and board governance commentary",
+      "reason_stale": "Opinion and feature pieces, not new events"
     },
     {
       "ticker": "META",
-      "catalyst": "UK antitrust probe into WhatsApp restrictions on rival AI assistants.",
-      "reason_stale": "Probe was already known; no new escalation in today's data."
-    },
-    {
-      "ticker": "XOM",
-      "catalyst": "TotalEnergies advances Papua LNG with a 15-year Marubeni supply deal. Tagged as XOM but concerns TotalEnergies.",
-      "reason_stale": "Not XOM-specific; ticker mis-tag, so no direct XOM read-through."
+      "catalyst": "Anthropic CEO AI risk commentary (ticker corrected from feed)",
+      "reason_stale": "Third-party commentary, no company-specific catalyst"
     }
   ],
   "upcoming_events": [
@@ -167,1321 +250,160 @@
       "ticker": "CTAS",
       "event": "earnings",
       "date": "2026-12-17",
-      "days_until": 6,
-      "positioning_note": "EPS est 1.393. Avoid new positions now; reassess 3-5 days before the print."
-    },
-    {
-      "ticker": "CAG",
-      "event": "earnings",
-      "date": "2026-12-17",
-      "days_until": 6,
-      "positioning_note": "EPS est 0.3477. Pre-earnings window opens around 2026-12-12 to 2026-12-14."
+      "days_until": 5,
+      "positioning_note": "Consider entry 3-4 days out if the setup is clean; EPS est 1.393."
     },
     {
       "ticker": "ACN",
       "event": "earnings",
       "date": "2026-12-17",
-      "days_until": 6,
-      "positioning_note": "EPS est 3.9896. Pre-earnings window opens around 2026-12-12 to 2026-12-14."
+      "days_until": 5,
+      "positioning_note": "IT services read-through to AI demand; EPS est 3.99; enter 3-4 days out."
     },
     {
-      "ticker": "DRI",
+      "ticker": "CAG",
       "event": "earnings",
-      "date": "2026-12-18",
-      "days_until": 7,
-      "positioning_note": "EPS est 2.2831. Consider entry around 2026-12-13 to 2026-12-15 if risk-off conditions persist."
+      "date": "2026-12-17",
+      "days_until": 5,
+      "positioning_note": "Packaged food, defensive; EPS est 0.348; limited pre-event edge."
     },
     {
       "ticker": "CCL",
       "event": "earnings",
       "date": "2026-12-18",
-      "days_until": 7,
-      "positioning_note": "EPS est 0.2214. Cruise exposure is sensitive to oil and macro risk-off; position cautiously pre-print."
+      "days_until": 6,
+      "positioning_note": "Cruise, consumer-sensitive; EPS est 0.221; wait until 3-5 days out given the risk-off tape."
+    },
+    {
+      "ticker": "DRI",
+      "event": "earnings",
+      "date": "2026-12-18",
+      "days_until": 6,
+      "positioning_note": "Restaurant operator; EPS est 2.28; wait until 3-5 days out."
+    },
+    {
+      "ticker": "WGO",
+      "event": "earnings",
+      "date": "2026-12-18",
+      "days_until": 6,
+      "positioning_note": "Consumer discretionary; EPS est 0.337; wait until 3-5 days out."
     }
   ],
   "reddit_unusual": [],
   "top_catalyst_tickers": [
-    "MBX",
-    "NVDA",
     "TSLA",
-    "AVGO",
-    "UNH"
+    "JPM",
+    "LLY"
   ],
-  "news_summary": "Today's company catalysts are noisy, with several headlines tagged to the wrong ticker (MBX, TotalEnergies, Adobe, and Thiel's SOXX purchase), so verify the mapping before trading. The strongest read is MBX's 60% move on trial data, with NVDA and TSLA backed by two sources each. The broad backdrop is RISK-OFF, driven by Middle East oil pressure, a shutdown dispute, and Fed-independence concerns with long yields at 5.01%. Earnings from CTAS, CAG, ACN, DRI, and CCL land in 6-7 days, so pre-event positioning should wait until about 3-5 days before the announcements.",
-  "confidence": 45,
+  "news_summary": "Today's most reliable catalysts are multi-source confirmed but few: TSLA (merger talks ended, direction ambiguous), JPM (senior executive exit amid CEO succession), and LLY (FDA warning letter on trial conduct). Only three names meet the multi-source threshold, so top_catalyst_tickers is below the target of 5 and no low-confidence name was promoted. Macro is risk-off: the Iran war resolution vote is pushing oil lower, the Senate shutdown clock is ticking, Texas has disqualified 18 data-centre projects, and Fed independence concerns are rising, which together argue for caution on AI-capex names. Feed attribution errors were corrected where headlines clearly belonged to other tickers. Reddit data is unavailable.",
+  "confidence": 35,
   "raw_data": {
     "company_catalysts": [
       {
-        "ticker": "NVDA",
-        "headline": "Trump May Have Jensen Huang\u2019s Back, but Americans Sour on Nvidia CEO, AI: Poll",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-10T04:45:51",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=82611d77f3c2c733ebd718748012f4f3fa41c73f94ce1773bb47e92b5b5816b5",
-        "confirmed_by_sources": [
-          "newsapi",
-          "finnhub"
-        ],
-        "source_count": 2,
-        "signal_confidence": {
-          "level": "medium",
-          "sources_count": 2,
-          "sources": [
-            "newsapi",
-            "finnhub"
-          ],
-          "note": "multi-source confirmation"
-        }
-      },
-      {
         "ticker": "TSLA",
-        "headline": "Deutsche Bank sees a SpaceX stock win in the dead Tesla deal",
+        "headline": "As the Tesla-SpaceX Merger Talks End, Only One of the Stocks Is a Buy",
         "catalyst_type": "M&A",
         "source": "finnhub",
-        "published": "2026-12-10T05:03:00",
+        "published": "2026-12-11T03:21:02",
         "freshness": "today",
         "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=fa9ef4883a61c49ea17744b0357bdb088208e44b579bb0a0cb5aed6b0e8535ef",
+        "url": "https://finnhub.io/api/news?id=3dc3aeba7dbe45bc39466418a9eacd04e72e7df872797c9f3808b95801b7131c",
         "confirmed_by_sources": [
-          "newsapi",
-          "finnhub"
+          "finnhub",
+          "newsapi"
         ],
         "source_count": 2,
         "signal_confidence": {
           "level": "medium",
           "sources_count": 2,
           "sources": [
-            "newsapi",
-            "finnhub"
+            "finnhub",
+            "newsapi"
           ],
           "note": "multi-source confirmation"
         }
       },
       {
         "ticker": "JPM",
-        "headline": "How Bank of America\u2019s Message to Wall Street Fell Flat",
-        "catalyst_type": "regulatory_risk",
+        "headline": "JPMorgan Chase: Preferred Yields Now Rival Common Stock Earnings Yields",
+        "catalyst_type": "earnings",
         "source": "finnhub",
-        "published": "2026-12-09T21:59:00",
+        "published": "2026-12-10T22:08:04",
         "freshness": "today",
         "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=576f70a4fe39f3c936391d342da4d556bdfae856951284ef8136354632d14cb3",
+        "url": "https://finnhub.io/api/news?id=7127b9d285827c56a978c6a050ded774e337d77352760175b15a7b5b8cdf465b",
         "confirmed_by_sources": [
-          "newsapi",
-          "finnhub"
+          "finnhub",
+          "newsapi"
         ],
         "source_count": 2,
         "signal_confidence": {
           "level": "medium",
           "sources_count": 2,
           "sources": [
-            "newsapi",
-            "finnhub"
+            "finnhub",
+            "newsapi"
+          ],
+          "note": "multi-source confirmation"
+        }
+      },
+      {
+        "ticker": "JPM",
+        "headline": "JPMorgan\u2019s longtime No. 2 exec to exit with $115M \u2014 as bank still seeks successor to Jamie Dimon",
+        "catalyst_type": "regulatory_risk",
+        "source": "finnhub",
+        "published": "2026-12-10T21:56:35",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=e9f2d26231a5e34ee3c9bafbae75431432d953b7e2dca89f26d6291eb806653c",
+        "confirmed_by_sources": [
+          "finnhub",
+          "newsapi"
+        ],
+        "source_count": 2,
+        "signal_confidence": {
+          "level": "medium",
+          "sources_count": 2,
+          "sources": [
+            "finnhub",
+            "newsapi"
           ],
           "note": "multi-source confirmation"
         }
       },
       {
         "ticker": "LLY",
-        "headline": "Why Shares in MBX Biosciences Surged More Than 60% on Weight-Loss Drug Trial Results",
+        "headline": "FDA calls out Lilly trial clinical investigator\u2019s research conduct in warning letter",
         "catalyst_type": "FDA/regulatory",
         "source": "finnhub",
-        "published": "2026-12-09T19:40:51",
+        "published": "2026-12-10T17:12:13",
         "freshness": "today",
         "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=cd83a8b3f0b2240bc78d2bfef7baa619b0ee20251cc5bce624a10ab37de55776",
+        "url": "https://finnhub.io/api/news?id=ee3d9711da631fd5ac1d83e38220225cef2b98f4956445519adb3457a3e81224",
         "confirmed_by_sources": [
-          "newsapi",
-          "finnhub"
+          "finnhub",
+          "newsapi"
         ],
         "source_count": 2,
         "signal_confidence": {
           "level": "medium",
           "sources_count": 2,
           "sources": [
-            "newsapi",
-            "finnhub"
+            "finnhub",
+            "newsapi"
           ],
           "note": "multi-source confirmation"
         }
       },
       {
-        "ticker": "MSFT",
-        "headline": "Investors are bailing on Marvell, but its CEO isn't",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-10T02:03:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=e83a8541a401298e6b044b4039869e890cf8af5e7137731917e94ba426923a5f",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "GOOGL",
-        "headline": "Anthropic Is Public, but It's Still Losing Money. This 1 Profitable AI Stock Is the Safer Way to Play 2027.",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-10T04:26:58",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=096f01ef847972630254ea3dbd2ddf78adac397cdfc395b5c0424da73d1daf9c",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "META",
-        "headline": "Meta Faces UK Antitrust Probe Over Alleged Restrictions on Rival AI Assistants in WhatsApp",
-        "catalyst_type": "regulatory_risk",
-        "source": "finnhub",
-        "published": "2026-12-10T01:34:02",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=74026f927cbaf8080751578388a5e6d8bde661e21ce277b0dd702720c9a8379d",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "TSLA",
-        "headline": "SpaceX Is Buying Gas Turbines, Building Its Own Pipeline, and Ordering 4.3 Gigawatts of Fuel Cells. Is SpaceX Becoming a Power Company?",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-10T01:20:02",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=44a439453a435869328027379e0b14bfdb0a134f5e354d9c6d6129b1671a7127",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "JPM",
-        "headline": "UPDATED: UMH PROPERTIES, INC. AMENDS UNSECURED REVOLVING CREDIT AGREEMENT, EXPANDING ITS LENDING GROUP AND INCREASING CAPACITY",
-        "catalyst_type": "contract/partnership",
-        "source": "finnhub",
-        "published": "2026-12-09T23:08:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=47f2989f2b0a8cdf2e2af8f3afbd153b2916697e89c7b41b812c877a7de9bad6",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "JPM",
-        "headline": "Wild market swings are prompting nervous CEOs to rush mergers, JPMorgan warns",
-        "catalyst_type": "M&A",
-        "source": "finnhub",
-        "published": "2026-12-09T21:54:29",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=b64153075a5f273e3942d8dfdf3dbf9b97b3957a6ed06e354b7645048e2977bf",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "V",
-        "headline": "Visa CEO rips card rate cap idea",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-09T14:36:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=68dab4165eeec0bd130a72821166eee9809b7ed0a7b8da7f0fc20cc221c3ba9c",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "UNH",
-        "headline": "Ron Wyden Backs Medicare for All and Plans a Hearing on Health Insurers",
-        "catalyst_type": "regulatory_risk",
-        "source": "finnhub",
-        "published": "2026-12-09T18:50:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=a882943cf1f941dd12b3178edbd157fc8864030530b73f5c16a1535ba5615fc1",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "UNH",
-        "headline": "4 \u201cSleep-Well-at-Night\u201d Healthcare Dividend Stocks for Worry-Free Income",
+        "ticker": "AAPL",
+        "headline": "Top 50 High-Quality Dividend Growth Stocks For December 2026",
         "catalyst_type": "corporate_action",
         "source": "finnhub",
-        "published": "2026-12-09T15:51:55",
+        "published": "2026-12-11T01:05:48",
         "freshness": "today",
         "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=b1a67c2f4a21991b891d29d4397b25102f9c3134c1715f1f70413d1067464286",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "UNH",
-        "headline": "Stanley Druckenmiller, George Soros and Another Famous Investor Own Humana. Here\u2019s Who Bought Recently",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T13:22:58",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=7a8753ad09c19c5cc3b1e009f42bfdd7aaf96cde16c523927c67106e99487b23",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "XOM",
-        "headline": "TotalEnergies Advances Papua LNG With 15-Year Marubeni Supply Deal",
-        "catalyst_type": "M&A",
-        "source": "finnhub",
-        "published": "2026-12-09T14:49:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=f1d31b957ba167243d81ea8bca8668f0e0e3aac3b7880724552c11a0e60deca4",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "CVX",
-        "headline": "Blackstone Sees AI Spending Boosting 2027 Outlook, but Higher Rates Loom Large",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-10T02:12:10",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=aba3a80c7f1cf68e16eb93ed22bfd6b8bce5d8b413b48d38afe491681b58ba50",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "LLY",
-        "headline": "Oxford Industries Inc (OXM) (Q3 2026) Earnings Call Highlights: Sales Miss, Guidance Cut, and ...",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-09T23:20:24",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=bd1067d73b5bbe715fd02b09fecdfae4cfadccfc0bc4b84e7945e78964135869",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "PLTR",
-        "headline": "Dow Jones Futures Fall; Nvidia Files 10-Q, Broadcom Earnings Strong After Stocks Erase Fed Losses",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-10T01:49:35",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=82be345fd6f7ebb3d41352983ddd38481f6ff453251d938a75f6b6ebc99a090e",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "PLTR",
-        "headline": "Palantir Billionaire Peter Thiel Just Bought the iShares Semiconductor ETF (SOXX). Is It a Buy for 2027?",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-09T18:25:01",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=c44048915ce95bc1b164ac3ea5a9dd457551c5d918bc38f222ae97eb3e231c63",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "INTC",
-        "headline": "Core Scientific (CORZ) Names Brittany Miller COO For AI Data Center Push",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-10T01:17:45",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=8dec285bbacb62f07780d8bf2f22a3ab90890baa187d22cd9147f554305d333e",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "INTC",
-        "headline": "Intel Sees AI CPU Demand Surge, but Supply Constraints Threaten 2027 Growth",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T22:12:35",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=eba15118ef1a9b7d7a04d95e77e06a09dd86d17318f48d6b2c1f9bcfd61fa729",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "QCOM",
-        "headline": "Photronics Sinks 22% on Weak Outlook as CEO Blames \u201cTight Memory Conditions\u201d",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T17:08:23",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=f48e21e632181a815b7c586a408deb585b659758d60131ddb2aa76e9fb43721a",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "AVGO",
-        "headline": "SK Hynix, Samsung shares jump tracking Micron rally, Broadcom earnings",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-10T05:05:54",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=ecebf2f3fdccf6e1565bfec0db72d78b0a3ace7d5ea0f723de72f0b5dfaa7dcd",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "CRM",
-        "headline": "Is Globant (GLOB) Undervalued Following Its New AI Services Launch?",
-        "catalyst_type": "regulatory_risk",
-        "source": "finnhub",
-        "published": "2026-12-10T02:15:16",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=b34a21ca21144108ce729260a5c54f36f078a942752a4a60e1c42f68deead075",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "CRM",
-        "headline": "Adobe Sinks 6% as Software Slides Before Q4 Earnings: Morgan Stanley Sees \u201cLimited Catalysts\u201d",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-10T01:16:14",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=7e1fc0e381105d22c7c43697aea74143abca0f7e1491045eabeb89fb1482f363",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "ORCL",
-        "headline": "Oracle (ORCL) Stock Sees Modest Fair Value Cut As Analysts Weigh AI Demand And Costs",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-10T03:12:37",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=e98f1b36ca27a07a027befdb2e61d5425f454d755e3d763a3fad7b228c7199d5",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "ORCL",
-        "headline": "Why This Analyst Says Oracle Stock Is \u2018Too Cheap to Ignore\u2019 in December 2026",
-        "catalyst_type": "analyst_action",
-        "source": "finnhub",
-        "published": "2026-12-09T22:49:50",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=eb5fba16f9dffded34f3cab48f6b5706d0066380d22e2d4548256408e12b9046",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "BA",
-        "headline": "BA Stock Layoffs Alert: What to Know as Boeing Prepares to Cut 2,500 Jobs",
-        "catalyst_type": "operational_event",
-        "source": "finnhub",
-        "published": "2026-12-09T22:18:43",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=8b068bcfdf9c7eea81f5a1c02c68f6bca26aa79cfcfeb7df45acfce5a06dbfcf",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "BA",
-        "headline": "Boeing Stock: The Planemaker Is Having Its Best Delivery Year Since 2018 and Still Falling Short",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T18:42:57",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=b74e2dee6a5dca1f2d58df5c17da225c4835491049c5f084437066547c79de15",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "GS",
-        "headline": "Opinion: Sandisk Is 68% Below Its High. 8x Fiscal 2028 Earnings Would Take It Back to $292",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-10T00:06:08",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=e2d232ea81acf948bd7fad1e92116cdfde953f7e175b8b0c40da99e9f0f7b299",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "GS",
-        "headline": "Goldman Sachs Executive Calls Private Credit Redemption Caps \u2018Education by Fire\u2019 for Investors",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-09T21:21:34",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=0bc5068e0db06295fc09dcca38faabbca294a09714d54158a32affe3793f9b80",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "RTX",
-        "headline": "Missile Interceptors Market Forecast to Grow from $14.61 Billion (2026) to $19.88 Billion by 2030, Profiling Lockheed Martin, Raytheon Technologies, Boeing, Northrop Grumman & 17 Other Key Players",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-09T14:23:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=af4a79c04183bdf26f2de4ae7c3b1f3ca7ca37a59210afdf14ef00e6035e2cb8",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "RTX",
-        "headline": "Should You Buy AVAV as Funded Orders Grow but Cash Demands Persist?",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T13:34:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=a0b80f7cd72cc69c655bf9daef4fb3de0cd6b7fdf9c6c250d1bbe88d46fb51fe",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "LMT",
-        "headline": "Lockheed Martin Celebrates Record-Breaking 25-Year Mars Odyssey Mission",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-09T23:59:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=1e6721365184899b66813e28140fe944d1ecb755a943cfff831ccd3ddc38b6f0",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "LMT",
-        "headline": "Update: Market Chatter: Lockheed Martin, Airbus Await Decision as UK Defense Ministry Satellite Contract Award Further Delayed",
-        "catalyst_type": "contract/partnership",
-        "source": "finnhub",
-        "published": "2026-12-09T16:54:06",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=16dbaa4c8602fa427212fbc089dcaae2f10d1d8f73c39aaee57846e036961b78",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "NOC",
-        "headline": "Missiles and Missile Defense Systems Market Forecast to Grow from $22.2 Billion (2026) to $27.79 Billion by 2030, Profiling Lockheed Martin, RTX, Northrop Grumman, BAE Systems & 19 Other Key Players",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-09T14:26:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=c539877fd31ea17c4b7aa9faf6e04f80c36c6aecfed01f52caaefa2dbcaa1a1c",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "NVO",
-        "headline": "MBX Biosciences Stock Soars 59% as Its Weight-Loss Drug Rivals Zepbound",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T16:52:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=b21013f0462526a309bbfc9aafcbd33fae3ecfe29accbf85e78447641c24b943",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "ABBV",
-        "headline": "VKTX Stock Rallies On AbbVie Buzz \u2014 But 9 Biotech Takeover Bets In 2026 Show Why Investors Should Be Careful",
-        "catalyst_type": "M&A",
-        "source": "finnhub",
-        "published": "2026-12-10T03:55:58",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=fdebea8ac0c4c3536b8042addab8f99b24132440243561562c77aa0e168b1de2",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "ABBV",
-        "headline": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T22:19:32",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=1c00f6a3ddf9cf840cbf8489a48fa6f87f11b90b1dd0c2b28cf0e58f8c1d8ca3",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "MRK",
-        "headline": "Merck (MRK) Completes Acquisition To Deepen Drug Manufacturing Quality Control",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T17:11:30",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=f8d6110437f10f07a023ab9d6b25e78c1c02c0e31116ed4dee409359b2061907",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "MRK",
-        "headline": "Merck Completes Acquisition of Rapid Micro Biosystems, Advancing Automation in Pharmaceutical Quality Control",
-        "catalyst_type": "M&A",
-        "source": "finnhub",
-        "published": "2026-12-09T15:05:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=abed559acd5fac8487aec29345b57f13081ea5db273d729fdca2f469c1fa691c",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "PFE",
-        "headline": "MBX Biosciences Soars 59% on Obesity Trial Results: CEO Says Data \u201cExceeded the Ambitious Target Profile\u201d",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T17:01:48",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=ad0f3f830c4fed4949169ce751fd17dcc3517c5e3647dceeed5d5220f6d67bcb",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "MRNA",
-        "headline": "Sector Update: Healthcare Stocks Retreat Late Afternoon",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-09T20:49:48",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=afe9112912f9edb7882bf3d9bb62d7e3c7bc410e26e55894e8ed90743545ad5f",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "MRNA",
-        "headline": "Merck's Keytruda Drives its 2026 Revenue Surge: What's Ahead?",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-09T14:18:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=e7f013731b07e4558e22d852da6f12abe481eda846897ae9a83e3614f49e04c7",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "RIVN",
-        "headline": "Rivian\u2019s D2 Robotaxi Tackles Forgotten Phones \u2014 A Pain Point Uber CEO Dara Khosrowshahi Raised On Tesla Robotaxi Plans",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-09T21:08:35",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=551818fda357dd495a2c8a8168d199195c198d6518955273580f578d82817551",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "RIVN",
-        "headline": "A 60-Year-Old Who Bought 1,000 Tesla Shares at $335 Just Watched It Fall 3% Despite Germany Signaling EU Approval for Musk\u2019s Self-Driving Tech. Here\u2019s What\u2019s Left of His $30,000 Gain",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-09T19:52:46",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=54e14f7901a8c5b8dab2b4191dca170437194b5bbb6a169783add439460824d4",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "F",
-        "headline": "Ford Motor (F) Following Lawsuit And Recall Pressure Is The Undervalued Case Still Intact",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-10T03:19:16",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=ce6087fbb256c27ab4f6f15917765bb17616cfb67563e33839e9c3f6f9838575",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "F",
-        "headline": "Ford and AT&T Both Yield Nearly 5%, but Their Dividends Face Different Risks",
-        "catalyst_type": "corporate_action",
-        "source": "finnhub",
-        "published": "2026-12-09T13:17:26",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=0ca2c85e8f60d65ee35ab85e192f65b85407d88770cbd71081dc6314c7ca8076",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "GM",
-        "headline": "Rivian Sinks 9% After AI Day Unveils Uber Robotaxi: CEO Says \u201cIt Does Everything\u201d",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-10T03:06:52",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=ac6ec6f3c7cd958f68b7639699e396fcb3f67d5ad07d9627ee4aec2ecb7eaaf8",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "GM",
-        "headline": "Tesla Is Down 14% in a Week and Now Flat Over Five Years. Could a $450 Offer Revive the SpaceX Deal?",
-        "catalyst_type": "M&A",
-        "source": "finnhub",
-        "published": "2026-12-09T19:03:59",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=e7123f19ec9fc4fade974106b38a3ef843a0dceab2b774f8b1c14551a2586c11",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "UBER",
-        "headline": "\u2018Another Debunked Nvidia Hoax\u2019: Uber Co-Founder Travis Kalanick Pushes Back on Mellanox China Deal Claims, Says US Chip Export Controls Came in 2022",
-        "catalyst_type": "M&A",
-        "source": "finnhub",
-        "published": "2026-12-10T00:30:07",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=86ed415d3b6e533bd1870ddb1506db63b7891799b9b242cc861197519440f42f",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "UBER",
-        "headline": "How Investors Are Reacting To Lyft (LYFT) Analyst Downgrades Over AV Risk",
-        "catalyst_type": "analyst_action",
-        "source": "finnhub",
-        "published": "2026-12-09T23:17:56",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=3445ff44534570fa7a1a87abc57b4e61db130fd467ffc775bd96fe48ed1359e1",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "LYFT",
-        "headline": "Does Lyft (LYFT) Look Cheap If Earnings Hold Up?",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-09T22:09:52",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=5276e23b3eab3a76369b8009aacab733e7c6fa677ae08204f5aa113431be71e8",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "LYFT",
-        "headline": "GitLab Appoints Erin Brewer to Board of Directors",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-09T14:05:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=0a8281ee094e6f3381d7567e50accc799a81d75c805f6091a1e0d8868f1ec34b",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "SHOP",
-        "headline": "Zamp Named as a Shopify Preferred Partner for Fully Managed Sales Tax",
-        "catalyst_type": "management_change",
-        "source": "finnhub",
-        "published": "2026-12-09T17:00:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=8caed6e3cd4b283d75d874a5599c23b21e4413842632420300d29893776a8e58",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "SHOP",
-        "headline": "23% Upside for Shopify? National Bank Financial Thinks So, and Here\u2019s How",
-        "catalyst_type": "regulatory_risk",
-        "source": "finnhub",
-        "published": "2026-12-09T09:58:18",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=7267c79c984b28ebd7fc1072b5b1b03623dfb64ee83a1e43e6c00be70ae1f3e1",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "PYPL",
-        "headline": "PayPal Stock (PYPL) Could Benefit from Higher Margins in 2027",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-09T21:31:00",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=b5c500426087c9266df1301e1035e657fc7f39b421295710634edd73137e3d7b",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low_fresh",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "SNOW",
-        "headline": "Snowflake CEO: \u201cThe Value Builds Up in the Data Layer,\u201d Not the Model. Its Margins Have to Prove It",
-        "catalyst_type": "earnings",
-        "source": "finnhub",
-        "published": "2026-12-09T15:36:50",
-        "freshness": "today",
-        "freshness_score": 3,
-        "url": "https://finnhub.io/api/news?id=f3c6143817872be160889f71f0add49c196df28a2df31e2673d42ec4ce335380",
+        "url": "https://finnhub.io/api/news?id=3bbddccdd3636ba244a3bf482ace73f017ce196fb15892857cddb260a2dde586",
         "confirmed_by_sources": [
           "finnhub"
         ],
@@ -1497,12 +419,1222 @@
       },
       {
         "ticker": "AAPL",
+        "headline": "Warren Buffett's Favorite Tech Stock Was Apple. Here's What Berkshire's $76 Billion Stake Says Heading Into 2027.",
+        "catalyst_type": "management_change",
+        "source": "finnhub",
+        "published": "2026-12-11T00:20:02",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=22e6b27eccb774ae3808d4491c911ccafcf020fd4337eea7301db0e7c1a8a244",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "MSFT",
+        "headline": "Tech\u2019s Forward Earnings Estimates Topped 90% Growth, \u201cWhich We Have Just Never Seen Before,\u201d Says Schwab\u2019s Gordon. Can Nvidia Deliver?",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-11T03:40:11",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=e4a174f1d5649aa4dc875577d88086f739807835c0f0d34cee100c6254a1a3ab",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "NVDA",
+        "headline": "Passport Portfolio: US Markets Tumble Amid Tech Selloff, Asian Stocks Trail Wall Street Losses",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-11T05:24:05",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=39771d4b7da87efb116cefe7ded709fb36cba3d7f2b38b2ca4f1900e1ee6a52c",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "GOOGL",
+        "headline": "'Broke This Promise': Google Engineer Quits After 14 Years Over Abandoned Pledge on AI Weapons Ban",
+        "catalyst_type": "regulatory_risk",
+        "source": "finnhub",
+        "published": "2026-12-11T04:58:55",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=8223a4b6e51dd0eba132e9c8d08e97d0bcbc94afef9ea5b3cbb93be3259bda74",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "AMZN",
+        "headline": "Infrastructure Outlook: Capex Supercycle Just Beginning",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-11T01:51:11",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=c17723f41c202f44b9703c7bdcab76202e8f9591c2bd6c7e6922acc34ad8faa3",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "META",
+        "headline": "Anthropic CEO flags mounting AI risks, bashes tech CEOs for misunderstanding AI",
+        "catalyst_type": "management_change",
+        "source": "finnhub",
+        "published": "2026-12-11T06:56:26",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=44c96b9fb9f1108329fe276343d008e3fe0014c60b68eb128983f96c163d3d9e",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "TSLA",
+        "headline": "SPCX Shakes Off Tesla Merger Fallout To Outrun RKLB This Week \u2014 VSAT And ASTS Slide As Earnings Take The Shine Off PL\u2019s Rally",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-11T04:17:55",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=57d6d76e22fe8ca4a73e9823527e5d7a91756aee2e3d915cbf066976f042d277",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "TSLA",
+        "headline": "TSLA, SPCX Slip Overnight As Terafab, Samsung And TSMC Reportedly Vie For Chip Talent \u2014 Gary Black Sees Merger Talks Returning In Weeks",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-11T02:47:04",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=5980a992e72af25940e347e711eaf1c0cbb495cdf3a6be2b7d81d4e7291cc62c",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "JPM",
+        "headline": "JPMorgan Investment Arm Wins Approval For Office Development",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T21:26:59",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=192855c6b5f6ab6dcdf06f5f8fb6431794c4a9346615f8135b9b6dee18ebdce6",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "UNH",
+        "headline": "UnitedHealth Group (UNH) Stock Gets Fair Value Trim After Guidance And Medicare Update",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-10T23:16:26",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=6bfc5ca715cda1e26fc6296900ac508fff6c10b34f4ad82f1205cebfc831f78f",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "UNH",
+        "headline": "Humana Stock Rises\u2014the Medicare Advantage Turnaround Continues",
+        "catalyst_type": "regulatory_risk",
+        "source": "finnhub",
+        "published": "2026-12-10T19:44:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=871422c0cee8965a47e28fc0cac9f8d45ee5e7c2d15c93bb4d678877bfd417c0",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "XOM",
+        "headline": "ExxonMobil Holdings (XOM) Wins Guyana Approval For New Border Offshore Block",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T14:11:42",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=6995d61c3c1afc0ee88be13b351a449f9a9f38b1e787e1a2b506248b274a4488",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "JNJ",
+        "headline": "3 Things a 70-Year-Old Up $113,000 on Johnson & Johnson Should Weigh After Its 2027 Forecast Fell Short",
+        "catalyst_type": "short_interest",
+        "source": "finnhub",
+        "published": "2026-12-11T02:47:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=b9f0611c48a61ea1dc088de6b624a95da6ae9b374206c4e3fe595c661711b77c",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "JNJ",
+        "headline": "Johnson & Johnson receives FDA approval for TALVEY (talquetamab-tgvs) plus DARZALEX FASPRO (daratumumab and hyaluronidase-fihj), the first and only GPRC5D-targeted regimen, as early as second-line relapsed or refractory multiple myeloma",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T21:55:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=c2031583bdcd1494e230dc0248d7a4a38f79046a8733c2872414d83a3885b513",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "WMT",
+        "headline": "Costco Earnings Rise Above Views On Surging Sales",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-10T21:46:37",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=e503532d2d5f466656e2009cfc10e5cf4b4cb90812d38d64a174fe41978112c0",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "PLTR",
+        "headline": "Palantir Technologies Showcases New AI Partnerships and Real-World Uses at Conference",
+        "catalyst_type": "contract/partnership",
+        "source": "finnhub",
+        "published": "2026-12-11T03:12:07",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=10f930bc1acb7947e9579e15e6b003e02b11d649f11ff3a8c44efcae1653f250",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "COIN",
+        "headline": "Coinbase (COIN) Stock Sees Modest Fair Value Cut As Analysts Trim Growth Views",
+        "catalyst_type": "analyst_action",
+        "source": "finnhub",
+        "published": "2026-12-11T02:11:18",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=6db8371062987ed4693055703e52660781e036ba8b807639d7959fbe1b63622f",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "AMD",
+        "headline": "Schneider Electric (ENXTPA:SU) Deepens AI Infrastructure Push With Two Global Partnerships",
+        "catalyst_type": "contract/partnership",
+        "source": "finnhub",
+        "published": "2026-12-11T03:22:54",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=03f81d2b592df8fa308e5244c8df6fdc86f674560a97116fb6fa996705e26c69",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "AMD",
+        "headline": "Stock Market Today, Dec. 10: Nvidia Slides on Possible Fines and Export-Control Risks in Late 10-Q",
+        "catalyst_type": "regulatory_risk",
+        "source": "finnhub",
+        "published": "2026-12-10T22:15:14",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=9dff62fcdcadeb80e841d279c16ed29b7b8fb536378d122c63c0d1895e8d0ada",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "INTC",
+        "headline": "Is Intel (INTC) Expensive On Its AI Data Collaboration News?",
+        "catalyst_type": "contract/partnership",
+        "source": "finnhub",
+        "published": "2026-12-11T01:18:37",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=d5a7e810999d3490b00c2e72372374d990693208767070452a80929244c78a36",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "INTC",
+        "headline": "Fmr. Intel CLO on What Boards Can Learn From Nvidia",
+        "catalyst_type": "management_change",
+        "source": "finnhub",
+        "published": "2026-12-10T22:24:31",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=a21299624eca7532ca3fd9b961f4f6407544c11158f7bd7efb3283ac798b2295",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "QCOM",
+        "headline": "Stock Market Today, Dec. 10: Broadcom Jumps on Strong Fiscal Q4 Results and AI Revenue Guidance",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-10T23:02:38",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=1ee958a10b9ae2674b153770c9acc9bb91a499f0e5fe2140f8ae8c7adf1a3e45",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "QCOM",
+        "headline": "HP Inc. Names George Davis to Board of Directors",
+        "catalyst_type": "management_change",
+        "source": "finnhub",
+        "published": "2026-12-10T21:15:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=9d25ed3afc2687f95dfe637ff7380ea11d6690e361ba41363841032cbb76dc4c",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "AVGO",
+        "headline": "CRWV, NBIS, IREN In Focus: Broadcom Says It Won\u2019t Pursue Standalone Neocloud Deals Unless Top 5 Chip Customers Are Behind Demand",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-11T04:30:55",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=03310e49d01af511bfed3ff6193f5b00a206d1b346a006c9b81df73da67af26d",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "CRM",
+        "headline": "What Salesforce (CRM) AI Partnerships Mean For Shareholders",
+        "catalyst_type": "contract/partnership",
+        "source": "finnhub",
+        "published": "2026-12-11T06:20:30",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=c1c89ddb88fba80a43aa83233aee9f207b000017c963e80256f3000c2562d608",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "CRM",
+        "headline": "Salesforce vs ServiceNow valuation: which stock offers better value now",
+        "catalyst_type": "M&A",
+        "source": "finnhub",
+        "published": "2026-12-10T20:55:27",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=a62deaa905a9ec98547c797e5c01dbd874674678117783d4747a9da832faf8e5",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "CRM",
+        "headline": "Salesforce Bets on Hybrid AI Pricing as It Targets $63 Billion in Revenue",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-10T18:13:20",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=5cb6f5f2d54fcaa0e7e84cfd7e6032628ab5692c3b784d07dc9bc077fe899ae8",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "ORCL",
+        "headline": "ORCL Stock Near 3-Year Low: \u2018Customer Concentration Risk Is Real,\u2019 Say Analysts Ahead Of Earnings",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-11T03:13:40",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=c53e53a1d7ee2fc9139e7a9a1f4ae8e0024ee480bd1086ffb48ffa75c223476a",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "BA",
+        "headline": "Boeing (BA) Sets Up China Used Parts Partnership As Aftermarket Demand Builds",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-11T01:23:41",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=537e473eaa9577f9b7d804d34e01dd7f16bbcec54b3785534448f700cb7f1de0",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "BA",
+        "headline": "Is Heico Stock Worth 60 Times Earnings?",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-10T16:46:12",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=c3cfdca32e4625288139258827af1d7263ed506cbd325ffe07324096733a0819",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "GS",
+        "headline": "Goldman Sachs 2027 Outlook Ties Selloff to AI Worries, Not the Fed",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-11T01:03:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=784d83bf1ca5ac9a2e24dd604e667d50c91341728ff07bb07f083e41d824e106",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "MS",
+        "headline": "Western Digital (WDC) Stock Gets Fair Value Trim As Analysts Cut Targets",
+        "catalyst_type": "analyst_action",
+        "source": "finnhub",
+        "published": "2026-12-10T21:11:22",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=209497844040f0f80c5d32aba3bdb2b7f710cfc6ad8cfc4a7cc5139574b1b1d9",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "MS",
+        "headline": "Cummins shares slip as Morgan Stanley flags power generation demand risks",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T17:16:13",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=a98e672d30ccfc49580f8619a5b1e27bcbe7b259d54623f2e475331ebc10b0a4",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "RTX",
+        "headline": "RTX's Raytheon completes $53 million expansion of Massachusetts radar manufacturing facility",
+        "catalyst_type": "operational_event",
+        "source": "finnhub",
+        "published": "2026-12-10T15:00:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=385e442d3c7e6b7c156a4ebd756bde6a7fe5cf882355e7b8a73b8943341b6039",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "NOC",
+        "headline": "Global Missile Launching Systems Market Report 2026-2030 | Capitalize on Massive 72.4% CAGR | Lockheed Martin, RTX, Northrop Grumman, and Rheinmetall Battle for Share",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-10T14:37:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=098075610fa5e38c05402ede810a69e5cd5a030cbddd31dcff2b0c14706131bd",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "NVO",
+        "headline": "Sector Update: Healthcare Stocks Retreat Late Afternoon",
+        "catalyst_type": "management_change",
+        "source": "finnhub",
+        "published": "2026-12-10T20:57:42",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=fe17329a92a5b501ddeec1b61f8a9d6ba5847fcb63eda3ee95c1d0c4067e314d",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "NVO",
+        "headline": "Menopause Treatment Market Forecast to Grow from $17.60 Billion (2026) to $33.98 Billion by 2036, Profiling Bayer, Astellas Pharma, Pfizer, Novo Nordisk, Organon & Other Key Players",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T15:35:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=36dd4f1854149856b2d6a28d3751775fdcd00061dee4e9c87e207e676654f823",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "ABBV",
+        "headline": "VKTX Stock Cools Overnight After AbbVie Buyout Buzz Fuels Rally: Retail Bulls Brush Off Director\u2019s $3M Sale Plan",
+        "catalyst_type": "M&A",
+        "source": "finnhub",
+        "published": "2026-12-11T01:26:55",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=bc333752383d1a3574a671d0bef4b096ea27ed8d007dd86f2190b0fa6fa4e241",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "ABBV",
+        "headline": "New Canadian Real-World Evidence at EHC 2026 Finds Approximately Half of Patients Reported Normal Functioning Four Hours After Acute Migraine Treatment with Ubrogepant",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T18:00:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=48287c4306e25b2dfc79e92004bc4d34ea9ddf70199797813e8fec155fd2757c",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "MRK",
+        "headline": "Is Merck (MRK) Reasonably Valued After Its $11.3b Deal?",
+        "catalyst_type": "M&A",
+        "source": "finnhub",
+        "published": "2026-12-10T18:11:42",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=c7534a39ac3b527298e25ed524dc819474ce1973528e06db16dc82080500ffa3",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "MRK",
+        "headline": "Over-the-Counter (OTC) Veterinary Drugs Market Forecast to Grow from $9.70 Billion (2026) to $13.57 Billion by 2030, Profiling Zoetis, Elanco, Merck, Boehringer Ingelheim, Virbac & 15 Other Key Players",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T14:48:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=afa9f03230bbf1f69203c066324e8cd1682c69a8b83617979475d01637068046",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "PFE",
+        "headline": "Pfizer Has 10 Obesity Trials and a 2028 Patent Cliff. Bargain or Value Trap?",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T22:35:01",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=b5083dfab85eeb3c7660861cd3410a4a5f8ab0eea78aa89de40a8408ef1b65d4",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "PFE",
+        "headline": "Pfizer Declares First-Quarter 2027 Dividend",
+        "catalyst_type": "corporate_action",
+        "source": "finnhub",
+        "published": "2026-12-10T21:55:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=65163425a05dee0c8f82a801386ab4a47651180cab7f0a8c39a63cff6825c238",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "MRNA",
+        "headline": "Moderna (NASDAQ:MRNA) Passes Minervini Trend Template and High-Growth Screen, but Entry Setup Still Demands Patience",
+        "catalyst_type": "FDA/regulatory",
+        "source": "finnhub",
+        "published": "2026-12-10T10:01:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=7f19d8fdbb475ef1678862c91fae3f5148f38068a17b6ca4a2350a5c36c6dc9a",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "F",
+        "headline": "Harley-Davidson motorcycle spinoff files Chapter 11 bankruptcy",
+        "catalyst_type": "M&A",
+        "source": "finnhub",
+        "published": "2026-12-10T15:52:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=948e775d65f1e6e8077cb109de74ee607d2346f4c7da186e64f02f86e6503790",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "GM",
+        "headline": "Software and Subscriptions Are \u201cAlready at $3 Billion,\u201d Over 10% of EBIT, Says GM\u2019s CFO. A Software Multiple Next?",
+        "catalyst_type": "management_change",
+        "source": "finnhub",
+        "published": "2026-12-10T16:38:36",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=ea6ebf36a2e26e61e70c480de506f741719b3b5ad7313fa367fa9b7c66b57d96",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "UBER",
+        "headline": "Uber (UBER) Stock Gets Fair Value Trim As Analysts Weigh Growth And AV Risks",
+        "catalyst_type": "analyst_action",
+        "source": "finnhub",
+        "published": "2026-12-11T04:26:56",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=eb22f75ffc872cfbcc2f68ab48c141ca43f4545c2f5d76aebc3f5586874aee42",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "LYFT",
+        "headline": "Lyft (LYFT) Faces Fresh Downgrades, Is The Stock Trading At A Discount?",
+        "catalyst_type": "analyst_action",
+        "source": "finnhub",
+        "published": "2026-12-10T14:15:36",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=10c886d1a4fc7dbfc5eaa2220dd2b12e2c64617f9d317ace1c64d442043be984",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "SHOP",
+        "headline": "AI-Powered Website Builder Global Market Outlook Report 2026-2030 | Capitalize on 19.9% CAGR with Wix, Shopify, Webflow and Hostinger",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-10T14:57:00",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=96d2a86796074d9901194ebfa1f036b9217e000347de750dc0fb0ce35436e771",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "SHOP",
+        "headline": "Should Shopify (SHOP) Investors Rethink Its Moat After Morningstar's Upgrade?",
+        "catalyst_type": "analyst_action",
+        "source": "finnhub",
+        "published": "2026-12-10T10:13:26",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=0904dea6a6867d0af9cdf28bde5c5fb6a5d952baceaaff9387d5bb7b9e234ded",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "PYPL",
+        "headline": "PayPal Will Take \u201cMore Than $1.5 Billion of OpEx\u201d Out, Then Spend It Again. Don\u2019t Expect Margin Help",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-10T16:02:15",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=888a07b873639e4c6b7e18b7d4d01ca1ab9edc6c8616b53ae88395d508a0aa8f",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "SNOW",
+        "headline": "Snowflake\u2019s CEO on Snowpark: \u201cIt Didn\u2019t Go Well.\u201d Rare Candor, and a Lesson for Its AI Push",
+        "catalyst_type": "management_change",
+        "source": "finnhub",
+        "published": "2026-12-10T19:36:06",
+        "freshness": "today",
+        "freshness_score": 3,
+        "url": "https://finnhub.io/api/news?id=5f8541bc19842252c33154b997d2619b35798e92d56a1f52805a0921645a62f9",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low_fresh",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "NVDA",
+        "headline": "Nvidia CEO gave up $189 million when he resigned and will earn a $1 base salary, filing shows",
+        "catalyst_type": "management_change",
+        "source": "newsapi",
+        "published": "2026-12-09T22:05:05",
+        "freshness": "yesterday",
+        "freshness_score": 2,
+        "url": "https://finance.yahoo.com/technology/article/nvidia-files-delayed-10-q-revealing-multiple-securities-lawsuits-related-to-megaspeed-jensen-huangs-salary-falls-to-1-221136843.html",
+        "confirmed_by_sources": [
+          "newsapi"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low",
+          "sources_count": 1,
+          "sources": [
+            "newsapi"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "V",
+        "headline": "A Red Nitro-V Blade and Hidden Tweezers Make This CIVIVI Worth a Look",
+        "catalyst_type": "FDA/regulatory",
+        "source": "newsapi",
+        "published": "2026-12-10T06:01:00",
+        "freshness": "yesterday",
+        "freshness_score": 2,
+        "url": "https://the-gadgeteer.com/2026/12/10/civivi-scarlet-sendy-c26011-1/",
+        "confirmed_by_sources": [
+          "newsapi"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low",
+          "sources_count": 1,
+          "sources": [
+            "newsapi"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "LYFT",
+        "headline": "Does Lyft (LYFT) Look Cheap If Earnings Hold Up?",
+        "catalyst_type": "earnings",
+        "source": "finnhub",
+        "published": "2026-12-09T22:09:52",
+        "freshness": "yesterday",
+        "freshness_score": 2,
+        "url": "https://finnhub.io/api/news?id=5276e23b3eab3a76369b8009aacab733e7c6fa677ae08204f5aa113431be71e8",
+        "confirmed_by_sources": [
+          "finnhub"
+        ],
+        "source_count": 1,
+        "signal_confidence": {
+          "level": "low",
+          "sources_count": 1,
+          "sources": [
+            "finnhub"
+          ],
+          "note": "single source \u2014 treat with caution"
+        }
+      },
+      {
+        "ticker": "AAPL",
         "headline": "Why Meta stock is beating Apple, Amazon, and Google as investors rethink the AI trade",
         "catalyst_type": "earnings",
         "source": "newsapi",
         "published": "2026-12-08T12:34:07",
-        "freshness": "yesterday",
-        "freshness_score": 2,
+        "freshness": "2-5 days ago",
+        "freshness_score": 1,
         "url": "https://biztoc.com/x/da8e8b5e23289bf0",
         "confirmed_by_sources": [
           "newsapi"
@@ -1518,36 +1650,14 @@
         }
       },
       {
-        "ticker": "META",
-        "headline": "WhatsApp Launches Scam Alert; Strengthens Collaboration With SEBI To Drive Awareness On Investment Scams In India",
-        "catalyst_type": "contract/partnership",
-        "source": "newsapi",
-        "published": "2026-12-08T12:35:10",
-        "freshness": "yesterday",
-        "freshness_score": 2,
-        "url": "https://about.fb.com/news/2026/12/whatsapp-launches-scam-alert-strengthens-collaboration-with-sebi-to-drive-awareness-on-investment-scams-in-india/",
-        "confirmed_by_sources": [
-          "newsapi"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low",
-          "sources_count": 1,
-          "sources": [
-            "newsapi"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
         "ticker": "JPM",
-        "headline": "JPMorgan Stock Has Stalled While the Bank Keeps Winning. Buy, Sell or Hold?",
-        "catalyst_type": "earnings",
+        "headline": "Wealthy Borrow Against Gold Bars for Cash as Cyber Concerns Grow...",
+        "catalyst_type": "short_interest",
         "source": "newsapi",
-        "published": "2026-12-08T15:51:33",
-        "freshness": "yesterday",
-        "freshness_score": 2,
-        "url": "https://biztoc.com/x/040684c25ab6ccee",
+        "published": "2026-12-07T13:00:14",
+        "freshness": "2-5 days ago",
+        "freshness_score": 1,
+        "url": "https://finance.yahoo.com/markets/commodities/articles/wealthy-borrow-against-gold-bars-093000939.html",
         "confirmed_by_sources": [
           "newsapi"
         ],
@@ -1567,8 +1677,8 @@
         "catalyst_type": "earnings",
         "source": "newsapi",
         "published": "2026-12-08T21:57:18",
-        "freshness": "yesterday",
-        "freshness_score": 2,
+        "freshness": "2-5 days ago",
+        "freshness_score": 1,
         "url": "https://biztoc.com/x/31a3712495d27495",
         "confirmed_by_sources": [
           "newsapi"
@@ -1582,169 +1692,125 @@
           ],
           "note": "single source \u2014 treat with caution"
         }
-      },
-      {
-        "ticker": "CAT",
-        "headline": "Cathie Wood, Ken Fisher and Another Famous Investor Own Caterpillar. Here\u2019s Who Sold Recently",
-        "catalyst_type": "FDA/regulatory",
-        "source": "finnhub",
-        "published": "2026-12-08T16:35:52",
-        "freshness": "yesterday",
-        "freshness_score": 2,
-        "url": "https://finnhub.io/api/news?id=916be8059b7730d1ab4aa21c5e6b51462a4d62bea97a29c2064c6022042b0e8b",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
-      },
-      {
-        "ticker": "PYPL",
-        "headline": "Zelle is the Top Digital Payment Method for Contractors in 2026",
-        "catalyst_type": "contract/partnership",
-        "source": "finnhub",
-        "published": "2026-12-08T22:30:00",
-        "freshness": "yesterday",
-        "freshness_score": 2,
-        "url": "https://finnhub.io/api/news?id=e7bf2efe470fc99c7137f98235539f9ad18ed0775d9e94032e0fdf3d290c079c",
-        "confirmed_by_sources": [
-          "finnhub"
-        ],
-        "source_count": 1,
-        "signal_confidence": {
-          "level": "low",
-          "sources_count": 1,
-          "sources": [
-            "finnhub"
-          ],
-          "note": "single source \u2014 treat with caution"
-        }
       }
     ],
     "market_catalysts": [
       {
-        "headline": "Israeli parliament to vote on new government, pushing Netanyahu from office - Reuters",
+        "headline": "Oil falls after US House vote to curb Iran war, Netanyahu ouster - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "US Congress backs more money for military, drops plan for closer Israel ties - Reuters",
+        "headline": "Israel's new leader offers Trump openings on Gaza, Iran diplomacy - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "US House votes to avert shutdown as Senate fails to advance its own package - Reuters",
+        "headline": "Netanyahu may face October 7 reckoning as Eisenkot lines up state probe - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Japan firms see Middle East conflict, oil prices as top risk for 2027 - Reuters",
+        "headline": "South Africa offers US minerals deal, LNG buys to reset ties, FT reports - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Egypt raises fuel prices by around 10% amid global energy market pressures - Reuters",
+        "headline": "Senate lawmakers shift focus to narrow spending bill as shutdown clock ticks - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
+        "headline": "Texas grid operator disqualifies 18 data center projects after review - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "House passes bill to ban Chinese vehicles in the U.S. through at least 2042",
+        "headline": "US House backs resolution seeking to end Iran war - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "How Lowe's plans to gain more market share in a slow housing market",
+        "headline": "Stocks sell off with AI shares, bonds get safe-haven bid - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "NEWSLETTER: From the Gulf bureau: Nine months of war - Reuters",
+        "headline": "Don McLean, who sang folk-rock epic 'American Pie', dies at 81 - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Oil settles $1 lower on hefty US crude stock build - Reuters",
+        "headline": "Venezuela says no significant damage from shallow quake, logged as 4.6 magnitude by USGS - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "The Fed comes out more hawkish \u2014 plus, we're making 2 price target hikes",
+        "headline": "Putin sticks to Ukraine war demands as Russians ask when it will end - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Federal hemp ban puts THC drinks, brewers and farmers in limbo",
+        "headline": "FTSE 100 ends lower as financial, commodity-linked stocks drag - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Options Action live trading: Fed, Nvidia 10-Q, Broadcom earnings",
+        "headline": "Ukraine's central bank governor tenders resignation - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Rubio cites cooperation between Syria and Israel - Reuters",
+        "headline": "The challenges awaiting Gadi Eisenkot, Israel's new leader - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Military bombing kills at least 10 alleged gang members in Colombia - Reuters",
+        "headline": "Russian forces attack Kyiv, other Ukrainian cities, infrastructure hit - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "'Loss of innocence': Saudis adjust to life in the shadow of war - Reuters",
+        "headline": "Israel's Netanyahu loses power, faces uncertain future - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Hackers behind summer water utility intrusions used automated, low-sophistication malware, cybersecurity firm says - Reuters",
+        "headline": "New York law firm Cahill to merge with Hogan Lovells Cadwalader - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "US Senate narrowly rejects bid to stop Trump's Saudi nuclear deal - Reuters",
+        "headline": "US terminating deportation protections for Lebanese nationals - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "PepsiCo shakes up U.S. leadership, halts supply chain changes amid turnaround",
+        "headline": "Salman Rushdie attacker is sentenced to additional 10 years in prison - Reuters",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
       },
       {
-        "headline": "Fed poised to unveil rate hike, updated policymakers' projections - Reuters",
+        "headline": "Michigan auto industry under pressure from China, Southern states",
         "source": "finnhub",
         "freshness": "today",
         "freshness_score": 3
@@ -1754,147 +1820,147 @@
       {
         "ticker": "ACN",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": 3.9896,
         "source": "finnhub"
       },
       {
         "ticker": "AVO",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": 0.3257,
         "source": "finnhub"
       },
       {
         "ticker": "BDL",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "BRN",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "BYSI",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "CAG",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": 0.3477,
         "source": "finnhub"
       },
       {
         "ticker": "CTAS",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": 1.393,
         "source": "finnhub"
       },
       {
         "ticker": "CTOR",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": -0.0714,
         "source": "finnhub"
       },
       {
         "ticker": "DFPH",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "DTCKF",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "EMCG",
         "date": "2026-12-17",
-        "days_until": 6,
+        "days_until": 5,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "CCL",
         "date": "2026-12-18",
-        "days_until": 7,
+        "days_until": 6,
         "eps_estimate": 0.2214,
         "source": "finnhub"
       },
       {
         "ticker": "DRI",
         "date": "2026-12-18",
-        "days_until": 7,
+        "days_until": 6,
         "eps_estimate": 2.2831,
         "source": "finnhub"
       },
       {
         "ticker": "SIF",
         "date": "2026-12-18",
-        "days_until": 7,
+        "days_until": 6,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "WGO",
         "date": "2026-12-18",
-        "days_until": 7,
+        "days_until": 6,
         "eps_estimate": 0.3373,
         "source": "finnhub"
       },
       {
         "ticker": "AIMUF",
         "date": "2026-12-21",
-        "days_until": 10,
+        "days_until": 9,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "AOREF",
         "date": "2026-12-21",
-        "days_until": 10,
+        "days_until": 9,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "ARKR",
         "date": "2026-12-21",
-        "days_until": 10,
+        "days_until": 9,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "BNBX",
         "date": "2026-12-21",
-        "days_until": 10,
+        "days_until": 9,
         "eps_estimate": null,
         "source": "finnhub"
       },
       {
         "ticker": "CCTG",
         "date": "2026-12-21",
-        "days_until": 10,
+        "days_until": 9,
         "eps_estimate": null,
         "source": "finnhub"
       }
     ],
     "reddit_mentions": {},
     "reddit_enabled": false,
-    "as_of": "2026-12-10 06:17 UTC"
+    "as_of": "2026-12-11 08:08 UTC"
   },
-  "generated_at": "2026-12-10T06:17:36.393506"
+  "generated_at": "2026-12-11T08:08:40.123595"
 }
