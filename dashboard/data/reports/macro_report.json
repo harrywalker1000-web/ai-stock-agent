@@ -1,27 +1,27 @@
 {
-  "regime": "RISK-OFF",
+  "regime": "NEUTRAL",
   "interest_rate_direction": "rising",
   "inflation_trend": "falling",
   "favoured_themes": [
-    "Short-duration Treasuries and cash-like instruments, given the Fed's recent hikes and 10Y yield at 4.92%",
-    "Defensive equities with low leverage and stable cash flows, given VIX at 26.23 and the AI-led selloff",
-    "Gold and central bank reserve assets, supported by China adding 19.9 tonnes in November and a 25-month buying streak",
-    "US dollar exposure, given DXY at 105.31 and strengthening over the past month"
+    "Short-duration fixed income, given rate-hike signalling and a 2Y yield of 4.78%",
+    "US dollar strength, given DXY at 105.51 and strengthening over the past month",
+    "Defensive large-cap quality, given VIX at 23.25 and a tech-selling pause that is not yet a trend",
+    "Energy-supply-shock hedges, given the Iran blockade and Houthi threats to Gulf shipping"
   ],
   "avoid_themes": [
-    "High-yield credit, given HYG down 1.3% over one month",
-    "Richly valued AI and high-growth technology equities, given the headline selloff in AI shares",
-    "Rate-sensitive, highly levered real estate and small caps, given rising policy rates and a 10Y yield of 4.92%"
+    "High-yield credit, given HYG down 0.6% over one month",
+    "Rate-sensitive long-duration growth equities, given the Fed hiking and a 10Y yield of 4.93%",
+    "Gold as a near-term trade, given reports of gold slumping on a hawkish Fed and a stronger dollar",
+    "Broad small-cap beta, given elevated fear and tighter financial conditions"
   ],
   "geopolitical_risks": [
-    "Iran war and Middle East escalation: the House backed a resolution to end the Iran war and oil fell on the news. Renewed escalation would likely push oil and inflation expectations higher, reversing the falling CPI trend and raising the risk of further Fed hikes.",
-    "Israeli political transition: Eisenkot ousted Netanyahu and the new government is fragile. Instability could affect Gaza and Iran diplomacy, adding volatility to energy and risk assets.",
-    "US fiscal shutdown risk: the Senate is working on a narrow spending bill as a shutdown clock ticks. A shutdown would weigh on growth sentiment and could increase safe-haven demand for Treasuries and the dollar.",
-    "Fed independence and political pressure: Trump has publicly accused the Fed of trying to 'kill' the economy and reportedly emailed governors directly to push for cuts, despite the Fed unanimously hiking to 4%-4.25%. Perceived erosion of Fed independence could raise term premia and pressure long-duration bonds and the dollar.",
-    "Energy and data-centre policy: the Texas grid operator disqualified 18 data-centre projects. This may constrain AI infrastructure build-out and weigh on AI-linked capex-sensitive equities.",
-    "Trade and commodity realignment: South Africa's US minerals and LNG deal is a constructive supply-chain development for critical minerals and energy, with modest positive implications for mining and LNG-linked names."
+    "US naval blockade of Iran and Tehran running out of oil revenue could trigger escalation, with risk of a sharp oil price spike that feeds inflation and pressures risk assets",
+    "Houthi threats against Riyadh's financial district and Jeddah port could disrupt Red Sea and Saudi trade flows, raising oil and freight costs and hitting Gulf-exposed equities",
+    "Israel-Gaza strikes and a change in Israeli leadership (Eisenkot as new PM) add uncertainty for Middle East risk premia and regional energy and defence names",
+    "Iran's repeated shutdowns over gas shortages point to domestic instability that could disrupt global energy supply and widen oil volatility",
+    "A domestic US political shock (Milwaukee mosque attack) is a localised event with limited direct market impact but adds to headline-driven volatility"
   ],
-  "macro_summary": "The market data points to risk-off conditions: VIX is at 26.23 (above the 25 elevated-fear threshold), HYG is down 1.3% over one month, TLT is up 1.18% in a safe-haven bid, and the dollar is strengthening (DXY 105.31). The Fed has hiked rates twice this year and the 10Y-2Y spread is positive at 0.14%, so the curve is not inverted. CPI has eased slightly (337.48 to 337.2), but the policy stance remains restrictive. Sources conflict: FRED shows NEUTRAL while market and news signals are RISK-OFF, and the reported Fed Funds Rate of 3.88% does not match the headline 4%-4.25% hike range, so the rate level should be verified before downstream use.",
+  "macro_summary": "The macro picture is mixed. Headlines report the Fed raising rates for the second time this year, and the Fed funds rate of 3.88% in the FRED data is below the 4.00%-4.25% range cited in those headlines, so this is a source conflict that should be verified. The 10Y-2Y spread is +0.15% (not inverted), CPI fell modestly (337.2 vs 337.48 prior, about -0.08%), and GDP grew 1.51% quarter on quarter, which supports a soft-landing reading. Market signals are split: VIX at 23.25 is below the 25 elevated-fear threshold, but HYG is down 0.6% while TLT is up 2.99%, and the dollar is strengthening, which together point to tighter financial conditions. The news feed is RISK-OFF on geopolitics, while FRED and market data read NEUTRAL, and this conflict keeps overall confidence low.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -31,22 +31,24 @@
       "newsapi_finnhub"
     ],
     "agreements": [
-      "yfinance_market and newsapi_finnhub both signal RISK-OFF",
-      "Market signals (elevated VIX, HYG weakness, TLT safe-haven bid) are consistent with news headlines describing an AI-led selloff and a bond safe-haven bid"
+      "FRED and yfinance_market both read NEUTRAL",
+      "Strengthening USD appears in market data and in the hawkish-Fed headlines",
+      "Hawkish central bank signalling appears in both the Fed headlines and the rate-hike narrative"
     ],
     "conflicts": [
-      "FRED signals NEUTRAL but yfinance_market signals RISK-OFF",
       "FRED signals NEUTRAL but newsapi_finnhub signals RISK-OFF",
-      "FRED Fed Funds Rate of 3.88% conflicts with the headline report of a hike to 4%-4.25%, indicating a data-freshness or series-definition mismatch within FRED inputs"
+      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL",
+      "Fed funds rate in FRED data is 3.88%, while headlines cite a hike to 4.00%-4.25%, which is a data-freshness or definition conflict",
+      "Headlines describe rising rates, but TLT up 2.99% over one month suggests yields have fallen recently"
     ],
-    "confidence_note": "Confidence is low because FRED's NEUTRAL signal conflicts with the RISK-OFF readings from market and news sources, and the policy rate level is internally inconsistent, so downstream agents should treat the regime call as provisional."
+    "confidence_note": "Confidence is low because the three sources disagree on regime and the Fed funds figure conflicts with headline reporting, so downstream agents should treat the NEUTRAL classification as provisional and size positions conservatively."
   },
   "confidence": 45,
   "raw_data": {
     "fed_funds_rate": 3.88,
-    "us_10y_yield": 4.92,
+    "us_10y_yield": 4.93,
     "us_2y_yield": 4.78,
-    "yield_curve_spread": 0.14,
+    "yield_curve_spread": 0.15,
     "cpi_latest": 337.2,
     "cpi_prev": 337.48,
     "cpi_trend": "falling",
@@ -54,44 +56,46 @@
     "gdp_latest": 33056.2,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.51,
-    "dxy_current": 105.31,
-    "dxy_1m_ago": 102.91,
+    "dxy_current": 105.51,
+    "dxy_1m_ago": 103.17,
     "dxy_trend": "strengthening",
-    "vix": 26.23,
-    "tlt_1m_change_pct": 1.18,
-    "hyg_1m_change_pct": -1.3,
+    "vix": 23.25,
+    "tlt_1m_change_pct": 2.99,
+    "hyg_1m_change_pct": -0.6,
     "macro_headlines": [
-      "Netanyahu may face October 7 reckoning as Eisenkot lines up state probe - Reuters",
-      "Israel's Eisenkot ousts Netanyahu, takes power with fragile new government - Reuters",
-      "Israel's new leader offers Trump openings on Gaza, Iran diplomacy - Reuters",
-      "South Africa offers US minerals deal, LNG buys to reset ties, FT reports - Reuters",
-      "Oil falls after US House vote to curb Iran war, Netanyahu ouster - Reuters",
-      "Senate lawmakers shift focus to narrow spending bill as shutdown clock ticks - Reuters",
-      "Texas grid operator disqualifies 18 data center projects after review - Reuters",
-      "US House backs resolution seeking to end Iran war - Reuters",
-      "Stocks sell off with AI shares, bonds get safe-haven bid - Reuters",
-      "Don McLean, who sang folk-rock epic 'American Pie', dies at 81 - Reuters"
+      "Gunman bearing a swastika kills 1 at Milwaukee mosque, is then shot dead - Reuters",
+      "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil - Reuters",
+      "Palestinian basketball player among 10 killed in Israeli strikes in Gaza - Reuters",
+      "Oil falls on US House vote to curb Iran war, Netanyahu departure - Reuters",
+      "FDA approves Eli Lilly's Foundayo pill for Type 2 diabetes, expanding use beyond obesity",
+      "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port - Reuters",
+      "Iran announces second shutdown on Saturday to face gas shortages, flu spread - Reuters",
+      "Meta soars in a tough week for the market. What's going right there",
+      "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+      "One photo from every week of 2026 - Reuters"
     ],
     "geopolitical_headlines": [
       "Trump accuses Fed of trying to 'kill' U.S. economy with rate hike",
-      "Trump reportedly emails Fed governors directly to press for lower interest rates",
+      "\u00a312m lotto winner furious with mum after winning ticket thrown in the bin",
+      "After back-to-back Bank of Canada rate hikes, are more coming in 2027? - CBC",
       "Fed raises interest rates for the 2nd time this year despite pressure from Trump",
-      "Bank of Canada has \u2018bad and worse\u2019 options on interest rates, experts say - Global News",
-      "Apple Pay Now Available in Pakistan",
-      "Trump wants the US to have the \u2018lowest interest rate\u2019 in the world",
-      "SteelSeries\u2019 lightweight gaming headset is on sale for under $70 for the first time",
+      "Inflation report will land a day after Fed hikes rates",
+      "Gadi Eisenkot is Israel's new PM \u2013 how could it change Israel?",
+      "The Fed is raising rates again. Why your savings may still be losing value.",
       "How the Fed\u2019s interest rate hike affects you",
-      "Federal Reserve raises interest rates",
-      "Fed raises interest rates for the 2nd time this year despite pressure from Trump"
+      "SteelSeries\u2019 lightweight gaming headset is on sale for under $70 for the first time",
+      "Federal Reserve raises interest rates"
     ],
     "central_bank_headlines": [
+      "Why is the US Fed raising interest rates and will it curb inflation?",
+      "Major central banks keep hiking rates, but next year could see some cuts",
       "Fed unanimously hikes rates to 4%-4.25% and signals two more next year\u2014four days after Trump\u2019s aide emailed governors demanding \u2018giant\u2019 cut",
       "Links 12/9/2026",
-      "China adds 19.9 tonnes of gold in November, keeps 25-month buying streak: What central bank purchases mean for investors",
-      "Tracking Currency Trends: How to Read and Interpret the GBP/USD Chart",
+      "Trump wants the world\u2019s lowest interest rates. Here\u2019s how Switzerland is staying at zero",
+      "Gold slumps as US Dollar rallies on hawkish Federal Reserve",
       "Global shares rise across the board following strong performance by banking sector"
     ],
-    "as_of": "2026-12-11 07:54 UTC"
+    "as_of": "2026-12-12 07:59 UTC"
   },
-  "generated_at": "2026-12-11T07:54:43.548962"
+  "generated_at": "2026-12-12T07:59:56.048512"
 }
