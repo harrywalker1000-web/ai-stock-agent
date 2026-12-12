@@ -51,7 +51,12 @@ DEFAULT_WEIGHTS = {"fundamental": 0.35, "quant": 0.35, "sentiment": 0.30}
 
 # Pre-filter: only debate candidates with composite score >= this
 DELIBERATION_THRESHOLD = 45
-MAX_CANDIDATES_TO_DEBATE = 20   # LLM sees top N by composite score
+MAX_CANDIDATES_TO_DEBATE = 20   # LLM sees top N by composite score (Phase B only)
+# Tickers per committee LLM call. Each decision is a long JSON object; batching keeps every
+# reply well inside the output limit. Phase A reviews EVERY held position in batches —
+# before Dec 2026 it sent only the top 20 by composite (so the weakest holdings, the ones
+# most likely to need exiting, were never reviewed) and the single reply was truncated.
+DELIBERATION_BATCH_SIZE = 10
 
 
 # ---------------------------------------------------------------------------
@@ -403,11 +408,14 @@ def _deliberate_with_llm(
     risk_snapshot: dict | None = None,
     adhoc_reports: dict[str, dict] | None = None,
     pending_reentry_tickers: list[str] | None = None,
+    institutional: dict[str, dict] | None = None,
+    shorting_enabled: bool | None = None,
 ) -> list[dict]:
     """
-    One LLM call — receives the top qualifying scorecards and produces
+    One LLM call — receives a batch of qualifying scorecards and produces
     position_decisions[] with action + rationale for each.
     """
+    from utils.institutional_ownership import format_for_prompt as _fmt_inst
     client = get_llm_client()
     today = datetime.utcnow().date().isoformat()
 
@@ -517,9 +525,12 @@ def _deliberate_with_llm(
         conflict_str = "; ".join(str(c) for c in raw_conflicts) if raw_conflicts else "none"
         phase_a_str = ""
         if mode == "portfolio_review":
+            _prev_conv = (open_positions.get(ticker) or {}).get("conviction")
             phase_a_str = (
                 f"  Thesis intact (Fundamental): {_f(sc.get('thesis_intact'))} | "
                 f"Technical vs entry (Quant): {_f(sc.get('entry_vs_today'))} | {pnl_str}\n"
+                f"  Last recorded conviction: {_f(_prev_conv)} — re-score from TODAY's data; "
+                f"do not copy the old number unless today's evidence genuinely lands there\n"
             )
 
         block = (
@@ -554,6 +565,8 @@ def _deliberate_with_llm(
                if any(sc.get(k) for k in ('scenario_bull_target','scenario_base_target','scenario_bear_target')) else "")
             + (f"  Thesis: {' | '.join(str(b) for b in sc['thesis_bullets'][:3])}\n"
                if sc.get('thesis_bullets') else "")
+            + f"  --- INSTITUTIONAL OWNERSHIP (weight heavily) ---\n"
+            + _fmt_inst((institutional or {}).get(ticker)) + "\n"
             + f"  Memory: {mem_note}"
         )
 
@@ -653,8 +666,9 @@ def _deliberate_with_llm(
 
     mode_instruction = (
         "This is a PORTFOLIO REVIEW (Phase A). For each ticker, decide: hold, increase, decrease, exit, or — in extraordinary circumstances — reverse.\n"
-        "Exit criteria (any one sufficient): thesis has broken, fundamentals deteriorated materially, "
-        "stock hit target with no further upside, or clearly superior opportunity warrants redeployment (bar is HIGH).\n"
+        "Apply the SAME TEST you would use to buy it today (see HOLDING PHILOSOPHY): if, seeing this stock fresh "
+        "at today's price with today's data, you would not buy it, do not keep holding it out of inertia — exit or decrease. "
+        "If you would buy it, hold (or increase). Every ticker must get a freshly re-scored conviction.\n"
         "REVERSE: the rarest action. Only valid when ALL three conditions are simultaneously true:\n"
         "  (1) The thesis has COMPLETELY inverted — not weakened, but fully flipped to the opposing direction with new conviction ≥ 68\n"
         "  (2) A specific named catalyst drove the reversal (earnings miss, regulatory ruling, major macro shock, etc.) — cite it explicitly\n"
@@ -677,21 +691,37 @@ def _deliberate_with_llm(
         f"that is a Phase A portfolio review decision, not a new opportunity."
     )
 
+    if shorting_enabled is False:
+        _shorting_line = (
+            "SHORT SELLING: NOT AVAILABLE on this account right now — any enter_short or reverse-to-short "
+            "will be rejected. Express bearish views by exiting/decreasing longs or skipping."
+        )
+    elif shorting_enabled:
+        _shorting_line = (
+            "SHORT SELLING: available, fully cash-covered (no borrowing — total long + short exposure "
+            "must stay within equity). A bearish view on the WHOLE market is handled separately by the "
+            "market hedge (short S&P 500) in Portfolio Construction — do not express it by shorting many "
+            "individual stocks. Single-stock shorts are for a strong company-specific bear case only: "
+            "at most 1-2 held at any time (hard limit 2), and be extra cautious in a rising/risk-on market, "
+            "where a short can lose more than its stake."
+        )
+    else:
+        _shorting_line = ""
+
     prompt = f"""You are the Investment Committee of an AI hedge fund. Today is {today}.
 Your mandate is to identify where prices are GOING, not where they have been.
 
 MACRO REGIME: {macro_regime}
 {_market_backdrop_block()}
 AVAILABLE CASH: ~{available_cash_pct:.0f}% of portfolio
+{_shorting_line}
 MODE: {mode_instruction}
 
 PROFESSIONAL CONTEXT — FOR CALIBRATION ONLY:
 This pipeline runs and executes trades every trading day. For reference, active long/short funds
 running daily execution systems typically hold 15–35 positions simultaneously, size medium-conviction
 positions at 2–5% of the book and high-conviction at 5–8%, reserving 8–10% only for exceptional
-setups. Average hold is roughly 5–20 trading days. Theses whose primary catalyst is more than 30
-days away are generally more suited to a longer-term vehicle than a daily-run system — unless there
-is a strong near-term technical setup that justifies holding through.
+setups. Holding periods vary widely — from days for catalyst trades to years for quality compounders.
 None of this is a constraint, a rule, or even a suggestion. The committee is not expected to conform
 to any particular style. This is simply market context — the kind of thing a seasoned PM would have
 internalised from years in the industry. Use it however you see fit, or ignore it entirely. We trust
@@ -740,26 +770,43 @@ KEY SIGNALS TO PRIORITISE:
   - retail_euphoria_warning=true + weak fundamentals → Scenario C
   - forward_bias from Quant agent reflects where price is going next 5-10 days — weight heavily
 
-HOLDING PHILOSOPHY — CONVICTION-DRIVEN, NOT TIME-DRIVEN:
-There is no target holding period. A position may be held for 2 days or 2 years — what determines
-the hold decision is one thing only: is conviction still high and the thesis still intact?
+HOLDING PHILOSOPHY — ONE BAR FOR BUYING AND HOLDING:
+Holding a stock has exactly the same economic effect as buying it today: your money is in it.
+So the desire needed to HOLD is the same as the desire needed to BUY. Conviction means one thing in
+both phases: "how much do I want to own this at today's price, knowing what I know today?"
+There is no target holding period — a position may be held for 2 days or 2 years.
 
-ENTRY: Always needs a specific near-term catalyst or technical signal to justify the entry point
-  now. "Good long-term business" is not an entry catalyst. Something must be happening in the
-  next 1-30 days that makes this the right time to enter.
+CATALYSTS help, but are not required — for buying or holding. A near-term catalyst (earnings,
+  product launch, rating change, technical breakout) is a good reason to act NOW. But a great business
+  at a fair price, owned and being added to by the world's biggest investors, is worth owning without
+  one — the Buffett/Coca-Cola kind of hold. Judge the whole case: quality, valuation, trend,
+  institutional backing, risks. Do not reject a strong long-term compounder just for lacking a
+  dated catalyst, and do not keep a weak one just because nothing dramatic has happened.
 
-HOLD (Phase A): If conviction is still strong and nothing has materially changed — HOLD. Duration
-  held is irrelevant. A position held 3 months with conviction 72 and an intact thesis should be
-  held longer. Do not manufacture exit reasons. Do not exit because a position is "old."
+HOLD (Phase A): Hold when you would buy it today. Duration held is irrelevant in both directions —
+  do not exit because a position is "old", and do not keep it because exiting feels like admitting
+  a mistake. Re-score conviction fresh every day.
 
-EXIT: Only when one of these is true:
-  - Thesis has fundamentally inverted (not just weakened)
-  - Conviction has genuinely dropped below ~50 on fresh re-evaluation
-  - Stock has already reached its price target with no further catalyst
-  - A materially better opportunity exists AND capital is constrained
+EXIT / DECREASE: When you would no longer buy it today at a meaningful size — e.g. the thesis has
+  weakened or broken, valuation has run past what the case supports, big institutions are
+  distributing, or the money is clearly better used elsewhere. Size follows conviction: a fading
+  case is a decrease; a case you would no longer buy at all is an exit.
 
 Price targets should be the next meaningful technical level — a 5-20% move is a normal swing.
-When a thesis plays out, celebrate it and decide fresh: is there a new reason to stay, or redeploy?
+When a thesis plays out, celebrate it and decide fresh: would you buy it again here, or redeploy?
+
+INSTITUTIONAL OWNERSHIP — FOLLOW THE BIG MONEY (core part of this fund's philosophy):
+We do not pretend to out-research the largest institutions. When the big houses (Vanguard, BlackRock,
+State Street, Fidelity, Capital Group, T. Rowe, JPMorgan...) own a stock heavily and are ADDING to it,
+that is strong evidence in its favour; when they are TRIMMING it, treat that as a serious warning.
+How to read the data:
+  - Passive giants (Vanguard, BlackRock, State Street, Geode) own nearly every large-cap through index
+    funds, so their mere presence is not a stock pick — but a notable change in their stake is meaningful.
+  - Active managers (Fidelity, Capital Group, T. Rowe, Wellington, JPMorgan, Morgan Stanley...) adding
+    or trimming is a genuine buy/sell decision — weight it most.
+  - flow=accumulating and a high institutional score should raise conviction; flow=distributing should
+    lower it. Mention the institutional picture in every investment_thesis.
+  - 13F data lags the quarter end by up to 45 days — it shows direction of the big money, not today's tape.
 
 COMMITTEE RULES:
 - No fixed quota. Decide 0 to many. If nothing is convincing, decide nothing — cash is a position.
@@ -809,8 +856,8 @@ Return ONLY valid JSON — an array of position_decisions:
     "conviction": <integer 0-100, MUST NOT be a multiple of 5>,
     "stop_loss": <float price level or null>,
     "target_price": <float or null — near-term technical level (next resistance/support), NOT a DCF fair value>,
-    "investment_thesis": "<Structured 3-4 sentence rationale covering: (1) WHY THIS MARKET — macro/sector tailwind or headwind; (2) WHY NOW — specific near-term catalyst within 1-30 days; (3) WHY THIS PRICE — valuation vs peers or discount to intrinsic value; (4) WHY THIS STOCK — specific competitive edge, moat, or metric that differentiates it from sector peers. Include an explicit exit condition. Do NOT write generic statements like 'Portfolio construction rebalance'.>",
-    "key_catalysts": ["<catalyst 1 — must be a specific event within 1-30 days>", "<catalyst 2>"],
+    "investment_thesis": "<Structured 3-4 sentence rationale covering: (1) WHY THIS MARKET — macro/sector tailwind or headwind; (2) WHY NOW / WHY STILL — a near-term catalyst if there is one, otherwise why owning it at today's price is right; (3) WHY THIS PRICE — valuation vs peers or discount to intrinsic value; (4) WHY THIS STOCK — specific competitive edge, moat, or metric that differentiates it from sector peers, including what the big institutions are doing with it. Include an explicit exit condition. Do NOT write generic statements like 'Portfolio construction rebalance'.>",
+    "key_catalysts": ["<catalyst 1 — a specific upcoming event if one exists; may be empty for a long-term quality hold>", "<catalyst 2>"],
     "key_risks": ["<risk 1>"],
     "conflict_resolution": "<how you resolved cross-agent disagreements, or 'No conflict'>",
     "use_native_stop": <true | false — true = register a native protective order with Alpaca (enforced 24/7 even if pipeline fails); false = soft stop checked at next pipeline run. Use true for volatile/momentum setups where a gap-down is a real risk. Use false for stable positions where you want discretion to reassess before exiting.>,
@@ -1314,9 +1361,11 @@ def construct_portfolio_allocation(
     adhoc_reports: dict | None = None,
     macro_data: dict | None = None,
     shortfall_context: str | None = None,
+    current_hedge_pct: float = 0.0,
 ) -> dict:
     """
     Portfolio Construction: a single LLM call that sees the ENTIRE book simultaneously.
+    Also sets the market-wide hedge (market_hedge_pct: short S&P 500 exposure, 0-25%).
 
     Runs after both Phase A and Phase B committees have deliberated.
     Takes their action/conviction outputs and determines the final target weight
@@ -1418,7 +1467,18 @@ def construct_portfolio_allocation(
             if s12.get("beta") is not None:
                 lines.append(f"  Risk: beta={s12['beta']} debt/eq={s12.get('debt_to_equity','?')} current_ratio={s12.get('current_ratio','?')}")
 
+        lines.append(_fmt_inst(inst_map.get(ticker)))
         return "\n".join(lines)
+
+    from utils.institutional_ownership import format_for_prompt as _fmt_inst
+    inst_map: dict[str, dict] = {}
+    try:
+        from utils.institutional_ownership import get_ownership
+        inst_map = get_ownership(
+            list(open_positions.keys()) + [d["ticker"] for d in phase_b_decisions if d.get("ticker")]
+        )
+    except Exception as _inst_exc:
+        logger.warning("Construction: institutional ownership unavailable: %s", _inst_exc)
 
     # Build context: existing holdings after committee review
     phase_a_map = {d["ticker"]: d for d in phase_a_decisions if d.get("ticker")}
@@ -1597,6 +1657,25 @@ RULES:
   are often noise: weigh whether a change is a genuine shift in thesis before reversing a recent
   trade. You are free to exit or resize anything at any time when the thesis really has changed.
 - Cash is fine — if allocations only sum to 70%, 30% stays in cash. That is a valid defensive decision.
+- SIZE MUST AGREE WITH CONVICTION. The committee's conviction is its answer to "how much do we want to
+  own this?". A tiny weight on a high-conviction name (e.g. conviction 70+ at under 1%) contradicts it.
+  Any size is allowed — including very small — but it must be deliberate: if you size a position far
+  below what its conviction implies (for correlation, volatility or macro reasons), say why in
+  sizing_notes. If you don't actually want to own it, exit it via capital_swap_exits rather than
+  shrinking it into an afterthought.
+- Big institutions adding (flow=accumulating) supports a larger weight; distributing supports a smaller one.
+- Every target that differs from current_weight by 0.5 points or more needs a one-line reason in sizing_notes.
+
+MARKET HEDGE — betting against the whole market (current hedge: {current_hedge_pct:.1f}% of equity):
+You can hold a short position on the S&P 500 (via the SPY ETF; or a long position in SH, an inverse
+S&P ETF, if the account can't short) as a hedge against a broad market fall. Set market_hedge_pct:
+  - 0 unless you are genuinely bearish on the OVERALL market (macro regime, market backdrop, breadth).
+    Being cautious on a few sectors is not a reason — trim those positions instead.
+  - Up to ~25% when the case for a broad decline is strong. Size it to how bearish you are.
+  - It uses the same capital as everything else (no borrowing) — cash covers it like any position.
+  - Keep it stable: only change it when your view of the overall market has actually changed.
+  - This is the preferred way to express a bearish market view; single-stock shorts are for
+    company-specific bear cases only (at most 1-2, riskier in a rising market).
 
 IMPORTANT: Do NOT include "CASH" as a ticker in target_weights. Cash allocation is implicit —
 whatever percentage is not assigned to stocks stays as cash automatically.
@@ -1621,6 +1700,11 @@ Return ONLY valid JSON:
       "reason": "<why exiting to free up cash>"
     }}
   ],
+  "sizing_notes": {{
+    "TICKER": "<≤20 words: why this weight, for every position resized by ≥0.5 points or sized well below its conviction>"
+  }},
+  "market_hedge_pct": <float 0-25 — target short S&P 500 exposure as % of equity; 0 = no hedge>,
+  "market_hedge_reason": "<≤25 words: why this hedge level (or why none)>",
   "reasoning": "<3-4 sentences: what drove the biggest allocations, how you balanced the cash constraint, and any tradeoffs>"
 }}
 
@@ -1641,6 +1725,20 @@ Return ONLY valid JSON:
         target_weights = {k: v for k, v in target_weights.items() if k.upper() != "CASH"}
         reasoning = result.get("reasoning", "")
         capital_swap_exits = result.get("capital_swap_exits", [])
+        sizing_notes = result.get("sizing_notes") or {}
+        if not isinstance(sizing_notes, dict):
+            sizing_notes = {}
+        market_hedge = None
+        if result.get("market_hedge_pct") is not None:
+            try:
+                market_hedge = {
+                    "pct": round(max(0.0, min(25.0, float(result["market_hedge_pct"]))), 1),
+                    "reason": str(result.get("market_hedge_reason") or "")[:300],
+                }
+                logger.info("Portfolio construction: market hedge target %.1f%% (current %.1f%%) — %s",
+                            market_hedge["pct"], current_hedge_pct, market_hedge["reason"][:120])
+            except (TypeError, ValueError):
+                market_hedge = None
 
         # Compute rebalancing diff vs current positions
         rebalancing = {}
@@ -1649,7 +1747,28 @@ Return ONLY valid JSON:
             pa = phase_a_map.get(ticker, {})
             current = pos.get("size_pct") or 0
             if abs(target - current) >= 0.5:  # Only flag meaningful changes
-                rebalancing[ticker] = {"from_pct": round(current, 1), "to_pct": round(target, 1)}
+                rebalancing[ticker] = {
+                    "from_pct": round(current, 1), "to_pct": round(target, 1),
+                    "why": sizing_notes.get(ticker),
+                }
+                if not sizing_notes.get(ticker):
+                    logger.warning("Construction resized %s %.1f%% → %.1f%% with no stated reason",
+                                   ticker, current, target)
+
+        # Coherence check: flag high-conviction names sized as afterthoughts (logged, not overridden —
+        # small sizes are allowed when deliberate; this makes accidental ones visible).
+        for ticker, target in target_weights.items():
+            _conv = (phase_a_map.get(ticker, {}).get("conviction")
+                     or all_decisions_map.get(ticker, {}).get("conviction")
+                     or open_positions.get(ticker, {}).get("conviction"))
+            try:
+                if _conv and int(_conv) >= 70 and 0 < float(target) < 1.0:
+                    logger.warning(
+                        "Construction: %s conviction %s but target only %.1f%% — reason: %s",
+                        ticker, _conv, float(target), sizing_notes.get(ticker) or "NONE GIVEN",
+                    )
+            except (TypeError, ValueError):
+                pass
 
         if capital_swap_exits:
             swap_tickers = [s.get("ticker") for s in capital_swap_exits if s.get("ticker")]
@@ -1661,6 +1780,8 @@ Return ONLY valid JSON:
             "target_weights": {k: round(float(v), 1) for k, v in target_weights.items()},
             "rebalancing": rebalancing,
             "capital_swap_exits": capital_swap_exits,
+            "sizing_notes": sizing_notes,
+            "market_hedge": market_hedge,
             "reasoning": reasoning,
         }
 
@@ -1765,8 +1886,13 @@ def run(mode: str = "new_opportunities", held_tickers: list[str] | None = None, 
         logger.info("Running iterative debate for %d contested tickers (spread >= 20)...", contested_count)
         scorecards = _run_debate_round(scorecards, fundamental, quant, sentiment, weights=weights)
 
-    # Pre-filter: only debate qualifying candidates
-    qualifying = [sc for sc in scorecards if sc["composite_score"] >= DELIBERATION_THRESHOLD]
+    # Pre-filter: only debate qualifying candidates.
+    # Phase A reviews EVERY held position — a low composite is exactly when a holding most needs
+    # a decision, so filtering on it would let the weakest names escape review entirely.
+    if mode == "portfolio_review":
+        qualifying = list(scorecards)
+    else:
+        qualifying = [sc for sc in scorecards if sc["composite_score"] >= DELIBERATION_THRESHOLD]
 
     # Phase B hard filter: never send held tickers to the new-opportunities committee.
     # Phase A owns all decisions for held positions — Phase B must only deliberate on new names.
@@ -1790,7 +1916,7 @@ def run(mode: str = "new_opportunities", held_tickers: list[str] | None = None, 
                          and sc["ticker"] in open_positions])
 
     max_to_debate = int(os.environ.get("MAX_CANDIDATES_TO_DEBATE", str(MAX_CANDIDATES_TO_DEBATE)))
-    to_debate = qualifying[:max_to_debate]
+    to_debate = qualifying if mode == "portfolio_review" else qualifying[:max_to_debate]
 
     logger.info("Pre-filter: %d candidates → %d qualify (composite ≥ %d) → debating top %d",
                 len(scorecards), len(qualifying), DELIBERATION_THRESHOLD, len(to_debate))
@@ -1842,7 +1968,15 @@ def run(mode: str = "new_opportunities", held_tickers: list[str] | None = None, 
     # Runs BEFORE committee deliberation so agents can read and discuss the full
     # timing narrative, investment thesis, scenarios, and research conviction.
     adhoc_by_ticker: dict[str, dict] = {}
-    _pre_research_tickers = [sc["ticker"] for sc in to_debate]
+    # Capped at max_to_debate (highest composite first) to keep LLM cost flat now that Phase A
+    # reviews every holding; tickers beyond the cap are still deliberated, just without it.
+    _analysis_mode = os.environ.get("PIPELINE_ANALYSIS_MODE", "Standard").capitalize()
+    if mode == "portfolio_review":
+        # Research synthesis on holdings scales with the chosen mode (it's the costly part of Phase A).
+        _synth_cap = {"Lite": 0, "Standard": 10, "Auto": 15, "Full": len(to_debate)}.get(_analysis_mode, 10)
+    else:
+        _synth_cap = max_to_debate
+    _pre_research_tickers = [sc["ticker"] for sc in to_debate[:_synth_cap]]
     if _pre_research_tickers:
         try:
             import sys as _sys_pre
@@ -1869,10 +2003,52 @@ def run(mode: str = "new_opportunities", held_tickers: list[str] | None = None, 
         except Exception as _imp_pre:
             logger.warning("Could not run pre-deliberation synthesis: %s", _imp_pre)
 
-    # LLM deliberation — committee now reads full research synthesis per candidate
-    logger.info("Sending %d candidates to Committee deliberation...", len(to_debate))
-    decisions = _deliberate_with_llm(to_debate, macro_regime, open_positions, mode, available_cash_pct, exited_today=exited_today, live_portfolio=live_portfolio, risk_snapshot=risk_snapshot, adhoc_reports=adhoc_by_ticker, pending_reentry_tickers=pending_reentry_tickers)
+    # Institutional ownership (who the big money is and whether it's buying) for every ticker
+    # being deliberated — fed to the committee and to Portfolio Construction.
+    institutional: dict[str, dict] = {}
+    try:
+        from utils.institutional_ownership import get_ownership
+        institutional = get_ownership([sc["ticker"] for sc in to_debate] + list(open_positions.keys()))
+    except Exception as _inst_exc:
+        logger.warning("Institutional ownership unavailable: %s", _inst_exc)
+    if mode == "portfolio_review":
+        # Surface it on the position pages (positions_log is what the dashboard reads).
+        for _t, _o in institutional.items():
+            if _t in open_positions:
+                try:
+                    memory.update_position(_t, institutional_ownership=_o)
+                except Exception:
+                    pass
+
+    shorting_enabled = (live_portfolio or {}).get("shorting_enabled") if live_portfolio else None
+
+    # LLM deliberation in batches — committee now reads full research synthesis per candidate
+    # Lite: fewer, larger batches (fewer calls); other modes: smaller batches for more careful replies.
+    _batch_size = 16 if _analysis_mode == "Lite" else DELIBERATION_BATCH_SIZE
+    logger.info("Sending %d candidates to Committee deliberation (mode %s, batches of %d)...",
+                len(to_debate), _analysis_mode, _batch_size)
+    decisions = []
+    failed_batches: list[list[str]] = []
+    for _i in range(0, len(to_debate), _batch_size):
+        _batch = to_debate[_i:_i + _batch_size]
+        _batch_decisions = _deliberate_with_llm(
+            _batch, macro_regime, open_positions, mode, available_cash_pct,
+            exited_today=exited_today, live_portfolio=live_portfolio, risk_snapshot=risk_snapshot,
+            adhoc_reports=adhoc_by_ticker, pending_reentry_tickers=pending_reentry_tickers,
+            institutional=institutional, shorting_enabled=shorting_enabled,
+        )
+        if not _batch_decisions:
+            failed_batches.append([sc["ticker"] for sc in _batch])
+        decisions.extend(_batch_decisions)
     logger.info("Committee produced %d decisions", len(decisions))
+    if failed_batches:
+        _missed = [t for b in failed_batches for t in b]
+        logger.error(
+            "Committee produced NO decision for %d ticker(s): %s — %s",
+            len(_missed), _missed,
+            "these holdings keep their last recorded conviction and are NOT freshly reviewed today"
+            if mode == "portfolio_review" else "these candidates are skipped today",
+        )
 
     # ── Portfolio Construction: assign final sizes across the full book ──
     # This is the step that was previously defined but never called.

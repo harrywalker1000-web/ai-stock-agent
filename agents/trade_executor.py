@@ -59,6 +59,16 @@ PENDING_ENTRY_MAX_AGE_DAYS = 2 # Give up retrying a deferred entry after this ma
 # Short positions require full cash collateral — their proceeds cannot be reused.
 NO_LEVERAGE = True   # Hard kill-switch. Never set to False for real money.
 
+# ── Shorting limits ──────────────────────────────────────────────────────────
+# A bearish view on the whole market goes through the market hedge (short SPY, or long SH —
+# an inverse S&P 500 ETF — when the account can't short). Single-stock shorts are capped.
+MAX_SINGLE_STOCK_SHORTS = 2
+HEDGE_SHORT_TICKER = "SPY"     # shorted directly when shorting is enabled
+HEDGE_INVERSE_TICKER = "SH"    # bought instead when it isn't (loss capped at the stake)
+HEDGE_TICKERS = {HEDGE_SHORT_TICKER, HEDGE_INVERSE_TICKER}
+MAX_HEDGE_PCT = 25.0
+HEDGE_MIN_CHANGE_PCT = 1.0     # ignore hedge adjustments smaller than this (% of equity)
+
 # Paper vs live guard
 _PAPER_BASE_URL = "https://paper-api.alpaca.markets"
 _LIVE_BASE_URL = "https://api.alpaca.markets"
@@ -118,6 +128,7 @@ def _get_portfolio(api) -> dict:
         "short_market_value": short_mv,
         "total_exposure": total_exposure,
         "is_leveraged": leveraged,
+        "shorting_enabled": bool(getattr(account, "shorting_enabled", False)),
     }
 
 
@@ -670,6 +681,8 @@ def reconcile_positions_with_alpaca() -> dict:
     # A CRITICAL alert is logged so the violation is visible in every run.
     log_positions = memory.get_open_positions()
     for ticker, alpaca_data in alpaca_pos.items():
+        if ticker in HEDGE_TICKERS:
+            continue  # the market hedge — managed by Portfolio Construction, not a stock position
         if ticker not in log_positions:
             logger.critical(
                 "POLICY VIOLATION — %s is held in Alpaca but was NEVER analysed by the pipeline. "
@@ -782,6 +795,88 @@ def reconcile_positions_with_alpaca() -> dict:
         len(summary["errors"]),
     )
     return summary
+
+
+def _execute_market_hedge(
+    api, portfolio: dict, alpaca_positions: dict, hedge: dict, safe: bool,
+    freed_capital: float, today: str,
+) -> tuple[list[dict], list[dict]]:
+    """
+    Move the market hedge to hedge["pct"] % of equity. Short SPY when the account can short,
+    otherwise hold SH (inverse S&P 500 ETF — loss capped at the stake). Increases are capped by
+    _available_capital (no borrowing, ever). Returns (trades, skipped).
+    """
+    trades: list[dict] = []
+    skipped: list[dict] = []
+    equity = portfolio["equity"]
+    target_pct = max(0.0, min(MAX_HEDGE_PCT, float(hedge.get("pct") or 0.0)))
+    reason = str(hedge.get("reason") or "market hedge")
+    instrument = HEDGE_SHORT_TICKER if portfolio.get("shorting_enabled") else HEDGE_INVERSE_TICKER
+
+    def _hedge_mv(t: str) -> float:
+        p = alpaca_positions.get(t)
+        if not p:
+            return 0.0
+        # SPY counts only when short; SH only when long
+        if (t == HEDGE_SHORT_TICKER and p.get("side") != "short") or (t == HEDGE_INVERSE_TICKER and p.get("side") != "long"):
+            return 0.0
+        return abs(float(p.get("market_value", 0)))
+
+    if not safe:
+        skipped.append({"ticker": instrument, "reason": "market_closed — hedge change deferred"})
+        return trades, skipped
+
+    # Close the other instrument if we switched (e.g. shorting got enabled → SH replaced by SPY short)
+    for other in HEDGE_TICKERS - {instrument}:
+        mv_other = _hedge_mv(other)
+        if mv_other > 0:
+            qty = int(abs(float(alpaca_positions[other]["qty"])))
+            side = "buy" if other == HEDGE_SHORT_TICKER else "sell"
+            if _place_order(api, other, qty, side, "Market hedge: switching instrument"):
+                freed_capital += mv_other
+                t = {"date": today, "ticker": other, "action": "market_hedge_close", "direction": "HEDGE",
+                     "shares": qty, "price": round(mv_other / qty, 2) if qty else None,
+                     "notional": round(mv_other, 2), "pnl_pct": None, "conviction": None,
+                     "rationale": "Market hedge moved to a different instrument"}
+                _log_trade(t)
+                trades.append(t)
+
+    current_mv = _hedge_mv(instrument)
+    target_mv = equity * target_pct / 100
+    delta = target_mv - current_mv
+    if abs(delta) < equity * HEDGE_MIN_CHANGE_PCT / 100:
+        logger.info("Market hedge: %s at %.1f%%, target %.1f%% — no change", instrument,
+                    current_mv / equity * 100 if equity else 0, target_pct)
+        return trades, skipped
+
+    price = _get_live_price(instrument)
+    if not price:
+        skipped.append({"ticker": instrument, "reason": "hedge: price unavailable"})
+        return trades, skipped
+
+    if delta > 0:
+        notional = min(delta, _available_capital(portfolio) + freed_capital)  # no borrowing
+        shares = int(notional / price)
+        side = "sell" if instrument == HEDGE_SHORT_TICKER else "buy"
+        action = "market_hedge_increase"
+    else:
+        held_qty = int(abs(float((alpaca_positions.get(instrument) or {}).get("qty", 0))))
+        shares = min(held_qty, int(-delta / price))
+        side = "buy" if instrument == HEDGE_SHORT_TICKER else "sell"
+        action = "market_hedge_decrease"
+    if shares < 1:
+        skipped.append({"ticker": instrument, "reason": f"hedge: {action} rounds to 0 shares (capital or size)"})
+        return trades, skipped
+
+    order = _place_order(api, instrument, shares, side, f"Market hedge to {target_pct:.1f}%: {reason}")
+    if order:
+        t = {"date": today, "ticker": instrument, "action": action, "direction": "HEDGE",
+             "shares": shares, "price": price, "notional": round(shares * price, 2), "pnl_pct": None,
+             "conviction": None, "rationale": f"Market hedge to {target_pct:.1f}% of equity: {reason}"[:200]}
+        _log_trade(t)
+        trades.append(t)
+        logger.info("Market hedge: %s %d %s → target %.1f%%", side.upper(), shares, instrument, target_pct)
+    return trades, skipped
 
 
 def run(mode: str = "new_opportunities", defer_capital_allocation: bool = False) -> dict:
@@ -906,6 +1001,7 @@ def run(mode: str = "new_opportunities", defer_capital_allocation: bool = False)
     )
 
     freed_capital = 0.0  # capital freed by decrease/exit orders placed this run
+    _shorts_opened_this_run = 0  # single-stock shorts placed this run (MAX_SINGLE_STOCK_SHORTS)
     stop_triggers: list[dict] = []  # stop-loss exits triggered this run
 
     # --- Process Committee decisions ---
@@ -1043,6 +1139,27 @@ def run(mode: str = "new_opportunities", defer_capital_allocation: bool = False)
                 continue
 
         if action in ("enter_long", "enter_short"):
+            if action == "enter_short" and not portfolio.get("shorting_enabled"):
+                reason = "shorting_disabled: Alpaca account cannot short (cash account, margin multiplier 1)"
+                logger.warning("%s: %s — skipping", ticker, reason)
+                skipped.append({"ticker": ticker, "reason": reason})
+                continue
+            if action == "enter_short":
+                _n_shorts = sum(
+                    1 for t, p in alpaca_positions.items()
+                    if p.get("side") == "short" and t not in HEDGE_TICKERS
+                ) + _shorts_opened_this_run
+                if _n_shorts >= MAX_SINGLE_STOCK_SHORTS:
+                    reason = (f"single_stock_short_limit: already {_n_shorts} single-stock shorts "
+                              f"(max {MAX_SINGLE_STOCK_SHORTS}) — use the market hedge for a broad bearish view")
+                    logger.warning("%s: %s — skipping", ticker, reason)
+                    skipped.append({"ticker": ticker, "reason": reason})
+                    continue
+            if ticker in HEDGE_TICKERS:
+                reason = f"{ticker} is reserved for the market hedge — managed by Portfolio Construction, not as a stock pick"
+                logger.warning("%s: %s — skipping", ticker, reason)
+                skipped.append({"ticker": ticker, "reason": reason})
+                continue
             # ── HARD GATE: full pipeline analysis required before any entry ─────────
             # A position may NEVER be entered without complete fundamental + quant +
             # sentiment analysis, a passing mandate check, and a committee debate where
@@ -1136,6 +1253,8 @@ def run(mode: str = "new_opportunities", defer_capital_allocation: bool = False)
 
             # Only store the Alpaca order ID if the order was actually placed
             alpaca_order_id = order.get("order_id") if (safe and order) else None
+            if action == "enter_short" and order:
+                _shorts_opened_this_run += 1
 
             # Native Alpaca stop order — always placed when stop_loss price is set.
             # Native orders trigger instantly in Alpaca; no local polling needed.
@@ -1250,6 +1369,11 @@ def run(mode: str = "new_opportunities", defer_capital_allocation: bool = False)
             if reverse_direction not in ("LONG", "SHORT"):
                 logger.warning("%s: reverse missing valid reverse_direction — skipping", ticker)
                 errors.append({"ticker": ticker, "error": "reverse_direction missing or invalid"})
+                continue
+            if reverse_direction == "SHORT" and not portfolio.get("shorting_enabled"):
+                reason = "shorting_disabled: account cannot short (cash account) — reverse to SHORT not possible; position left as-is"
+                logger.warning("%s: %s", ticker, reason)
+                skipped.append({"ticker": ticker, "reason": reason})
                 continue
 
             alpaca_pos_r = alpaca_positions.get(ticker)
@@ -1414,6 +1538,21 @@ def run(mode: str = "new_opportunities", defer_capital_allocation: bool = False)
                     reason = f"no shares to reduce (current {current_pct:.1f}% ≤ target {size_pct:.1f}%)"
                     logger.info("%s: decrease skipped — %s", ticker, reason)
                     skipped.append({"ticker": ticker, "reason": reason})
+
+    # Market-wide hedge (set by Portfolio Construction in Phase B; None = leave unchanged).
+    # Runs last so stock decisions get first claim on capital; refreshed state so the
+    # no-borrowing cap sees everything placed above.
+    if mode == "new_opportunities" and committee.get("market_hedge") is not None:
+        try:
+            _h_trades, _h_skipped = _execute_market_hedge(
+                api, _get_portfolio(api), _get_alpaca_positions(api), committee["market_hedge"],
+                safe, 0.0, today,
+            )
+            executed_trades.extend(_h_trades)
+            skipped.extend(_h_skipped)
+        except Exception as exc:
+            logger.error("Market hedge execution failed: %s", exc)
+            errors.append({"ticker": "MARKET_HEDGE", "error": str(exc)})
 
     # Refresh portfolio state
     portfolio = _get_portfolio(api)

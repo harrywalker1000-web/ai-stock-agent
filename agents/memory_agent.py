@@ -244,9 +244,14 @@ def store_trade_entry(
     logger.info("Trade entry stored: %s %s @ $%.2f (%.0f%%)", direction, ticker, entry_price, size_pct)
 
 
-def update_position(ticker: str, conviction: int | None = None, size_pct: float | None = None) -> None:
+def update_position(
+    ticker: str,
+    conviction: int | None = None,
+    size_pct: float | None = None,
+    institutional_ownership: dict | None = None,
+) -> None:
     """
-    Update conviction and/or size_pct on an existing positions_log entry.
+    Update conviction, size_pct and/or institutional_ownership on an existing positions_log entry.
     Preserves entry_conviction (set once at entry, never overwritten) so the
     dashboard can show both the initial conviction and the current assessment.
     """
@@ -254,6 +259,8 @@ def update_position(ticker: str, conviction: int | None = None, size_pct: float 
     if ticker not in positions:
         logger.debug("update_position: %s not in positions_log — skipping", ticker)
         return
+    if institutional_ownership is not None:
+        positions[ticker]["institutional_ownership"] = institutional_ownership
     if conviction is not None:
         # Preserve original entry conviction the first time we update
         if "entry_conviction" not in positions[ticker]:

@@ -353,6 +353,7 @@ export async function GET(
       adhoc_generated_at:   adhoc?.generated_at ?? null,
       adhoc_schema:         adhoc?.schema ?? null,
       institutional:        adhoc?.institutional ?? null,
+      institutional_ownership: pe.institutional_ownership ?? null,
       historical_performance: adhoc?.historical_performance ?? null,
       risk_dashboard:       adhoc?.risk_dashboard ?? null,
       _source:         "positions_log",
@@ -789,6 +790,7 @@ export async function GET(
     adhoc_schema:         adhoc?.schema ?? null,
     // Sections 10-12 from adhoc (not available from pipeline batch reports alone)
     institutional:        adhoc?.institutional ?? null,
+    institutional_ownership: positionEntry?.institutional_ownership ?? null,
     historical_performance: adhoc?.historical_performance ?? null,
     risk_dashboard:       adhoc?.risk_dashboard ?? null,
 

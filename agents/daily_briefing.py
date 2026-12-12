@@ -338,6 +338,40 @@ def _fallback_headline(pnl: dict | None, movers: list[dict], trades: list[dict])
     return " ".join(parts)
 
 
+def _institutional_summary(held: list[str], positions_log: dict) -> dict | None:
+    """What the big institutions are doing with our holdings — computed from 13F data, no LLM."""
+    try:
+        from utils.institutional_ownership import get_ownership
+        own = get_ownership(held)
+    except Exception as exc:
+        logger.warning("Daily briefing: institutional ownership unavailable: %s", exc)
+        return None
+    rows = []
+    for t in held:
+        o = own.get(t) or (positions_log.get(t) or {}).get("institutional_ownership")
+        if not o:
+            continue
+        rows.append({
+            "ticker": t,
+            "score": o.get("institutional_score"),
+            "flow": o.get("flow"),
+            "weighted_change_pct": o.get("weighted_change_pct"),
+            "institutions_pct_held": o.get("institutions_pct_held"),
+            "adding": o.get("houses_adding") or [],
+            "trimming": o.get("houses_trimming") or [],
+            "as_of": o.get("as_of"),
+        })
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -(r["weighted_change_pct"] or 0))
+    return {
+        "accumulating": [r for r in rows if r["flow"] == "accumulating"],
+        "distributing": [r for r in reversed(rows) if r["flow"] == "distributing"],
+        "holdings": sorted(rows, key=lambda r: -(r["score"] or 0)),
+        "source": "SEC 13F filings via Yahoo Finance — lags quarter end by up to 45 days",
+    }
+
+
 def build_briefing(pnl: dict | None, opening_positions: dict, executors: list[dict]) -> dict:
     positions_log = _load_json(POSITIONS_LOG_PATH, {})
     committee_report = _load_json(REPORTS_DIR / "committee_report.json", {})
@@ -409,8 +443,11 @@ def build_briefing(pnl: dict | None, opening_positions: dict, executors: list[di
         logger.warning("Daily briefing: LLM headline omitted top driver %s — using computed headline", top_drivers[0])
         headline = None
 
+    institutional = _institutional_summary(held_now, positions_log)
+
     return {
         "headline": headline or _fallback_headline(pnl, movers, trades),
+        "institutional": institutional,
         "pnl": pnl_block,
         "trades": trades,
         "not_executed": not_executed,

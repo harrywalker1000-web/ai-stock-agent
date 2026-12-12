@@ -40,6 +40,11 @@ ALERTS_PATH = REPORTS_DIR / "intraday_alerts.json"
 # Thresholds
 SOFT_ALERT_DROP_PCT = -8.0     # Log alert if position drops >8% intraday
 PORTFOLIO_ALERT_DROP_PCT = -3.0  # Log alert if portfolio drops >3% from last close
+# Market hedge (SPY short / SH long, see trade_executor.HEDGE_TICKERS): closed outright if it
+# loses this much — a broad rally means the bearish market call was wrong; next day's
+# Portfolio Construction can re-open it if the view still holds.
+HEDGE_TICKERS = {"SPY", "SH"}
+HEDGE_STOP_LOSS_PCT = -8.0
 
 # Alpaca paper API (same as trade_executor)
 _PAPER_BASE = "https://paper-api.alpaca.markets"
@@ -219,6 +224,22 @@ def run() -> dict:
         direction = "LONG" if alpaca_pos.get("side") == "long" else "SHORT"
         qty = int(float(alpaca_pos.get("qty", 0)))
 
+        # Market hedge: fixed loss stop (it has no positions_log entry / stop price)
+        if ticker in HEDGE_TICKERS and unrealised_pct <= HEDGE_STOP_LOSS_PCT:
+            order = None
+            if market_open and qty != 0:
+                order = _place_market_order(
+                    ticker, abs(qty), "sell" if direction == "LONG" else "buy",
+                    f"Market hedge stop: {unrealised_pct:+.1f}% ≤ {HEDGE_STOP_LOSS_PCT}%",
+                )
+            _append_alert(
+                alerts, "STOP_EXECUTED" if (market_open and order) else "STOP_PENDING", ticker,
+                f"Market hedge stop {'executed' if order else 'pending'}: {unrealised_pct:+.1f}% unrealised",
+                {"unrealised_pct": round(unrealised_pct, 2), "direction": direction, "qty": qty,
+                 "order_placed": order is not None, "market_open": market_open},
+            )
+            continue
+
         # Get stop-loss from positions_log
         log_entry = positions_log.get(ticker, {})
         stop_loss = log_entry.get("stop_loss")
@@ -239,9 +260,9 @@ def run() -> dict:
         if stop_breached:
             side = "sell" if direction == "LONG" else "buy"
             order = None
-            if market_open and qty > 0:
+            if market_open and qty != 0:  # Alpaca reports short qty as negative
                 order = _place_market_order(
-                    ticker, qty, side,
+                    ticker, abs(qty), side,
                     f"Intraday stop-loss hit: price ${current_price:.2f} vs stop ${stop_loss:.2f}",
                 )
 

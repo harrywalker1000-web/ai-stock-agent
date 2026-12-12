@@ -5,6 +5,7 @@ import { useEffect, useState, lazy, Suspense } from "react";
 import Link from "next/link";
 import { AIEstimate, KpiRail, Stat, Signed } from "@/components/ui/primitives";
 import { IconArrowLeft, IconCheck, IconCross } from "@/components/ui/icons";
+import InstitutionalOwnershipCard from "@/components/InstitutionalOwnershipCard";
 const CandlestickChart = lazy(() => import("@/components/CandlestickChart"));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -393,6 +394,9 @@ const [liveComps, setLiveComps] = useState<{ comparables: LiveComp[]; note: stri
             </ul>
           </div>
         </div>
+
+        {/* ── Who owns it: institutional ownership (13F) ── */}
+        <InstitutionalOwnershipCard data={(position as any).institutional_ownership} />
 
         {/* ── Scenario Analysis (from adhoc deep-dive) ── */}
         {(position as any).scenarios && (() => {

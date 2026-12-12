@@ -239,6 +239,13 @@ _DEFAULT_CLAUDE = "claude-haiku-5-5"
 # extra max_tokens room thinking needs so small answers aren't cut off.
 _EFFORT = {"claude-haiku-5-5": "low", "claude-sonnet-5": "medium"}
 _THINKING_HEADROOM = 2048
+# Callers' max_tokens values were tuned for gpt-4o-mini. Claude's tokenizer produces more
+# tokens for the same text and thinking also counts toward the cap, so long JSON answers
+# (committee decisions, institutional analysis, fundamental framework) were being cut off
+# mid-string — the committee's Phase A review silently returned 0 decisions every day in
+# Dec 2026 because of it. Output is billed per token actually produced, so a generous cap
+# costs nothing extra; 16k keeps non-streaming requests well inside SDK HTTP timeouts.
+_MIN_MAX_TOKENS = 16000
 
 
 class _AnthropicCompletions:
@@ -267,7 +274,7 @@ class _AnthropicCompletions:
 
         create_kwargs: dict = {
             "model": claude_model,
-            "max_tokens": (max_tokens or 1024) + (_THINKING_HEADROOM if effort else 0),
+            "max_tokens": max(_MIN_MAX_TOKENS, (max_tokens or 1024) + (_THINKING_HEADROOM if effort else 0)),
             "messages": user_messages,
         }
         if effort:
@@ -280,6 +287,11 @@ class _AnthropicCompletions:
         record_usage("anthropic", getattr(result, "model", None) or claude_model, getattr(result, "usage", None))
         if getattr(result, "stop_reason", None) == "refusal":
             raise RuntimeError(f"Claude declined the request ({getattr(result, 'stop_details', None)})")
+        if getattr(result, "stop_reason", None) == "max_tokens":
+            _usage_logger.warning(
+                "Claude reply hit max_tokens (%s) for %s — output is truncated",
+                create_kwargs["max_tokens"], claude_model,
+            )
         # Newer models can return a thinking block ahead of the answer — take the text block(s).
         text = "".join(b.text for b in result.content if getattr(b, "type", None) == "text")
         # Claude sometimes wraps JSON in ```json fences despite being told not to.

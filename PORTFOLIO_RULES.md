@@ -59,13 +59,31 @@ For each open position the team may:
 
 **Hitting a price target is a checkpoint for re-evaluation, NOT an automatic sell trigger.** If the thesis remains intact or has strengthened, the position stays open.
 
+**One bar for buying and holding.** Holding a stock has the same economic effect as buying it today, so the desire needed to hold is the same as the desire needed to buy: "would we buy this today, at this price, at this size?" Every holding is re-reviewed and its conviction re-scored every day. Catalysts help with timing but are not required to buy or to hold — a quality compounder backed by the big institutions can be held for years (the Buffett/Coca-Cola kind of hold).
+
+**Size follows conviction.** Any position size is allowed, including very small ones, but it must be deliberate — a small weight on a high-conviction name needs a stated reason, and a position we no longer want is exited rather than shrunk into an afterthought.
+
 When a position is exited, capital may be redeployed same-day if a high-conviction opportunity exists in today's pipeline — but only after confirming the thesis is still valid at time of redeployment.
+
+---
+
+## Follow the Big Money
+
+We do not pretend to out-research the largest institutions. Institutional ownership (SEC 13F, via `utils/institutional_ownership.py`) is a core input to every committee and sizing decision: big houses (Vanguard, BlackRock, State Street, Fidelity, Capital Group, T. Rowe...) owning heavily and **adding** is strong supporting evidence; **trimming** is a serious warning. Active managers' changes weigh more than index funds', since index funds own nearly every large-cap by default. 13F data lags the quarter end by up to 45 days.
 
 ---
 
 ## Long / Short
 
 Full flexibility. The model may hold a majority short book if the thesis warrants it. No hard directional rules. Slight preference for long-biased book where signals are equal, but this never overrides a strong bearish thesis.
+
+Shorts are always **fully cash-covered** — no borrowing, ever: total long + short exposure must stay within equity minus the 5% cash floor (`NO_LEVERAGE` / `_available_capital` in `agents/trade_executor.py`). Alpaca only permits short selling on a margin-enabled account; if the account can't short, the committee is told so and the executor skips short entries.
+
+**How bearishness is expressed:**
+- **Bearish on the whole market → the market hedge.** Portfolio Construction sets `market_hedge_pct` (0–25% of equity): a short position in SPY (S&P 500 ETF), or a long position in SH (inverse S&P 500 ETF) if shorting is unavailable. Zero unless genuinely bearish on the overall market. The hedge has a fixed −8% intraday stop (`scripts/intraday_monitor.py`).
+- **Bearish on one company → a single-stock short**, only with a strong company-specific case. Hard limit of 2 held at once (`MAX_SINGLE_STOCK_SHORTS`); extra caution in a rising market, where a short can lose more than its stake.
+
+SPY/SH are used only as the hedge — never as stock picks or cash placeholders (see Capital Deployment).
 
 ---
 

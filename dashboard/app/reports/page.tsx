@@ -30,6 +30,13 @@ interface Briefing {
   pnl?: { date: string; abs: number; pct: number; spy_pct?: number | null; movers?: Mover[]; other?: number | null; why?: string | null } | null;
   trades: BriefingTrade[]; not_executed: { ticker: string; reason: string }[]; watch: string[];
   market?: { mood?: string | null; themes: MarketTheme[] } | null;
+  institutional?: {
+    accumulating: InstRow[]; distributing: InstRow[]; holdings: InstRow[]; source?: string;
+  } | null;
+}
+interface InstRow {
+  ticker: string; score: number | null; flow: string; weighted_change_pct: number | null;
+  institutions_pct_held: number | null; adding: string[]; trimming: string[]; as_of?: string | null;
 }
 interface Report {
   briefing?: Briefing | null;
@@ -242,6 +249,38 @@ function Note({ r }: { r: Report }) {
                 </div>
               ))}
             </div>
+          </NoteSection>
+        )}
+
+        {b?.institutional && b.institutional.holdings.length > 0 && (
+          <NoteSection title="What the big money is doing">
+            <p className="mb-5 max-w-[65ch] text-body text-ink-2">
+              {b.institutional.accumulating.length} of our {b.institutional.holdings.length} holdings are being added to by the largest institutions
+              {b.institutional.distributing.length > 0 ? `, ${b.institutional.distributing.length} are being sold down` : ""}.
+            </p>
+            <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+              {([["Being bought", b.institutional.accumulating, "text-gain"], ["Being sold", b.institutional.distributing, "text-loss"]] as const).map(([label, rows, cls]) => (
+                <div key={label} className="min-w-0">
+                  <p className="mb-2 text-label text-ink-3">{label}</p>
+                  {rows.length === 0 ? (
+                    <p className="text-label text-ink-3">None of our holdings.</p>
+                  ) : (
+                    <ul className="divide-y divide-line border-y border-line">
+                      {rows.slice(0, 6).map((h) => (
+                        <li key={h.ticker} className="grid grid-cols-[64px_64px_minmax(0,1fr)] items-baseline gap-x-4 py-2 text-body">
+                          <Ticker>{h.ticker}</Ticker>
+                          <span className={`text-right tabular ${cls}`}>{h.weighted_change_pct != null ? pct(h.weighted_change_pct) : "—"}</span>
+                          <span className="truncate text-label text-ink-2">
+                            {(label === "Being bought" ? h.adding : h.trimming).join(", ") || "—"}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+            {b.institutional.source && <p className="mt-4 text-label text-ink-3">{b.institutional.source}. Change is the stake-weighted change in the top 10 holders&apos; shares.</p>}
           </NoteSection>
         )}
 

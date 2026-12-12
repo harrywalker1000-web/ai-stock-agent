@@ -75,6 +75,8 @@ def _read_analysis_mode() -> str:
 
 
 PHASE_A_MODE = _read_analysis_mode()   # Lite | Standard | Full | Auto
+# Let downstream agents (e.g. the committee) scale their LLM spend by mode without importing this module.
+os.environ["PIPELINE_ANALYSIS_MODE"] = PHASE_A_MODE
 SKIP_PHASE_A = os.environ.get("SKIP_PHASE_A", "false").lower() == "true"
 
 
@@ -140,6 +142,9 @@ def _fetch_live_portfolio() -> dict | None:
             "total_exposure":  total_exp,
             "is_leveraged":    total_exp > equity,
             "leverage_ratio":  round(total_exp / equity, 2) if equity else 0,
+            # Alpaca only allows short selling on a margin account (max_margin_multiplier > 1).
+            # The committee is told when shorts are unavailable so it doesn't waste ideas on them.
+            "shorting_enabled": bool(getattr(account, "shorting_enabled", False)),
         }
     except Exception as exc:
         logger.warning("Could not fetch live portfolio for leverage check: %s", exc)
@@ -170,6 +175,7 @@ def _run_portfolio_construction(phase_b_committee: dict, phase_a_decisions: list
     # Use equity-minus-exposure for cash_pct so short-sale proceeds don't inflate the figure.
     equity = 100_000.0
     cash_pct = 100.0
+    current_hedge_pct = 0.0
     portfolio_state_path = ROOT / "data" / "reports" / "portfolio_state.json"
     if portfolio_state_path.exists():
         try:
@@ -192,6 +198,12 @@ def _run_portfolio_construction(phase_b_committee: dict, phase_a_decisions: list
                         mv = abs(float(pd.get("market_value", 0)))
                         open_positions[tkr]["size_pct"] = round(mv / pv * 100, 1)
                         logger.debug("Live weight sync: %s → %.1f%%", tkr, open_positions[tkr]["size_pct"])
+                # Current market hedge (SPY short or SH long), as % of equity
+                from agents.trade_executor import HEDGE_TICKERS
+                current_hedge_pct = round(sum(
+                    abs(float(pd.get("market_value", 0)))
+                    for tkr, pd in live_pos_data.items() if tkr in HEDGE_TICKERS
+                ) / pv * 100, 1)
         except Exception:
             pass
 
@@ -211,6 +223,7 @@ def _run_portfolio_construction(phase_b_committee: dict, phase_a_decisions: list
         equity=equity,
         cash_pct=cash_pct,
         macro_regime=macro_regime,
+        current_hedge_pct=current_hedge_pct,
     )
 
     target_weights = construction.get("target_weights", {})
@@ -280,7 +293,11 @@ def _run_portfolio_construction(phase_b_committee: dict, phase_a_decisions: list
             "action": action,
             "conviction": open_positions[ticker].get("conviction", 50),
             "size_pct": to_pct,
-            "investment_thesis": f"Portfolio rebalancing: construction target {to_pct:.1f}% vs current {from_pct:.1f}%",
+            "investment_thesis": (
+                f"Portfolio rebalancing to {to_pct:.1f}% (from {from_pct:.1f}%): {change['why']}"
+                if change.get("why") else
+                f"Portfolio rebalancing: construction target {to_pct:.1f}% vs current {from_pct:.1f}%"
+            ),
             "key_catalysts": [],
             "key_risks": [],
         })
@@ -348,6 +365,7 @@ def _run_portfolio_construction(phase_b_committee: dict, phase_a_decisions: list
                 cash_pct=cash_pct,
                 macro_regime=macro_regime,
                 shortfall_context=shortfall_context,
+                current_hedge_pct=current_hedge_pct,
             )
             retry_weights = retry.get("target_weights", {})
             if retry_weights:
@@ -502,6 +520,8 @@ def _run_portfolio_construction(phase_b_committee: dict, phase_a_decisions: list
             with open(committee_report_path) as f:
                 cr = _json.load(f)
             cr["position_decisions"] = phase_b_decisions
+            # Market-wide hedge target (None = construction didn't say → executor leaves it alone)
+            cr["market_hedge"] = construction.get("market_hedge")
             cr["portfolio_construction"] = {
                 "target_weights": target_weights,
                 "reasoning": construction.get("reasoning", ""),
