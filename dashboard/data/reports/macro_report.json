@@ -1,29 +1,29 @@
 {
   "regime": "NEUTRAL",
-  "interest_rate_direction": "rising",
+  "interest_rate_direction": "stable",
   "inflation_trend": "falling",
   "favoured_themes": [
-    "Short-duration fixed income, given rate-hike signalling and a 2Y yield of 4.78%",
-    "US dollar strength, given DXY at 105.51 and strengthening over the past month",
-    "Defensive large-cap quality, given VIX at 23.25 and a tech-selling pause that is not yet a trend",
-    "Energy-supply-shock hedges, given the Iran blockade and Houthi threats to Gulf shipping"
+    "Quality US large caps with strong free cash flow, given GDP growth of 1.51% QoQ and VIX at 22.56 (below the 25 elevated-fear threshold)",
+    "Selective duration exposure, since TLT rose 3.51% over one month while CPI eased marginally (337.2 vs 337.48)",
+    "Defensive sectors with low leverage, given HYG fell 0.2% over one month and credit spreads are showing mild stress"
   ],
   "avoid_themes": [
-    "High-yield credit, given HYG down 0.6% over one month",
-    "Rate-sensitive long-duration growth equities, given the Fed hiking and a 10Y yield of 4.93%",
-    "Gold as a near-term trade, given reports of gold slumping on a hawkish Fed and a stronger dollar",
-    "Broad small-cap beta, given elevated fear and tighter financial conditions"
+    "High-yield credit, since HYG is down 0.2% over one month and bear-market warning signs are cited",
+    "Regional and money-centre bank equities, given the headline 'Plunging Bank Stocks Dangerous Sign for Market'",
+    "Unhedged emerging-market and non-USD exposure, since DXY is strengthening at 105.89",
+    "Highly rate-sensitive speculative growth, since the 2Y yield (4.78%) sits above the Fed Funds rate (3.88%) and a Fed official is signalling 'a few more' hikes"
   ],
   "geopolitical_risks": [
-    "US naval blockade of Iran and Tehran running out of oil revenue could trigger escalation, with risk of a sharp oil price spike that feeds inflation and pressures risk assets",
-    "Houthi threats against Riyadh's financial district and Jeddah port could disrupt Red Sea and Saudi trade flows, raising oil and freight costs and hitting Gulf-exposed equities",
-    "Israel-Gaza strikes and a change in Israeli leadership (Eisenkot as new PM) add uncertainty for Middle East risk premia and regional energy and defence names",
-    "Iran's repeated shutdowns over gas shortages point to domestic instability that could disrupt global energy supply and widen oil volatility",
-    "A domestic US political shock (Milwaukee mosque attack) is a localised event with limited direct market impact but adds to headline-driven volatility"
+    "Fed independence risk: Lisa Cook's lawyers say the White House is laying groundwork to prosecute her. Market implication: a perceived erosion of Fed independence could lift term premia, pressuring long-duration bonds and raising volatility in rate-sensitive equities.",
+    "Hawkish Fed path: St. Louis Fed President Musalem sees 'a few more' rate hikes against a Fed Funds rate of 3.88%. Market implication: further tightening would weigh on financial conditions, with the greatest pressure on bank stocks and high-yield credit.",
+    "Middle East escalation: Houthi claims of a Saudi strike on a Hodeidah hospital and Pro-Hezbollah protests near Lebanon's central bank. Market implication: higher oil and safe-haven demand could push up inflation expectations and the dollar, adding to pressure on EM assets and energy-cost-sensitive sectors.",
+    "Israel domestic political uncertainty: an inquiry into October 7 security lapses. Market implication: limited direct market impact, but prolonged instability could weigh on Israeli equities and regional risk premia.",
+    "Financial-sector operational risk: a cyber incident locking customers out of Principal retirement accounts. Market implication: possible reputational and regulatory exposure for asset managers and retirement-services providers, with contagion risk to fintech and cybersecurity-sensitive names.",
+    "Geopolitical summit risk: Trump's G20 gathering in south Florida. Market implication: policy announcements on trade or sanctions could move the dollar and export-exposed equities at short notice."
   ],
-  "macro_summary": "The macro picture is mixed. Headlines report the Fed raising rates for the second time this year, and the Fed funds rate of 3.88% in the FRED data is below the 4.00%-4.25% range cited in those headlines, so this is a source conflict that should be verified. The 10Y-2Y spread is +0.15% (not inverted), CPI fell modestly (337.2 vs 337.48 prior, about -0.08%), and GDP grew 1.51% quarter on quarter, which supports a soft-landing reading. Market signals are split: VIX at 23.25 is below the 25 elevated-fear threshold, but HYG is down 0.6% while TLT is up 2.99%, and the dollar is strengthening, which together point to tighter financial conditions. The news feed is RISK-OFF on geopolitics, while FRED and market data read NEUTRAL, and this conflict keeps overall confidence low.",
+  "macro_summary": "The macro environment is mixed rather than clearly risk-on or risk-off. Growth is solid, with GDP rising to $33,056.2B (+1.51% QoQ), and CPI eased marginally to 337.2 from 337.48, which supports a falling inflation trend. Source conflicts remain: the 2Y yield (4.78%) sits above the Fed Funds rate (3.88%) and a Fed official is signalling further hikes, while TLT rallied 3.51% and the 10Y-2Y spread is only 0.15%, leaving the rate direction ambiguous. Credit (HYG -0.2%), bank-stock weakness and a strengthening dollar (DXY 105.89) add caution, while VIX at 22.56 signals moderate rather than panic-level fear.",
   "signal_confidence": {
-    "level": "low",
+    "level": "medium",
     "sources_count": 3,
     "sources": [
       "FRED",
@@ -31,19 +31,17 @@
       "newsapi_finnhub"
     ],
     "agreements": [
-      "FRED and yfinance_market both read NEUTRAL",
-      "Strengthening USD appears in market data and in the hawkish-Fed headlines",
-      "Hawkish central bank signalling appears in both the Fed headlines and the rate-hike narrative"
+      "All 3 sources agree on a NEUTRAL signal",
+      "FRED inflation data (CPI falling) and the market-implied easing in long-end bond prices (TLT +3.51%) are directionally consistent with a non-tightening inflation backdrop"
     ],
     "conflicts": [
-      "FRED signals NEUTRAL but newsapi_finnhub signals RISK-OFF",
-      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL",
-      "Fed funds rate in FRED data is 3.88%, while headlines cite a hike to 4.00%-4.25%, which is a data-freshness or definition conflict",
-      "Headlines describe rising rates, but TLT up 2.99% over one month suggests yields have fallen recently"
+      "Central bank rhetoric (Musalem signalling 'a few more' hikes) conflicts with falling CPI and the TLT rally, which imply easing long-end yields",
+      "The 2Y yield (4.78%) above the Fed Funds rate (3.88%) implies market-priced hikes, which conflicts with the TLT rally and the modest CPI decline",
+      "Bank-stock weakness and HYG -0.2% conflict with a NEUTRAL headline and VIX below 25"
     ],
-    "confidence_note": "Confidence is low because the three sources disagree on regime and the Fed funds figure conflicts with headline reporting, so downstream agents should treat the NEUTRAL classification as provisional and size positions conservatively."
+    "confidence_note": "The pre-computed sources agree on NEUTRAL, but the rate-direction signals (hawkish Fed rhetoric and 2Y above Fed Funds versus the TLT rally and falling CPI) conflict, so confidence is capped at medium for downstream agents."
   },
-  "confidence": 45,
+  "confidence": 60,
   "raw_data": {
     "fed_funds_rate": 3.88,
     "us_10y_yield": 4.93,
@@ -56,46 +54,41 @@
     "gdp_latest": 33056.2,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.51,
-    "dxy_current": 105.51,
-    "dxy_1m_ago": 103.17,
+    "dxy_current": 105.89,
+    "dxy_1m_ago": 103.55,
     "dxy_trend": "strengthening",
-    "vix": 23.25,
-    "tlt_1m_change_pct": 2.99,
-    "hyg_1m_change_pct": -0.6,
+    "vix": 22.56,
+    "tlt_1m_change_pct": 3.51,
+    "hyg_1m_change_pct": -0.2,
     "macro_headlines": [
-      "Gunman bearing a swastika kills 1 at Milwaukee mosque, is then shot dead - Reuters",
-      "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil - Reuters",
-      "Palestinian basketball player among 10 killed in Israeli strikes in Gaza - Reuters",
-      "Oil falls on US House vote to curb Iran war, Netanyahu departure - Reuters",
-      "FDA approves Eli Lilly's Foundayo pill for Type 2 diabetes, expanding use beyond obesity",
-      "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port - Reuters",
-      "Iran announces second shutdown on Saturday to face gas shortages, flu spread - Reuters",
-      "Meta soars in a tough week for the market. What's going right there",
-      "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-      "One photo from every week of 2026 - Reuters"
+      "Jim Cramer's top 10 things to watch in the stock market Monday",
+      "Should you add gold to your portfolio in 2027?",
+      "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+      "Yemen's Houthis say Saudi strike on Hodeidah hospital kills seven people - Reuters",
+      "We're selling more shares of a big 2026 winner to protect profits",
+      "Israel's new government launches inquiry into October 7 security lapses - Reuters",
+      "Pro-Hezbollah protesters block roads near Lebanon's central bank as rallies spread - Reuters",
+      "AI is not making hedge funds better investors, but allowing them to cut back-office staff, Goldman finds",
+      "Trump gathers world leaders in south Florida for G20 summit - Reuters",
+      "Nominate a company for CNBC's 15th annual Disruptor 50 list"
     ],
     "geopolitical_headlines": [
-      "Trump accuses Fed of trying to 'kill' U.S. economy with rate hike",
-      "\u00a312m lotto winner furious with mum after winning ticket thrown in the bin",
-      "After back-to-back Bank of Canada rate hikes, are more coming in 2027? - CBC",
-      "Fed raises interest rates for the 2nd time this year despite pressure from Trump",
-      "Inflation report will land a day after Fed hikes rates",
-      "Gadi Eisenkot is Israel's new PM \u2013 how could it change Israel?",
-      "The Fed is raising rates again. Why your savings may still be losing value.",
-      "How the Fed\u2019s interest rate hike affects you",
-      "SteelSeries\u2019 lightweight gaming headset is on sale for under $70 for the first time",
-      "Federal Reserve raises interest rates"
+      "4 of 10 bear market warning signs are flashing red, says Bank of America",
+      "Lisa Cook's lawyers say White House is laying the groundwork to prosecute her",
+      "Hands-on: Baseus PicoGo Air is a purpose-built 5K MagSafe battery for iPhone Duo",
+      "Meta Will Start Blocking AI Agents From WhatsApp",
+      "Over 200 academics and industry leaders slam Anthropic\u2019s cryptography research limits: 'We should all be worried'",
+      "Bitcoin Faithful Losing Religion and Cashing Out...",
+      "Natalie's Fed Target Delivers Humiliating Response...",
+      "Will Gadi Eisenkot Change Israel?",
+      "'Just terrifying': Customers are furious about cyber incident locking down Principal retirement accounts",
+      "Plunging Bank Stocks Dangerous Sign for Market..."
     ],
     "central_bank_headlines": [
-      "Why is the US Fed raising interest rates and will it curb inflation?",
-      "Major central banks keep hiking rates, but next year could see some cuts",
-      "Fed unanimously hikes rates to 4%-4.25% and signals two more next year\u2014four days after Trump\u2019s aide emailed governors demanding \u2018giant\u2019 cut",
-      "Links 12/9/2026",
-      "Trump wants the world\u2019s lowest interest rates. Here\u2019s how Switzerland is staying at zero",
-      "Gold slumps as US Dollar rallies on hawkish Federal Reserve",
-      "Global shares rise across the board following strong performance by banking sector"
+      "A Compleat History Of American Orchestras And How They\u2019re Failing",
+      "Gold, silver may stay volatile ahead of US inflation data, Fed guidance"
     ],
-    "as_of": "2026-12-12 07:59 UTC"
+    "as_of": "2026-12-14 15:31 UTC"
   },
-  "generated_at": "2026-12-12T07:59:56.048512"
+  "generated_at": "2026-12-14T15:31:28.272767"
 }
