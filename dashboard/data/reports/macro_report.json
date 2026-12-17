@@ -3,48 +3,48 @@
   "interest_rate_direction": "stable",
   "inflation_trend": "falling",
   "favoured_themes": [
-    "Short-duration Treasuries and money-market yield, given the 10Y at 4.86% and 2Y at 4.72% with a Fed Funds rate of 3.88%",
-    "Quality US large-cap earnings resilience, supported by nominal GDP growth of 1.51% QoQ to $33,056.2B",
-    "Defensive sectors with pricing power, given CPI easing from 337.48 to 337.2 while the S&P 500 posted its lowest close since April",
-    "Selective long-duration bonds as a hedge, since TLT rose 4.14% over one month and suggests long-end yields have eased"
+    "Energy and oil producers, given Middle East tanker attacks and Hormuz mine incidents (Reuters) pushing oil higher",
+    "Quality US growth, supported by GDP up 1.51% quarter-on-quarter to $33,056.2B",
+    "Long-duration government bonds, given TLT up 2.03% over one month while the 10Y yield sits at 4.84%",
+    "Large-cap US equities with strong balance sheets, given VIX at 21.24, below the 25 elevated-fear threshold"
   ],
   "avoid_themes": [
-    "High-yield credit, since HYG fell 0.31% over one month and signals early credit caution",
-    "Dollar-sensitive emerging-market assets, since DXY strengthened to 106.04 versus one month ago",
-    "High-volatility speculative growth, since VIX at 24.61 sits just below the 25 elevated-fear threshold",
-    "Precious metals with rate sensitivity, since headlines cite silver leading a bullion slide as the Fed outlook weighs"
+    "High-yield credit, given HYG down 0.09% over one month and the widening risk signalled by the news flow",
+    "Crypto and speculative growth assets, given the strong dollar (DXY 106.32) and headlines citing Bitcoin weakness",
+    "Dollar-denominated emerging market debt, given DXY strengthening versus one month ago",
+    "Gold-sensitive positions, given headlines that gold slipped on Fed rate-hike bets"
   ],
   "geopolitical_risks": [
-    "Lebanon and Hezbollah unrest: protesters blocking roads near Lebanon's central bank could raise regional risk premia and pressure Middle East energy and shipping assets",
-    "Iraq crackdown on Iran-backed militias: escalation could increase oil supply and shipping risk premia, with upside pressure on energy prices and inflation",
-    "Ukraine war: Western leaders pressing Putin at the G20 signals no near-term resolution, keeping European energy and defence spending elevated",
-    "Gaza and Israel: a new foreign minister's comments and EU engagement point to unresolved conflict that could affect risk sentiment in Middle East exposures",
-    "Pakistan militant violence: attacks on civilians and a Barrick mine attack indicate localised supply and operational risk for mining and frontier-market assets",
-    "Fed independence risk: White House statements on DOJ action against Lisa Cook could raise uncertainty over Fed credibility, pushing term premia and dollar volatility higher",
-    "US defence bill stalled in the House: delayed defence spending could weigh on defence-sector sentiment and add fiscal uncertainty",
-    "Rival G20 blocs and rifts with the US: fragmentation of global policy coordination could increase FX volatility and trade-policy uncertainty"
+    "Strait of Hormuz disruption: Iran reports two tankers hit mines during oil transfers, and oil extended gains on supply concerns. Market implication: upside risk to energy prices, which feeds inflation expectations and could delay rate cuts.",
+    "Global monetary tightening: the Bank of England is set to raise rates despite signs of slowdown. Market implication: non-US rate divergence supports the dollar and pressures export-heavy and emerging market assets.",
+    "Ukraine war negotiations: Western leaders are pressing Putin at the G20. Market implication: a deal would compress European energy and defence premia; a breakdown would sustain them.",
+    "Central bank reserve shifts: headlines report Australia has sold half its gold reserves. Market implication: possible signal of reserve diversification, which is a long-run pressure on gold sentiment and a question for reserve-currency flows.",
+    "Payment system and AI operational risk: commentary flags new fears over the Fed's $5 trillion-a-day payment system as AI raises hacking concerns. Market implication: low-probability tail risk for financial plumbing and bank equities."
   ],
-  "macro_summary": "The macro picture is mixed. Inflation is easing with CPI down from 337.48 to 337.2, GDP growth is positive at 1.51% QoQ, and the curve is modestly positive at 0.14% (10Y-2Y), so there is no inversion signal. Market signals are less supportive: VIX sits at 24.61, just below the 25 elevated-fear threshold, DXY has strengthened, HYG has slipped 0.31%, and the S&P 500 posted its lowest close since April, while TLT's 4.14% gain points to easing long-end yields. Headlines add further cross-currents, including a Bank of England rate hike and dollar firmness ahead of central bank decisions. No source conflicts were flagged in the pre-computed signals, but these intra-market tensions justify a NEUTRAL regime rather than a directional call.",
+  "macro_summary": "The macro picture is mixed. Growth is firm, with GDP up 1.51% quarter-on-quarter, and CPI is edging lower (337.48 to 337.2), which supports a stable-to-easing inflation backdrop. Rates are high, with the Fed Funds rate at 3.88%, the 10Y at 4.84%, and a 10Y-2Y spread of only 0.17%, so the curve is not inverted but is flat. The main source conflict is that the FRED and yfinance data (NEUTRAL) show a calm market with VIX at 21.24 and bonds rallying (TLT +2.03%), while the news flow (RISK-OFF) emphasises Fed rate-hike bets, a strong dollar at a one-year high, oil supply shocks, and Bank of England tightening. Several headlines also lack clear dates, so they are treated with caution.",
   "signal_confidence": {
-    "level": "high",
+    "level": "low",
     "sources_count": 3,
     "sources": [
       "FRED",
       "yfinance_market",
       "newsapi_finnhub"
     ],
-    "agreements": [
-      "All 3 sources agree: NEUTRAL"
+    "agreements": [],
+    "conflicts": [
+      "FRED signals NEUTRAL but newsapi_finnhub signals RISK-OFF",
+      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL",
+      "Headlines cite Fed rate-hike bets while TLT is up 2.03% over one month, implying falling long yields",
+      "Headlines describe a strengthening dollar at a one-year high while CPI is falling"
     ],
-    "conflicts": [],
-    "confidence_note": "All three sources independently point to NEUTRAL, but the underlying market signals are internally mixed, so downstream agents should size positions conservatively and avoid directional bets."
+    "confidence_note": "Three sources disagree on direction, with no cross-source agreement, so downstream agents should treat this regime call as low-conviction and size positions accordingly."
   },
-  "confidence": 65,
+  "confidence": 42,
   "raw_data": {
     "fed_funds_rate": 3.88,
-    "us_10y_yield": 4.86,
-    "us_2y_yield": 4.72,
-    "yield_curve_spread": 0.14,
+    "us_10y_yield": 4.84,
+    "us_2y_yield": 4.67,
+    "yield_curve_spread": 0.17,
     "cpi_latest": 337.2,
     "cpi_prev": 337.48,
     "cpi_trend": "falling",
@@ -52,47 +52,47 @@
     "gdp_latest": 33056.2,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.51,
-    "dxy_current": 106.04,
-    "dxy_1m_ago": 103.55,
+    "dxy_current": 106.32,
+    "dxy_1m_ago": 103.49,
     "dxy_trend": "strengthening",
-    "vix": 24.61,
-    "tlt_1m_change_pct": 4.14,
-    "hyg_1m_change_pct": -0.31,
+    "vix": 21.24,
+    "tlt_1m_change_pct": 2.03,
+    "hyg_1m_change_pct": -0.09,
     "macro_headlines": [
-      "Militants kill 10 civilians, soldier in Pakistan, days after Barrick mine attack - Reuters",
-      "Australia's Origin Energy probes second cybersecurity incident in a week - Reuters",
-      "World leaders chart own course, expose rifts with Trump at G20 - Reuters",
-      "Starbucks CEO says the coffee giant's turnaround is gaining steam",
-      "What the Uncle Nearest case teaches founders about telling investors the truth",
-      "Prospects for US defense bill in doubt after it fails to advance in House - Reuters",
-      "COMMENTARY: Trading Day: S&P 500 posts lowest close since April - Reuters",
-      "Iraq PM escalates crackdown on powerful Iran-backed militia - Reuters",
-      "Saudi Arabia says it will host G20 in 2030 - Reuters",
-      "UnitedHealth issues mixed 2027 outlook as it cuts costs"
+      "Chipotle\u2019s removal of nonstick grill liners may be a tougher sell for other chains",
+      "Exxon, TotalEnergies, Santos approve $14 billion investment for Papua LNG project - Reuters",
+      "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+      "Jim Cramer's top 10 things to watch in the stock market Thursday",
+      "Oil prices extend gains as Middle East tanker attacks fan supply concerns - Reuters",
+      "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend",
+      "Bank of England set to raise rates even as slowdown signs gather - Reuters",
+      "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel",
+      "Peterson: The Fed's $5 trillion-a-day payment system has never been hacked. AI is raising new fears",
+      "Iran says two tankers hit mines during oil transfers as part of new Hormuz management phase - Reuters"
     ],
     "geopolitical_headlines": [
       "First major redesign of Euro banknotes revealed",
       "Selected design of future euro banknotes",
       "Guterres laments deepening conflict and division in farewell to United Nations",
       "Western leaders press Putin to end the war in Ukraine at Trump's G20",
-      "Pro-Hezbollah protesters block roads near Lebanon\u2019s central bank",
-      "Hezbollah supporters block access to Lebanon\u2019s central bank",
-      "Israel's new foreign minister says suffering of Gazans is 'human tragedy'",
-      "White House says DOJ is not 'laying the foundation' to prosecute Lisa Cook",
-      "EU\u2019s Kallas headed to Israel for talks with new gov\u2019t on potential reset",
-      "Belkin\u2019s Power Bank Turns a Charging Cable Into a Handle You Can Remove"
+      "Why has Australia sold half of its gold reserves?",
+      "Over 100K Halo Lipstick Power Banks Recalled After Reports of Fire and Overheating",
+      "Man found guilty of murdering friend whose body was found in freezer",
+      "Meet the leaders of every G20 member. Only 4 are women.",
+      "The Euro Has a New Look. Here\u2019s the Design Behind Europe\u2019s Next Banknotes",
+      "EU\u2019s Kallas headed to Israel for talks with new gov\u2019t on potential reset"
     ],
     "central_bank_headlines": [
-      "Can you guess how oil, gold and the dollar moved in 2026?",
       "Dollar edges higher as traders await slew of key central bank decisions",
-      "Worst December in 13 years? Three things to know in Bitcoin this week",
-      "Dollar firms as traders await slew of key central bank decisions",
-      "Dollar firms as traders await slew of key central bank decisions",
-      "Silver leads bullion slide as Fed outlook weighs",
-      "Asia stocks bounce, eyes on central banks and Nvidia",
-      "Bank of England set to raise rates again"
+      "Dollar holds ground as traders brace for more rate rises",
+      "Dollar scales fresh highs on Fed rate hike bets; Swedish crown slides",
+      "Gold slips on Fed rate-hike bets",
+      "AI listings could suck oxygen from crypto for 6 months: Bybit CEO",
+      "Dollar holds ground as traders brace for more rate rises",
+      "Bitcoin Dips to $44K as Strong Dollar and Central Bank Week Weigh on Crypto",
+      "Dollar at one-year high; pressure ahead from central bank rate moves"
     ],
-    "as_of": "2026-12-16 07:37 UTC"
+    "as_of": "2026-12-17 15:30 UTC"
   },
-  "generated_at": "2026-12-16T07:37:23.294674"
+  "generated_at": "2026-12-17T15:31:02.074255"
 }
