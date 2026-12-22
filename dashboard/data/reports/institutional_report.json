@@ -1,263 +1,147 @@
 {
   "institutional_buys": [
     {
-      "ticker": "NVDA",
-      "company_name": "NVIDIA Corp",
-      "signal": "Large call buying in the 2026-12-21 expiry across the $141\u2013$148 strikes, with volume at 3.9x\u201314.8x open interest. Tiger Global (13.6% of portfolio) and ARK Invest (3.4%) also hold NVDA.",
-      "institution": "Unidentified options flow; Tiger Global; ARK Invest",
+      "ticker": "COIN",
+      "company_name": "Coinbase Global Inc",
+      "signal": "35 covering analysts with 12 Strong Buy and 21 Buy ratings; price target $172.36 implies +81.5% upside from $94.97",
+      "institution": "Sell-side analyst consensus (no named institution in data)",
       "signal_type": "analyst_upgrade",
-      "value_or_detail": "Analyst consensus: 58 analysts, 21 Strong Buy, 37 Buy, 11 Hold, 1 Sell; PT $231.21 vs $143.89 price (+60.7%). Top options: $142C vol 86,523 vs OI 5,860 (14.8x).",
-      "recency": "today",
+      "value_or_detail": "Consensus rating: 12 Strong Buy / 21 Buy / 12 Hold / 2 Sell; target $172.36 vs price $94.97",
+      "recency": "this_month",
       "direction": "LONG",
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
         "sources": [
           "analyst_consensus",
-          "unusual_options"
+          "13F_holding"
         ],
         "conflicts": [
-          "Pre-computed block flags analyst bullish vs insider bearish. The transaction table contains no NVDA insider rows, so this conflict is unverified."
+          "Pre-computed block rates COIN as 2-source medium, but the provided raw data shows only analyst consensus for COIN. No 13F or insider record for COIN was found in the supplied data, so the second source could not be verified from the raw data."
         ]
       },
-      "reasoning": "Options positioning and analyst consensus agree, which gives MEDIUM confidence. The options flow is the freshest signal and points to new money entering rather than hedge rolls. The 13F holdings are quarterly and lag up to 45 days, so they add context but do not raise confidence. The insider conflict cannot be checked against the provided transactions and should be resolved before sizing."
+      "reasoning": "Analyst consensus is strongly bullish, with 33 of 35 analysts at Buy or better and the largest implied upside in the set. Medium confidence per the pre-computed block, but the second corroborating source is not visible in the raw data, so treat this as a candidate to verify rather than a confirmed signal."
     },
     {
-      "ticker": "GOOGL",
-      "company_name": "Alphabet Inc",
-      "signal": "Call buying in the 2026-12-21 expiry at $295, $297.5 and $300 strikes, with ratios of 21.1x\u201359.1x. Held by Berkshire Hathaway (7.5%), Tiger Global (5.7%) and Appaloosa (8.1%, stale 2016 filing).",
-      "institution": "Unidentified options flow; Berkshire Hathaway; Tiger Global",
+      "ticker": "BA",
+      "company_name": "Boeing Co",
+      "signal": "28 analysts with 13 Strong Buy and 22 Buy ratings; target $230.11 implies +43.1% upside from $160.78",
+      "institution": "Sell-side analyst consensus (no named institution in data)",
       "signal_type": "analyst_upgrade",
-      "value_or_detail": "Analyst consensus: 55 analysts, 20 Strong Buy, 39 Buy, 9 Hold, 0 Sell; PT $391.43 vs $295.67 (+32.4%). Top option: $297.5C vol 14,469 vs OI 245 (59.1x).",
-      "recency": "today",
+      "value_or_detail": "Consensus rating: 13 Strong Buy / 22 Buy / 3 Hold / 0 Sell; target $230.11 vs price $160.78",
+      "recency": "this_month",
       "direction": "LONG",
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
         "sources": [
           "analyst_consensus",
-          "unusual_options",
-          "13F_holding"
+          "insider_buying"
         ],
         "conflicts": [
-          "Pre-computed block flags analyst bullish vs insider bearish. No GOOGL insider rows appear in the transaction table."
+          "Pre-computed block lists BA as 2-source medium. The raw data shows no BA insider transaction, so the second source could not be verified from the supplied data."
         ]
       },
-      "reasoning": "Analyst consensus and options flow agree, giving MEDIUM confidence. The 13F holdings from Berkshire and Tiger are quarterly and add context only. The Appaloosa filing is dated 2016 and is stale, so it should be ignored. The insider conflict is unverified."
+      "reasoning": "Analyst conviction is high, with 35 of 38 ratings at Buy or Strong Buy and no Sell ratings. Confidence is medium per the pre-computed block, but insider corroboration is not visible in the raw data."
     },
     {
-      "ticker": "AMZN",
-      "company_name": "Amazon.com Inc",
-      "signal": "Call buying in the 2026-12-21 expiry at the $270 strike, with volume of 18,949 against open interest of 1,008 (18.8x). Held by Pershing Square (17.4%) and Tiger Global (11.5%).",
-      "institution": "Unidentified options flow; Pershing Square; Tiger Global",
+      "ticker": "GS",
+      "company_name": "Goldman Sachs Group Inc",
+      "signal": "21 analysts with 6 Strong Buy and 12 Buy ratings; target $1,010.52 implies +24.4% upside from $812.28",
+      "institution": "Sell-side analyst consensus (no named institution in data)",
       "signal_type": "analyst_upgrade",
-      "value_or_detail": "Analyst consensus: 61 analysts, 19 Strong Buy, 47 Buy, 4 Hold, 0 Sell; PT $327.20 vs $267.94 (+22.1%).",
-      "recency": "today",
+      "value_or_detail": "Consensus rating: 6 Strong Buy / 12 Buy / 14 Hold / 0 Sell; target $1,010.52 vs price $812.28",
+      "recency": "this_month",
       "direction": "LONG",
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
         "sources": [
           "analyst_consensus",
-          "unusual_options",
           "13F_holding"
         ],
         "conflicts": [
-          "Pre-computed block flags analyst bullish vs insider bearish. No AMZN insider rows appear in the transaction table."
+          "Pre-computed block lists GS as 2-source medium, but no GS 13F position appears in the supplied holder data. The second source could not be verified from the raw data."
         ]
       },
-      "reasoning": "Analyst consensus and options flow agree, giving MEDIUM confidence. The 13F holdings from Pershing Square and Tiger Global are quarterly and lag by up to 45 days. Pershing's filing is dated 2026-05-15, which is older than the 45-day window. The insider conflict is unverified."
+      "reasoning": "Analyst consensus is moderately bullish, with 18 of 21 analysts at Buy or better and no Sell ratings. Confidence is medium per the pre-computed block, but a large Hold cluster (14) limits conviction and the corroborating source is not visible in the raw data."
     },
     {
-      "ticker": "AAPL",
-      "company_name": "Apple Inc",
-      "signal": "Large call buying in the 2026-12-21 expiry at $340, $342.5 and $345 strikes, with ratios of 6.6x\u201373.5x. Berkshire Hathaway holds two AAPL positions (8.8% and 6.7% of portfolio).",
-      "institution": "Unidentified options flow; Berkshire Hathaway",
-      "signal_type": "13F",
-      "value_or_detail": "Options: $342.5C vol 60,996 vs OI 830 (73.5x); $345C vol 30,244 vs OI 4,298 (7.0x). Berkshire 13F filed 2026-11-16.",
-      "recency": "today",
+      "ticker": "MS",
+      "company_name": "Morgan Stanley",
+      "signal": "22 analysts with 8 Strong Buy and 13 Buy ratings; target $208.91 implies +24.6% upside from $167.69",
+      "institution": "Sell-side analyst consensus (no named institution in data)",
+      "signal_type": "analyst_upgrade",
+      "value_or_detail": "Consensus rating: 8 Strong Buy / 13 Buy / 12 Hold / 0 Sell; target $208.91 vs price $167.69",
+      "recency": "this_month",
       "direction": "LONG",
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
         "sources": [
-          "unusual_options",
+          "analyst_consensus",
           "13F_holding"
         ],
         "conflicts": [
-          "No analyst or insider data is provided for AAPL, so corroboration is limited to two sources."
+          "Pre-computed block lists MS as 2-source medium, but no MS 13F position appears in the supplied holder data. The second source could not be verified from the raw data."
         ]
       },
-      "reasoning": "Unusual call activity and a Berkshire holding give two sources, which is MEDIUM confidence. The 73.5x ratio on the $342.5 strike is extreme and suggests fresh positioning. Without analyst data, the signal is less robust than NVDA or GOOGL."
+      "reasoning": "Analyst consensus is bullish, with 21 of 33 ratings at Buy or better and no Sell ratings. Confidence is medium per the pre-computed block, but the corroborating source is not visible in the raw data."
+    },
+    {
+      "ticker": "C",
+      "company_name": "Citigroup Inc",
+      "signal": "24 analysts with 7 Strong Buy and 18 Buy ratings; target $147.60 implies +33.9% upside from $110.23",
+      "institution": "Sell-side analyst consensus (no named institution in data)",
+      "signal_type": "analyst_upgrade",
+      "value_or_detail": "Consensus rating: 7 Strong Buy / 18 Buy / 5 Hold / 0 Sell; target $147.60 vs price $110.23",
+      "recency": "this_month",
+      "direction": "LONG",
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "insider_buying"
+        ],
+        "conflicts": [
+          "Pre-computed block lists C as 2-source medium. No C insider transaction appears in the raw data, so the second source could not be verified from the supplied data."
+        ]
+      },
+      "reasoning": "Analyst consensus is strongly bullish, with 25 of 30 ratings at Buy or better and no Sell ratings. Confidence is medium per the pre-computed block, and the raw data does not show the corroborating source."
     }
   ],
   "analyst_upgrades": [
     {
-      "ticker": "NVDA",
-      "company_name": "NVIDIA Corp",
-      "analyst_count": 58,
+      "ticker": "COIN",
+      "company_name": "Coinbase Global Inc",
+      "analyst_count": 35,
       "consensus": "buy",
-      "price_target": 231.21,
-      "current_price": 143.89,
-      "implied_upside_pct": 60.7,
-      "strong_buy_count": 21,
-      "buy_count": 37,
-      "hold_count": 11,
-      "sell_count": 1,
+      "price_target": 172.36,
+      "current_price": 94.97,
+      "implied_upside_pct": 81.5,
+      "strong_buy_count": 12,
+      "buy_count": 21,
+      "hold_count": 12,
+      "sell_count": 2,
       "signal": "strong conviction buy",
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
         "corroborated_by": [
-          "unusual call options flow (ratios 3.9x\u201314.8x)",
-          "Tiger Global and ARK 13F holdings (quarterly, lagged)"
+          "Pre-computed block (2-source medium); second source not visible in raw data"
         ]
       },
-      "reasoning": "A 60.7% implied upside with 58 analysts and only 1 Sell gives a strong analyst view. Options flow corroborates it, giving MEDIUM confidence. The count columns do not reconcile to the analyst total (21+37+11+1=70 vs 58), so the distribution should be verified before relying on it. The pre-computed insider conflict is unverified."
-    },
-    {
-      "ticker": "GOOGL",
-      "company_name": "Alphabet Inc",
-      "analyst_count": 55,
-      "consensus": "buy",
-      "price_target": 391.43,
-      "current_price": 295.67,
-      "implied_upside_pct": 32.4,
-      "strong_buy_count": 20,
-      "buy_count": 39,
-      "hold_count": 9,
-      "sell_count": 0,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "corroborated_by": [
-          "unusual call options flow (ratios 21.1x\u201359.1x)",
-          "Berkshire and Tiger 13F holdings"
-        ]
-      },
-      "reasoning": "A 32.4% upside with no Sell ratings is a solid analyst view. Options flow corroborates it, giving MEDIUM confidence. The pre-computed insider conflict is unverified. The count columns do not reconcile to the total (20+39+9=68 vs 55)."
-    },
-    {
-      "ticker": "AMZN",
-      "company_name": "Amazon.com Inc",
-      "analyst_count": 61,
-      "consensus": "buy",
-      "price_target": 327.2,
-      "current_price": 267.94,
-      "implied_upside_pct": 22.1,
-      "strong_buy_count": 19,
-      "buy_count": 47,
-      "hold_count": 4,
-      "sell_count": 0,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "corroborated_by": [
-          "unusual call options flow (ratio 18.8x at $270 strike)",
-          "Pershing Square and Tiger Global 13F holdings"
-        ]
-      },
-      "reasoning": "A 22.1% upside with 61 analysts and no Sell ratings is a broad consensus. Options flow corroborates it, giving MEDIUM confidence. The count columns do not reconcile to the total (19+47+4=70 vs 61)."
-    },
-    {
-      "ticker": "COIN",
-      "company_name": "Coinbase Global",
-      "analyst_count": 35,
-      "consensus": "buy",
-      "price_target": 173.36,
-      "current_price": 96.42,
-      "implied_upside_pct": 79.8,
-      "strong_buy_count": 12,
-      "buy_count": 21,
-      "hold_count": 12,
-      "sell_count": 2,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "corroborated_by": [
-          "Pre-computed medium-confidence cross-reference (analyst plus one other source)",
-          "ARK Invest 13F holds Circle Internet Group (3.2%), a related crypto name"
-        ]
-      },
-      "reasoning": "The largest implied upside in the set (79.8%) carries MEDIUM confidence per the pre-computed block. The ARK holding is in a related but different name, so it is only partial corroboration. The count columns do not reconcile to the total (12+21+12+2=47 vs 35), which should be checked before sizing."
-    },
-    {
-      "ticker": "C",
-      "company_name": "Citigroup",
-      "analyst_count": 24,
-      "consensus": "buy",
-      "price_target": 148.02,
-      "current_price": 110.06,
-      "implied_upside_pct": 34.5,
-      "strong_buy_count": 7,
-      "buy_count": 18,
-      "hold_count": 5,
-      "sell_count": 0,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "corroborated_by": [
-          "Pre-computed medium-confidence cross-reference"
-        ]
-      },
-      "reasoning": "A 34.5% upside with no Sell ratings gives a strong analyst view. The pre-computed block rates it MEDIUM, but the specific second source is not itemised in the data. No 13F holding for C appears in the provided filings."
-    },
-    {
-      "ticker": "GS",
-      "company_name": "Goldman Sachs",
-      "analyst_count": 21,
-      "consensus": "hold",
-      "price_target": 1010.52,
-      "current_price": 819.76,
-      "implied_upside_pct": 23.3,
-      "strong_buy_count": 6,
-      "buy_count": 12,
-      "hold_count": 14,
-      "sell_count": 0,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "corroborated_by": [
-          "Pre-computed medium-confidence cross-reference"
-        ]
-      },
-      "reasoning": "A 23.3% upside is offset by 14 Holds against 18 Buy-or-better ratings, so the consensus is more mixed than the upside suggests. The pre-computed block rates it MEDIUM. The consensus label of hold and the signal of moderate buy are in tension, which lowers conviction."
-    },
-    {
-      "ticker": "MS",
-      "company_name": "Morgan Stanley",
-      "analyst_count": 22,
-      "consensus": "buy",
-      "price_target": 208.91,
-      "current_price": 168.42,
-      "implied_upside_pct": 24.0,
-      "strong_buy_count": 8,
-      "buy_count": 13,
-      "hold_count": 12,
-      "sell_count": 0,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "corroborated_by": [
-          "Pre-computed medium-confidence cross-reference"
-        ]
-      },
-      "reasoning": "A 24.0% upside and no Sell ratings give a solid analyst base. The pre-computed block rates it MEDIUM. The count columns do not reconcile to the total (8+13+12=33 vs 22), so the distribution should be verified."
+      "reasoning": "With 33 of 35 analysts at Buy or better and +81.5% implied upside, this is the strongest analyst signal in the set. Confidence is medium per the pre-computed block, not high, because the corroborating source is not visible in the raw data."
     },
     {
       "ticker": "BA",
-      "company_name": "Boeing",
+      "company_name": "Boeing Co",
       "analyst_count": 28,
-      "consensus": "strong_buy",
+      "consensus": "buy",
       "price_target": 230.11,
-      "current_price": 158.92,
-      "implied_upside_pct": 44.8,
+      "current_price": 160.78,
+      "implied_upside_pct": 43.1,
       "strong_buy_count": 13,
       "buy_count": 22,
       "hold_count": 3,
@@ -267,114 +151,99 @@
         "level": "medium",
         "sources_count": 2,
         "corroborated_by": [
-          "Pre-computed medium-confidence cross-reference"
+          "Pre-computed block (2-source medium); second source not visible in raw data"
         ]
       },
-      "reasoning": "A 44.8% upside with only 3 Holds and no Sells is a strong analyst view. The pre-computed block rates it MEDIUM. The count columns do not reconcile to the total (13+22+3=38 vs 28)."
+      "reasoning": "Zero Sell ratings and 35 of 38 ratings at Buy or better support a strong conviction view. Confidence is medium per the pre-computed block, and the corroborating source is not visible in the raw data."
     },
     {
-      "ticker": "MSFT",
-      "company_name": "Microsoft Corp",
-      "analyst_count": 54,
+      "ticker": "GS",
+      "company_name": "Goldman Sachs Group Inc",
+      "analyst_count": 21,
       "consensus": "buy",
-      "price_target": 634.14,
-      "current_price": 465.11,
-      "implied_upside_pct": 36.3,
-      "strong_buy_count": 22,
-      "buy_count": 40,
-      "hold_count": 2,
-      "sell_count": 0,
-      "signal": "strong conviction buy",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "corroborated_by": [
-          "Pershing Square and Tiger Global 13F holdings only (quarterly, lagged); no options or insider corroboration"
-        ]
-      },
-      "reasoning": "A 36.3% upside with 54 analysts, 2 Holds and no Sells is strong, but there is no independent corroboration beyond quarterly 13F holdings. Confidence is LOW for the signal and is not eligible for top institutional signals. The count columns do not reconcile to the total (22+40+2=64 vs 54)."
-    },
-    {
-      "ticker": "CRM",
-      "company_name": "Salesforce",
-      "analyst_count": 54,
-      "consensus": "buy",
-      "price_target": 244.93,
-      "current_price": 157.18,
-      "implied_upside_pct": 55.8,
-      "strong_buy_count": 15,
-      "buy_count": 26,
+      "price_target": 1010.52,
+      "current_price": 812.28,
+      "implied_upside_pct": 24.4,
+      "strong_buy_count": 6,
+      "buy_count": 12,
       "hold_count": 14,
       "sell_count": 0,
       "signal": "moderate buy",
       "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "corroborated_by": []
-      },
-      "reasoning": "A 55.8% upside is large, but the signal rests on a single analyst source. The pre-computed block flags an analyst-versus-insider conflict, which reduces confidence to LOW. No corroboration is available in the data."
-    },
-    {
-      "ticker": "AVGO",
-      "company_name": "Broadcom Inc",
-      "analyst_count": 47,
-      "consensus": "buy",
-      "price_target": 502.07,
-      "current_price": 393.0,
-      "implied_upside_pct": 27.8,
-      "strong_buy_count": 17,
-      "buy_count": 36,
-      "hold_count": 4,
-      "sell_count": 0,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "corroborated_by": []
-      },
-      "reasoning": "A 27.8% upside is a broad analyst view, but the insider sale data is large and conflicts with it. The sale values look implausible, which makes the conflict hard to assess, so confidence is LOW."
-    },
-    {
-      "ticker": "AMD",
-      "company_name": "Advanced Micro Devices",
-      "analyst_count": 49,
-      "consensus": "buy",
-      "price_target": 643.13,
-      "current_price": 503.1,
-      "implied_upside_pct": 27.8,
-      "strong_buy_count": 17,
-      "buy_count": 34,
-      "hold_count": 8,
-      "sell_count": 0,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "corroborated_by": []
-      },
-      "reasoning": "A 27.8% upside with no Sells is a solid analyst view. The pre-computed block flags an analyst-versus-insider conflict and there is no other corroboration, so confidence is LOW."
-    },
-    {
-      "ticker": "BAC",
-      "company_name": "Bank of America",
-      "analyst_count": 23,
-      "consensus": "buy",
-      "price_target": 61.41,
-      "current_price": 46.72,
-      "implied_upside_pct": 31.4,
-      "strong_buy_count": 7,
-      "buy_count": 17,
-      "hold_count": 6,
-      "sell_count": 0,
-      "signal": "moderate buy",
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
+        "level": "medium",
+        "sources_count": 2,
         "corroborated_by": [
-          "Berkshire Hathaway 13F holds Bank of America at 5.0% of portfolio (quarterly, lagged)"
+          "Pre-computed block (2-source medium); second source not visible in raw data"
         ]
       },
-      "reasoning": "A 31.4% upside with no Sells is a solid analyst view. The Berkshire 13F position is a quarterly holding and adds only partial corroboration. The pre-computed block does not rate BAC at medium, so confidence is LOW."
+      "reasoning": "A large Hold cluster (14 of 21) tempers conviction despite 18 of 21 ratings at Buy or better and +24.4% implied upside. Confidence is medium per the pre-computed block."
+    },
+    {
+      "ticker": "MS",
+      "company_name": "Morgan Stanley",
+      "analyst_count": 22,
+      "consensus": "buy",
+      "price_target": 208.91,
+      "current_price": 167.69,
+      "implied_upside_pct": 24.6,
+      "strong_buy_count": 8,
+      "buy_count": 13,
+      "hold_count": 12,
+      "sell_count": 0,
+      "signal": "moderate buy",
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "corroborated_by": [
+          "Pre-computed block (2-source medium); second source not visible in raw data"
+        ]
+      },
+      "reasoning": "21 of 33 ratings at Buy or better, with no Sell ratings and +24.6% upside, supports a moderate buy. Confidence is medium per the pre-computed block."
+    },
+    {
+      "ticker": "C",
+      "company_name": "Citigroup Inc",
+      "analyst_count": 24,
+      "consensus": "buy",
+      "price_target": 147.6,
+      "current_price": 110.23,
+      "implied_upside_pct": 33.9,
+      "strong_buy_count": 7,
+      "buy_count": 18,
+      "hold_count": 5,
+      "sell_count": 0,
+      "signal": "moderate buy",
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "corroborated_by": [
+          "Pre-computed block (2-source medium); second source not visible in raw data"
+        ]
+      },
+      "reasoning": "25 of 30 ratings at Buy or better with +33.9% upside supports a moderate-to-strong buy. Confidence is medium per the pre-computed block."
+    },
+    {
+      "ticker": "NVDA",
+      "company_name": "NVIDIA Corp",
+      "analyst_count": 58,
+      "consensus": "buy",
+      "price_target": 231.21,
+      "current_price": 135.72,
+      "implied_upside_pct": 70.4,
+      "strong_buy_count": 21,
+      "buy_count": 37,
+      "hold_count": 11,
+      "sell_count": 1,
+      "signal": "moderate buy",
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 2,
+        "corroborated_by": [
+          "13F holdings (Tiger Global 13.6%, ARK 3.4%)",
+          "Unusual options flow (two-sided, see conflicts)"
+        ]
+      },
+      "reasoning": "Analyst consensus is strongly bullish (58 analysts, 58 of 58 at Buy or Hold-or-better except 1 Sell), but the pre-computed block flags a conflict. Put volume at strikes 128\u2013136 is heavy alongside call volume, so the options flow is two-sided and does not confirm direction. Confidence is low, not medium, and NVDA is excluded from top_institutional_signals."
     }
   ],
   "insider_buys": [
@@ -382,53 +251,32 @@
       "ticker": "AVGO",
       "insider_name": "SAMUELI HENRY",
       "transaction_type": "SELL",
-      "value_usd": 247998000000,
+      "value_usd": 248500000000,
       "date": "2026-12-14",
-      "days_ago": 7,
+      "days_ago": 8,
       "signal_confidence": {
         "level": "low",
         "corroborated_by": [
-          "analyst_consensus (47 analysts, 17 Strong Buy, 36 Buy, 4 Hold, 0 Sell; PT $502.07)"
+          "analyst_consensus (AVGO: 47 analysts, 17 Strong Buy, 36 Buy, 4 Hold, 0 Sell; target $502.07 vs $381.50)"
         ]
       },
-      "interpretation": "This is an aggregate of 20 SELL transactions dated 2026-12-14, totalling roughly $248B. The figure is implausibly large relative to a company of this size and is very likely a data-scaling error, so it should not be used for sizing. Insider sales are not necessarily bearish and may reflect diversification or a pre-planned sale. Confidence is LOW because the data quality is uncertain and the analyst view conflicts with the sale signal. No insider BUY transactions appear in the last 30 days for any ticker in the dataset."
+      "interpretation": "Twenty SELL transactions by the same insider on 2026-12-14 are reported, aggregating to roughly $248.5B (about $10.8B\u2013$12.9B per line). This total is implausible for a single insider in one day and is likely a data error, so the value should not be relied on. Even if the direction is real, large insider sales are not necessarily bearish, and analyst consensus is strongly bullish. The conflict and data-integrity problem keep confidence low."
     }
   ],
   "activist_signals": [],
   "unusual_options_signals": [
     {
-      "ticker": "AAPL",
-      "direction": "bullish (calls)",
-      "max_vol_oi_ratio": 73.5,
-      "interpretation": "Extremely fresh call positioning on the $342.5 strike, with volume of 60,996 against open interest of only 830, suggests institutions are buying upside exposure ahead of the 2026-12-21 expiry."
-    },
-    {
-      "ticker": "GOOGL",
-      "direction": "bullish (calls)",
-      "max_vol_oi_ratio": 59.1,
-      "interpretation": "Call volume concentrated at the $297.5 and $300 strikes, with ratios of 27x\u201359x, implies institutions expect upside above the current $295.67 price before the 2026-12-21 expiry."
-    },
-    {
       "ticker": "NVDA",
       "direction": "bullish (calls)",
-      "max_vol_oi_ratio": 14.8,
-      "interpretation": "Heavy call volume across the $141\u2013$148 strikes, with over 500,000 contracts combined, indicates a broad institutional bet on upside into the 2026-12-21 expiry."
-    },
-    {
-      "ticker": "AMZN",
-      "direction": "bullish (calls)",
-      "max_vol_oi_ratio": 18.8,
-      "interpretation": "Call buying at the $270 strike, with volume of 18,949 against open interest of 1,008, suggests fresh bullish positioning slightly above the current $267.94 price."
+      "max_vol_oi_ratio": 27.3,
+      "interpretation": "Heavy volume across both calls and puts at strikes $128\u2013$139 on the 2026-12-23 expiry, which is one day out, suggests two-sided or hedged positioning rather than a clean directional bet. The calls at $136\u2013$139 with volume far above open interest (ratios 12\u201327x) are fresh money, but the matching put volume (ratios 2\u201317x) indicates institutions are also hedging or running volatility structures around the $135.72 spot price."
     }
   ],
   "top_institutional_signals": [
-    "NVDA",
-    "GOOGL",
-    "AMZN",
-    "AAPL",
     "COIN",
     "BA",
     "GS",
+    "MS",
     "C"
   ],
   "fund_theses": [
@@ -439,8 +287,34 @@
         "ARK Invest"
       ],
       "inferred_thesis": "growth",
-      "thesis_reasoning": "Tiger Global and ARK are both growth-oriented managers. Their NVDA positions and the broad analyst upside of 60.7% are consistent with a thesis based on AI-driven earnings growth.",
-      "conviction": "medium"
+      "thesis_reasoning": "Tiger Global (13.6% of portfolio) and ARK (3.4%) both hold NVDA, consistent with long-duration AI and semiconductor growth expectations. The two-sided options flow and the pre-computed bearish insider conflict lower conviction."
+    },
+    {
+      "ticker": "AMZN",
+      "funds": [
+        "Pershing Square",
+        "Tiger Global"
+      ],
+      "inferred_thesis": "growth",
+      "thesis_reasoning": "Tiger Global (11.5%) is a growth-oriented holder. Pershing Square's AMZN position (17.4%) comes from a 13F filed 2026-05-15, which is about seven months old, so its current thesis is uncertain. No 13D was found, so the position is not treated as activist."
+    },
+    {
+      "ticker": "META",
+      "funds": [
+        "Pershing Square",
+        "Tiger Global"
+      ],
+      "inferred_thesis": "growth",
+      "thesis_reasoning": "Both funds hold META at 8\u201311% of portfolio, suggesting a growth or platform-scale thesis. Pershing's data is stale (filed 2026-05-15), so the position may have changed."
+    },
+    {
+      "ticker": "MSFT",
+      "funds": [
+        "Pershing Square",
+        "Tiger Global"
+      ],
+      "inferred_thesis": "growth",
+      "thesis_reasoning": "Pershing (15.3%) and Tiger (5.8%) both hold MSFT, consistent with a quality-compounder growth thesis. Pershing's position predates the current quarter and may be out of date."
     },
     {
       "ticker": "GOOGL",
@@ -450,43 +324,12 @@
         "Appaloosa Management"
       ],
       "inferred_thesis": "value",
-      "thesis_reasoning": "Berkshire is a value investor and its GOOGL position is consistent with a valuation-driven view. Tiger's position is growth-oriented, and the Appaloosa holding is stale (2016 filing), so its weight in the thesis is low.",
-      "conviction": "medium"
-    },
-    {
-      "ticker": "AMZN",
-      "funds": [
-        "Pershing Square",
-        "Tiger Global"
-      ],
-      "inferred_thesis": "growth",
-      "thesis_reasoning": "Pershing Square is typically activist but has no 13D in the data, so an activist thesis is not supported here. Tiger Global is a growth investor, and both are holding a company with strong analyst upside.",
-      "conviction": "medium"
-    },
-    {
-      "ticker": "MSFT",
-      "funds": [
-        "Pershing Square",
-        "Tiger Global"
-      ],
-      "inferred_thesis": "growth",
-      "thesis_reasoning": "Both funds hold MSFT as a large position, and the analyst upside of 36.3% is consistent with a growth or quality thesis. The 13F data is quarterly and lagged, so conviction is limited.",
-      "conviction": "low"
-    },
-    {
-      "ticker": "META",
-      "funds": [
-        "Pershing Square",
-        "Tiger Global"
-      ],
-      "inferred_thesis": "growth",
-      "thesis_reasoning": "Two funds hold META at 11.1% and 8.1% of portfolio respectively. Without an analyst upside figure for META in the data, the thesis is inferred from the holding sizes alone.",
-      "conviction": "low"
+      "thesis_reasoning": "Berkshire (7.5%) is the value-oriented holder, and Tiger's growth position (5.7%) is consistent with a shared quality thesis. The Appaloosa GOOGL position comes from a 2016 filing and is not current, so it is excluded from the current thesis."
     }
   ],
   "convergence_signals": [],
-  "institutional_summary": "No 13D or 13G activist filings were found in the last 10 days, so the highest-recency signal in this dataset is unusual call options flow. Large call buying on NVDA, GOOGL, AMZN and AAPL with volume-to-open-interest ratios of 4x\u201374x is fresh positioning and is corroborated by analyst consensus for three of these names, which gives MEDIUM confidence. No ticker reaches HIGH confidence, and single-source 13F holdings are treated as LOW confidence. The 13F filings are quarterly and partly stale (Appaloosa 2016, Greenlight 2024, Pershing 2026-05), and the reported position values look scaled incorrectly, so the 13F data is used for context only. No convergence signals are supported, because the data does not show two or more funds initiating or increasing the same position within 45 days. The data also has integrity issues: analyst count columns do not reconcile to totals, and the AVGO insider sale values are implausibly large, so these figures should be verified before any sizing decision.",
-  "confidence": 45,
+  "institutional_summary": "No 13D or 13G activist filings appeared in the last 10 days, so there are no high-recency activist signals. The only unusual options activity is in NVDA on a one-day-to-expiry 2026-12-23 chain, where call and put volume are both heavy, which suggests hedged rather than clean directional positioning. Analyst consensus is the strongest corroborated input, with COIN, BA, GS, MS and C each at medium confidence under the pre-computed block (the raw data shows only one clearly verifiable source for most of them). Several 13F filings are stale or show implausible values, including the Appaloosa filing from 2016, the Greenlight filing from 2024, and Berkshire and Tiger holdings whose dollar figures appear to be scaling errors, so 13F-based convergence cannot be confirmed and no convergence signals are reported. The AVGO insider-sell total is implausibly large and is likely a data error, and it conflicts with strongly bullish analyst consensus, so it is rated low confidence.",
+  "confidence": 42,
   "raw_data": {
     "fund_holdings": {
       "Berkshire Hathaway": [
@@ -1504,12 +1347,12 @@
     "analyst_data": [
       {
         "ticker": "AAPL",
-        "current_price": 340.73,
+        "current_price": 343.19,
         "analyst_count": 38,
         "target_mean": 350.33,
         "target_high": 425.0,
         "target_low": 250.0,
-        "implied_upside_pct": 2.8,
+        "implied_upside_pct": 2.1,
         "recommendation_key": "buy",
         "strong_buy": 12,
         "buy": 21,
@@ -1520,12 +1363,12 @@
       },
       {
         "ticker": "MSFT",
-        "current_price": 465.105,
+        "current_price": 460.875,
         "analyst_count": 54,
         "target_mean": 634.14,
         "target_high": 870.0,
         "target_low": 440.0,
-        "implied_upside_pct": 36.3,
+        "implied_upside_pct": 37.6,
         "recommendation_key": "strong_buy",
         "strong_buy": 22,
         "buy": 40,
@@ -1536,12 +1379,12 @@
       },
       {
         "ticker": "NVDA",
-        "current_price": 143.89,
+        "current_price": 135.72,
         "analyst_count": 58,
         "target_mean": 231.21,
         "target_high": 350.0,
         "target_low": 135.0,
-        "implied_upside_pct": 60.7,
+        "implied_upside_pct": 70.4,
         "recommendation_key": "buy",
         "strong_buy": 21,
         "buy": 37,
@@ -1552,12 +1395,12 @@
       },
       {
         "ticker": "GOOGL",
-        "current_price": 295.67,
-        "analyst_count": 55,
-        "target_mean": 391.43,
+        "current_price": 289.345,
+        "analyst_count": 56,
+        "target_mean": 391.76,
         "target_high": 500.0,
         "target_low": 300.0,
-        "implied_upside_pct": 32.4,
+        "implied_upside_pct": 35.4,
         "recommendation_key": "strong_buy",
         "strong_buy": 20,
         "buy": 39,
@@ -1568,12 +1411,12 @@
       },
       {
         "ticker": "AMZN",
-        "current_price": 267.94,
+        "current_price": 271.31,
         "analyst_count": 61,
         "target_mean": 327.2,
         "target_high": 405.0,
         "target_low": 230.0,
-        "implied_upside_pct": 22.1,
+        "implied_upside_pct": 20.6,
         "recommendation_key": "strong_buy",
         "strong_buy": 19,
         "buy": 47,
@@ -1584,7 +1427,7 @@
       },
       {
         "ticker": "META",
-        "current_price": 731.8225,
+        "current_price": 731.48,
         "analyst_count": 59,
         "target_mean": 841.31,
         "target_high": 1050.0,
@@ -1600,12 +1443,12 @@
       },
       {
         "ticker": "TSLA",
-        "current_price": 397.02,
+        "current_price": 389.42,
         "analyst_count": 43,
         "target_mean": 406.91,
         "target_high": 600.0,
         "target_low": 128.11,
-        "implied_upside_pct": 2.5,
+        "implied_upside_pct": 4.5,
         "recommendation_key": "buy",
         "strong_buy": 9,
         "buy": 21,
@@ -1616,12 +1459,12 @@
       },
       {
         "ticker": "JPM",
-        "current_price": 305.135,
+        "current_price": 306.71,
         "analyst_count": 24,
-        "target_mean": 371.83,
+        "target_mean": 369.96,
         "target_high": 425.0,
         "target_low": 312.0,
-        "implied_upside_pct": 21.9,
+        "implied_upside_pct": 20.6,
         "recommendation_key": "buy",
         "strong_buy": 3,
         "buy": 16,
@@ -1632,12 +1475,12 @@
       },
       {
         "ticker": "V",
-        "current_price": 430.73,
+        "current_price": 438.8,
         "analyst_count": 38,
         "target_mean": 460.55,
         "target_high": 500.0,
         "target_low": 358.0,
-        "implied_upside_pct": 6.9,
+        "implied_upside_pct": 5.0,
         "recommendation_key": "strong_buy",
         "strong_buy": 12,
         "buy": 32,
@@ -1648,12 +1491,12 @@
       },
       {
         "ticker": "UNH",
-        "current_price": 344.06,
+        "current_price": 347.055,
         "analyst_count": 26,
-        "target_mean": 465.46,
+        "target_mean": 464.69,
         "target_high": 531.0,
         "target_low": 354.03,
-        "implied_upside_pct": 35.3,
+        "implied_upside_pct": 33.9,
         "recommendation_key": "buy",
         "strong_buy": 8,
         "buy": 20,
@@ -1664,12 +1507,12 @@
       },
       {
         "ticker": "XOM",
-        "current_price": 155.31,
+        "current_price": 159.27,
         "analyst_count": 23,
         "target_mean": 183.57,
         "target_high": 213.0,
         "target_low": 162.0,
-        "implied_upside_pct": 18.2,
+        "implied_upside_pct": 15.3,
         "recommendation_key": "buy",
         "strong_buy": 5,
         "buy": 8,
@@ -1680,12 +1523,12 @@
       },
       {
         "ticker": "CVX",
-        "current_price": 202.61,
+        "current_price": 208.585,
         "analyst_count": 25,
         "target_mean": 241.52,
         "target_high": 272.0,
         "target_low": 202.0,
-        "implied_upside_pct": 19.2,
+        "implied_upside_pct": 15.8,
         "recommendation_key": "buy",
         "strong_buy": 8,
         "buy": 18,
@@ -1696,12 +1539,12 @@
       },
       {
         "ticker": "LLY",
-        "current_price": 1305.46,
+        "current_price": 1318.35,
         "analyst_count": 30,
-        "target_mean": 1528.23,
+        "target_mean": 1531.43,
         "target_high": 1795.0,
         "target_low": 960.0,
-        "implied_upside_pct": 17.1,
+        "implied_upside_pct": 16.2,
         "recommendation_key": "buy",
         "strong_buy": 11,
         "buy": 19,
@@ -1712,12 +1555,12 @@
       },
       {
         "ticker": "JNJ",
-        "current_price": 253.53,
+        "current_price": 255.24,
         "analyst_count": 22,
         "target_mean": 286.12,
         "target_high": 320.0,
         "target_low": 220.0,
-        "implied_upside_pct": 12.9,
+        "implied_upside_pct": 12.1,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 14,
@@ -1728,12 +1571,12 @@
       },
       {
         "ticker": "WMT",
-        "current_price": 119.94,
+        "current_price": 121.88,
         "analyst_count": 41,
         "target_mean": 136.8,
         "target_high": 155.0,
         "target_low": 81.0,
-        "implied_upside_pct": 14.1,
+        "implied_upside_pct": 12.2,
         "recommendation_key": "buy",
         "strong_buy": 13,
         "buy": 30,
@@ -1744,12 +1587,12 @@
       },
       {
         "ticker": "PG",
-        "current_price": 172.57,
+        "current_price": 174.175,
         "analyst_count": 23,
         "target_mean": 181.39,
         "target_high": 205.0,
         "target_low": 151.0,
-        "implied_upside_pct": 5.1,
+        "implied_upside_pct": 4.1,
         "recommendation_key": "buy",
         "strong_buy": 6,
         "buy": 15,
@@ -1760,12 +1603,12 @@
       },
       {
         "ticker": "HD",
-        "current_price": 327.9464,
+        "current_price": 327.48,
         "analyst_count": 32,
         "target_mean": 375.19,
         "target_high": 420.0,
         "target_low": 310.0,
-        "implied_upside_pct": 14.4,
+        "implied_upside_pct": 14.6,
         "recommendation_key": "buy",
         "strong_buy": 9,
         "buy": 20,
@@ -1776,12 +1619,12 @@
       },
       {
         "ticker": "BAC",
-        "current_price": 46.72,
+        "current_price": 46.65,
         "analyst_count": 23,
-        "target_mean": 61.41,
+        "target_mean": 61.2,
         "target_high": 71.0,
         "target_low": 54.0,
-        "implied_upside_pct": 31.4,
+        "implied_upside_pct": 31.2,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 17,
@@ -1792,12 +1635,12 @@
       },
       {
         "ticker": "MA",
-        "current_price": 658.145,
+        "current_price": 667.9,
         "analyst_count": 40,
         "target_mean": 734.78,
         "target_high": 800.0,
         "target_low": 570.0,
-        "implied_upside_pct": 11.6,
+        "implied_upside_pct": 10.0,
         "recommendation_key": "strong_buy",
         "strong_buy": 14,
         "buy": 35,
@@ -1808,12 +1651,12 @@
       },
       {
         "ticker": "AVGO",
-        "current_price": 393.0,
+        "current_price": 381.5,
         "analyst_count": 47,
         "target_mean": 502.07,
         "target_high": 690.0,
         "target_low": 350.0,
-        "implied_upside_pct": 27.8,
+        "implied_upside_pct": 31.6,
         "recommendation_key": "strong_buy",
         "strong_buy": 17,
         "buy": 36,
@@ -1824,12 +1667,12 @@
       },
       {
         "ticker": "COST",
-        "current_price": 1025.3,
+        "current_price": 1040.32,
         "analyst_count": 36,
         "target_mean": 1117.44,
         "target_high": 1315.0,
         "target_low": 770.0,
-        "implied_upside_pct": 9.0,
+        "implied_upside_pct": 7.4,
         "recommendation_key": "buy",
         "strong_buy": 13,
         "buy": 18,
@@ -1840,12 +1683,12 @@
       },
       {
         "ticker": "MRK",
-        "current_price": 135.92,
+        "current_price": 137.34,
         "analyst_count": 26,
         "target_mean": 161.6,
         "target_high": 186.0,
         "target_low": 105.0,
-        "implied_upside_pct": 18.9,
+        "implied_upside_pct": 17.7,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 16,
@@ -1856,12 +1699,12 @@
       },
       {
         "ticker": "ABBV",
-        "current_price": 286.04,
+        "current_price": 288.855,
         "analyst_count": 28,
         "target_mean": 318.64,
         "target_high": 350.0,
         "target_low": 237.0,
-        "implied_upside_pct": 11.4,
+        "implied_upside_pct": 10.3,
         "recommendation_key": "buy",
         "strong_buy": 10,
         "buy": 21,
@@ -1872,12 +1715,12 @@
       },
       {
         "ticker": "PEP",
-        "current_price": 136.86,
+        "current_price": 138.2,
         "analyst_count": 22,
         "target_mean": 141.55,
         "target_high": 165.0,
         "target_low": 106.0,
-        "implied_upside_pct": 3.4,
+        "implied_upside_pct": 2.4,
         "recommendation_key": "hold",
         "strong_buy": 2,
         "buy": 9,
@@ -1888,12 +1731,12 @@
       },
       {
         "ticker": "KO",
-        "current_price": 92.24,
+        "current_price": 92.975,
         "analyst_count": 25,
         "target_mean": 101.08,
         "target_high": 112.0,
         "target_low": 88.0,
-        "implied_upside_pct": 9.6,
+        "implied_upside_pct": 8.7,
         "recommendation_key": "buy",
         "strong_buy": 9,
         "buy": 20,
@@ -1904,12 +1747,12 @@
       },
       {
         "ticker": "TMO",
-        "current_price": 721.08,
-        "analyst_count": 27,
-        "target_mean": 763.82,
+        "current_price": 716.28,
+        "analyst_count": 28,
+        "target_mean": 766.01,
         "target_high": 850.0,
         "target_low": 590.0,
-        "implied_upside_pct": 5.9,
+        "implied_upside_pct": 6.9,
         "recommendation_key": "strong_buy",
         "strong_buy": 11,
         "buy": 16,
@@ -1920,12 +1763,12 @@
       },
       {
         "ticker": "ORCL",
-        "current_price": 122.045,
-        "analyst_count": 40,
-        "target_mean": 204.36,
+        "current_price": 118.18,
+        "analyst_count": 41,
+        "target_mean": 204.25,
         "target_high": 400.0,
         "target_low": 100.0,
-        "implied_upside_pct": 67.4,
+        "implied_upside_pct": 72.8,
         "recommendation_key": "strong_buy",
         "strong_buy": 15,
         "buy": 25,
@@ -1936,12 +1779,12 @@
       },
       {
         "ticker": "CRM",
-        "current_price": 157.18,
+        "current_price": 154.1,
         "analyst_count": 54,
         "target_mean": 244.93,
         "target_high": 475.0,
         "target_low": 145.0,
-        "implied_upside_pct": 55.8,
+        "implied_upside_pct": 58.9,
         "recommendation_key": "buy",
         "strong_buy": 15,
         "buy": 26,
@@ -1952,12 +1795,12 @@
       },
       {
         "ticker": "AMD",
-        "current_price": 503.1,
+        "current_price": 469.235,
         "analyst_count": 49,
         "target_mean": 643.13,
         "target_high": 1250.0,
         "target_low": 500.0,
-        "implied_upside_pct": 27.8,
+        "implied_upside_pct": 37.1,
         "recommendation_key": "strong_buy",
         "strong_buy": 17,
         "buy": 34,
@@ -1968,12 +1811,12 @@
       },
       {
         "ticker": "INTC",
-        "current_price": 57.3855,
+        "current_price": 55.6799,
         "analyst_count": 42,
         "target_mean": 86.81,
         "target_high": 160.0,
         "target_low": 50.0,
-        "implied_upside_pct": 51.3,
+        "implied_upside_pct": 55.9,
         "recommendation_key": "buy",
         "strong_buy": 4,
         "buy": 13,
@@ -1984,12 +1827,12 @@
       },
       {
         "ticker": "QCOM",
-        "current_price": 163.295,
+        "current_price": 159.235,
         "analyst_count": 28,
         "target_mean": 185.43,
         "target_high": 305.0,
         "target_low": 100.0,
-        "implied_upside_pct": 13.6,
+        "implied_upside_pct": 16.4,
         "recommendation_key": "hold",
         "strong_buy": 6,
         "buy": 12,
@@ -2000,12 +1843,12 @@
       },
       {
         "ticker": "PLTR",
-        "current_price": 205.7301,
+        "current_price": 205.05,
         "analyst_count": 32,
         "target_mean": 224.06,
         "target_high": 274.0,
         "target_low": 80.0,
-        "implied_upside_pct": 8.9,
+        "implied_upside_pct": 9.3,
         "recommendation_key": "buy",
         "strong_buy": 12,
         "buy": 20,
@@ -2016,12 +1859,12 @@
       },
       {
         "ticker": "COIN",
-        "current_price": 96.42,
+        "current_price": 94.97,
         "analyst_count": 35,
-        "target_mean": 173.36,
+        "target_mean": 172.36,
         "target_high": 280.0,
         "target_low": 85.0,
-        "implied_upside_pct": 79.8,
+        "implied_upside_pct": 81.5,
         "recommendation_key": "buy",
         "strong_buy": 12,
         "buy": 21,
@@ -2032,12 +1875,12 @@
       },
       {
         "ticker": "GS",
-        "current_price": 819.7564,
+        "current_price": 812.28,
         "analyst_count": 21,
         "target_mean": 1010.52,
         "target_high": 1250.0,
         "target_low": 730.0,
-        "implied_upside_pct": 23.3,
+        "implied_upside_pct": 24.4,
         "recommendation_key": "buy",
         "strong_buy": 6,
         "buy": 12,
@@ -2048,12 +1891,12 @@
       },
       {
         "ticker": "MS",
-        "current_price": 168.42,
+        "current_price": 167.685,
         "analyst_count": 22,
         "target_mean": 208.91,
         "target_high": 262.0,
         "target_low": 185.0,
-        "implied_upside_pct": 24.0,
+        "implied_upside_pct": 24.6,
         "recommendation_key": "buy",
         "strong_buy": 8,
         "buy": 13,
@@ -2064,12 +1907,12 @@
       },
       {
         "ticker": "C",
-        "current_price": 110.06,
+        "current_price": 110.235,
         "analyst_count": 24,
-        "target_mean": 148.02,
+        "target_mean": 147.6,
         "target_high": 170.0,
         "target_low": 127.0,
-        "implied_upside_pct": 34.5,
+        "implied_upside_pct": 33.9,
         "recommendation_key": "strong_buy",
         "strong_buy": 7,
         "buy": 18,
@@ -2080,12 +1923,12 @@
       },
       {
         "ticker": "WFC",
-        "current_price": 77.9,
+        "current_price": 78.45,
         "analyst_count": 26,
-        "target_mean": 97.15,
+        "target_mean": 96.96,
         "target_high": 108.0,
         "target_low": 79.0,
-        "implied_upside_pct": 24.7,
+        "implied_upside_pct": 23.6,
         "recommendation_key": "buy",
         "strong_buy": 6,
         "buy": 16,
@@ -2096,12 +1939,12 @@
       },
       {
         "ticker": "RTX",
-        "current_price": 204.89,
+        "current_price": 206.2001,
         "analyst_count": 24,
         "target_mean": 227.67,
         "target_high": 250.0,
         "target_low": 200.0,
-        "implied_upside_pct": 11.1,
+        "implied_upside_pct": 10.4,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 14,
@@ -2112,12 +1955,12 @@
       },
       {
         "ticker": "LMT",
-        "current_price": 607.395,
+        "current_price": 615.895,
         "analyst_count": 24,
         "target_mean": 660.12,
         "target_high": 765.0,
         "target_low": 498.0,
-        "implied_upside_pct": 8.7,
+        "implied_upside_pct": 7.2,
         "recommendation_key": "buy",
         "strong_buy": 6,
         "buy": 13,
@@ -2128,12 +1971,12 @@
       },
       {
         "ticker": "NOC",
-        "current_price": 570.155,
+        "current_price": 575.06,
         "analyst_count": 25,
         "target_mean": 632.72,
         "target_high": 815.0,
         "target_low": 430.0,
-        "implied_upside_pct": 11.0,
+        "implied_upside_pct": 10.0,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 14,
@@ -2144,12 +1987,12 @@
       },
       {
         "ticker": "GD",
-        "current_price": 372.63,
+        "current_price": 377.94,
         "analyst_count": 22,
         "target_mean": 415.24,
         "target_high": 457.0,
         "target_low": 320.0,
-        "implied_upside_pct": 11.4,
+        "implied_upside_pct": 9.9,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 15,
@@ -2160,12 +2003,12 @@
       },
       {
         "ticker": "BA",
-        "current_price": 158.9197,
+        "current_price": 160.785,
         "analyst_count": 28,
         "target_mean": 230.11,
         "target_high": 305.0,
         "target_low": 153.0,
-        "implied_upside_pct": 44.8,
+        "implied_upside_pct": 43.1,
         "recommendation_key": "strong_buy",
         "strong_buy": 13,
         "buy": 22,
@@ -2176,12 +2019,12 @@
       },
       {
         "ticker": "CAT",
-        "current_price": 579.13,
+        "current_price": 571.98,
         "analyst_count": 26,
         "target_mean": 774.76,
         "target_high": 1013.0,
         "target_low": 575.0,
-        "implied_upside_pct": 33.8,
+        "implied_upside_pct": 35.5,
         "recommendation_key": "buy",
         "strong_buy": 8,
         "buy": 13,
@@ -2192,12 +2035,12 @@
       },
       {
         "ticker": "DE",
-        "current_price": 626.795,
+        "current_price": 626.64,
         "analyst_count": 24,
         "target_mean": 704.05,
         "target_high": 891.0,
         "target_low": 590.0,
-        "implied_upside_pct": 12.3,
+        "implied_upside_pct": 12.4,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 16,
@@ -2208,12 +2051,12 @@
       },
       {
         "ticker": "UNP",
-        "current_price": 280.345,
+        "current_price": 284.68,
         "analyst_count": 24,
         "target_mean": 332.21,
         "target_high": 375.0,
         "target_low": 256.0,
-        "implied_upside_pct": 18.5,
+        "implied_upside_pct": 16.7,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 14,
@@ -2224,12 +2067,12 @@
       },
       {
         "ticker": "NEE",
-        "current_price": 81.95,
+        "current_price": 83.05,
         "analyst_count": 19,
         "target_mean": 95.05,
         "target_high": 115.0,
         "target_low": 57.0,
-        "implied_upside_pct": 16.0,
+        "implied_upside_pct": 14.4,
         "recommendation_key": "buy",
         "strong_buy": 7,
         "buy": 11,
@@ -2240,12 +2083,12 @@
       },
       {
         "ticker": "DUK",
-        "current_price": 124.52,
+        "current_price": 126.62,
         "analyst_count": 19,
-        "target_mean": 135.39,
+        "target_mean": 135.5,
         "target_high": 145.0,
         "target_low": 121.0,
-        "implied_upside_pct": 8.7,
+        "implied_upside_pct": 7.0,
         "recommendation_key": "buy",
         "strong_buy": 4,
         "buy": 11,
@@ -2265,7 +2108,7 @@
         "price": 365.77,
         "value_usd": 12867276522,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2276,7 +2119,7 @@
         "price": 365.18,
         "value_usd": 12846681827,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2287,7 +2130,7 @@
         "price": 363.93,
         "value_usd": 12808270697,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2298,7 +2141,7 @@
         "price": 362.95,
         "value_usd": 12775568150,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2309,7 +2152,7 @@
         "price": 361.16,
         "value_usd": 12756789145,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2320,7 +2163,7 @@
         "price": 362.02,
         "value_usd": 12754333136,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2331,7 +2174,7 @@
         "price": 360.01,
         "value_usd": 12740657057,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2342,7 +2185,7 @@
         "price": 359.16,
         "value_usd": 12718567096,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2353,7 +2196,7 @@
         "price": 357.46,
         "value_usd": 12660188702,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2364,7 +2207,7 @@
         "price": 356.7,
         "value_usd": 12637642011,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2375,7 +2218,7 @@
         "price": 355.33,
         "value_usd": 12591225149,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2386,7 +2229,7 @@
         "price": 354.33,
         "value_usd": 12562273379,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2397,7 +2240,7 @@
         "price": 352.64,
         "value_usd": 12559143476,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2408,7 +2251,7 @@
         "price": 353.51,
         "value_usd": 12550537559,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2419,7 +2262,7 @@
         "price": 351.47,
         "value_usd": 12540375088,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2430,7 +2273,7 @@
         "price": 350.57,
         "value_usd": 12527538669,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2441,7 +2284,7 @@
         "price": 349.35,
         "value_usd": 12501473331,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2452,7 +2295,7 @@
         "price": 365.17,
         "value_usd": 10898002019,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2463,7 +2306,7 @@
         "price": 364,
         "value_usd": 10863781656,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2474,7 +2317,7 @@
         "price": 363.1,
         "value_usd": 10837080784,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2485,7 +2328,7 @@
         "price": 362.12,
         "value_usd": 10808795673,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2496,7 +2339,7 @@
         "price": 361.26,
         "value_usd": 10786492048,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2507,7 +2350,7 @@
         "price": 360.14,
         "value_usd": 10756170289,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2518,7 +2361,7 @@
         "price": 359.13,
         "value_usd": 10727003727,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2529,7 +2372,7 @@
         "price": 357.6,
         "value_usd": 10681504848,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2540,7 +2383,7 @@
         "price": 356.85,
         "value_usd": 10659444939,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2551,7 +2394,7 @@
         "price": 355.48,
         "value_usd": 10618871899,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2562,7 +2405,7 @@
         "price": 354.46,
         "value_usd": 10589009371,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2573,7 +2416,7 @@
         "price": 353.6,
         "value_usd": 10564947786,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2584,7 +2427,7 @@
         "price": 352.77,
         "value_usd": 10544441347,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2595,7 +2438,7 @@
         "price": 351.58,
         "value_usd": 10511806392,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2606,7 +2449,7 @@
         "price": 350.65,
         "value_usd": 10486054302,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AVGO",
@@ -2617,7 +2460,7 @@
         "price": 349.46,
         "value_usd": 10452834699,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AMD",
@@ -2628,7 +2471,7 @@
         "price": 410.05,
         "value_usd": 1196666957,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2639,7 +2482,7 @@
         "price": 411.08,
         "value_usd": 1186485405,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMZN",
@@ -2650,7 +2493,7 @@
         "price": 260.0294,
         "value_usd": 589165774,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2661,7 +2504,7 @@
         "price": 258.9595,
         "value_usd": 586792387,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2672,7 +2515,7 @@
         "price": 257.7995,
         "value_usd": 584219555,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2683,7 +2526,7 @@
         "price": 257.1777,
         "value_usd": 583340746,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2694,7 +2537,7 @@
         "price": 255.9831,
         "value_usd": 582953897,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2705,7 +2548,7 @@
         "price": 255.1212,
         "value_usd": 581806703,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2716,7 +2559,7 @@
         "price": 253.9919,
         "value_usd": 579918370,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2727,7 +2570,7 @@
         "price": 253.0925,
         "value_usd": 578199940,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2738,7 +2581,7 @@
         "price": 251.5436,
         "value_usd": 574914469,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "NVDA",
@@ -2749,7 +2592,7 @@
         "price": 132.2792,
         "value_usd": 395392847,
         "date": "2026-12-10",
-        "days_ago": 11
+        "days_ago": 12
       },
       {
         "ticker": "NVDA",
@@ -2760,7 +2603,7 @@
         "price": 131.6692,
         "value_usd": 393687880,
         "date": "2026-12-10",
-        "days_ago": 11
+        "days_ago": 12
       },
       {
         "ticker": "NVDA",
@@ -2771,7 +2614,7 @@
         "price": 130.8437,
         "value_usd": 391964285,
         "date": "2026-12-10",
-        "days_ago": 11
+        "days_ago": 12
       },
       {
         "ticker": "AAPL",
@@ -2782,7 +2625,7 @@
         "price": 349.38,
         "value_usd": 372410780,
         "date": "2026-11-25",
-        "days_ago": 26
+        "days_ago": 27
       },
       {
         "ticker": "AAPL",
@@ -2793,7 +2636,7 @@
         "price": 356.26,
         "value_usd": 360150003,
         "date": "2026-11-27",
-        "days_ago": 24
+        "days_ago": 25
       },
       {
         "ticker": "NVDA",
@@ -2804,7 +2647,7 @@
         "price": 129.1612,
         "value_usd": 343266555,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "NVDA",
@@ -2815,7 +2658,7 @@
         "price": 128.5293,
         "value_usd": 342761166,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "NVDA",
@@ -2826,7 +2669,7 @@
         "price": 127.2796,
         "value_usd": 341554043,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "WMT",
@@ -2837,7 +2680,7 @@
         "price": 131.86,
         "value_usd": 210838206,
         "date": "2026-11-27",
-        "days_ago": 24
+        "days_ago": 25
       },
       {
         "ticker": "AMD",
@@ -2848,7 +2691,7 @@
         "price": 416.94,
         "value_usd": 141711652,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2859,7 +2702,7 @@
         "price": 418.16,
         "value_usd": 141390350,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2870,7 +2713,7 @@
         "price": 414.72,
         "value_usd": 141288883,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2881,7 +2724,7 @@
         "price": 413.77,
         "value_usd": 140998334,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2892,7 +2735,7 @@
         "price": 410.53,
         "value_usd": 140896770,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2903,7 +2746,7 @@
         "price": 412.8,
         "value_usd": 140767690,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2914,7 +2757,7 @@
         "price": 411.1,
         "value_usd": 140237310,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2925,7 +2768,7 @@
         "price": 419.68,
         "value_usd": 140041760,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMD",
@@ -2936,7 +2779,7 @@
         "price": 419.27,
         "value_usd": 139988802,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "AMZN",
@@ -2947,7 +2790,7 @@
         "price": 260.47,
         "value_usd": 127326852,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2958,7 +2801,7 @@
         "price": 259.992,
         "value_usd": 127124388,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2969,7 +2812,7 @@
         "price": 258.6,
         "value_usd": 126650643,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2980,7 +2823,7 @@
         "price": 257.7433,
         "value_usd": 126303238,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -2991,7 +2834,7 @@
         "price": 256.4267,
         "value_usd": 125750372,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3002,7 +2845,7 @@
         "price": 255.1142,
         "value_usd": 125167956,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3013,7 +2856,7 @@
         "price": 253.2782,
         "value_usd": 124905917,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3024,7 +2867,7 @@
         "price": 254.2526,
         "value_usd": 124877944,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3035,7 +2878,7 @@
         "price": 252.0418,
         "value_usd": 124669200,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3046,7 +2889,7 @@
         "price": 254.52,
         "value_usd": 124163764,
         "date": "2026-12-01",
-        "days_ago": 20
+        "days_ago": 21
       },
       {
         "ticker": "V",
@@ -3057,7 +2900,7 @@
         "price": 424.03,
         "value_usd": 101966918,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "V",
@@ -3068,7 +2911,7 @@
         "price": 426.28,
         "value_usd": 100723144,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "V",
@@ -3079,7 +2922,7 @@
         "price": 426.87,
         "value_usd": 99081649,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "V",
@@ -3090,7 +2933,7 @@
         "price": 409,
         "value_usd": 94933808,
         "date": "2026-11-24",
-        "days_ago": 27
+        "days_ago": 28
       },
       {
         "ticker": "V",
@@ -3101,7 +2944,7 @@
         "price": 405,
         "value_usd": 94698720,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "TMO",
@@ -3112,7 +2955,7 @@
         "price": 702.62,
         "value_usd": 92597587,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3123,7 +2966,7 @@
         "price": 705.07,
         "value_usd": 92503774,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3134,7 +2977,7 @@
         "price": 700.94,
         "value_usd": 92488332,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3145,7 +2988,7 @@
         "price": 699.23,
         "value_usd": 92430514,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3156,7 +2999,7 @@
         "price": 697.55,
         "value_usd": 92292143,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3167,7 +3010,7 @@
         "price": 695.9,
         "value_usd": 91998676,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3178,7 +3021,7 @@
         "price": 706.29,
         "value_usd": 91965315,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3189,7 +3032,7 @@
         "price": 695.16,
         "value_usd": 91865394,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3200,7 +3043,7 @@
         "price": 697.14,
         "value_usd": 91850984,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3211,7 +3054,7 @@
         "price": 696.63,
         "value_usd": 91641676,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3222,7 +3065,7 @@
         "price": 697.83,
         "value_usd": 91599259,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3233,7 +3076,7 @@
         "price": 698.76,
         "value_usd": 91146254,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3244,7 +3087,7 @@
         "price": 700.07,
         "value_usd": 91115511,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3255,7 +3098,7 @@
         "price": 707.29,
         "value_usd": 90970225,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3266,7 +3109,7 @@
         "price": 697.69,
         "value_usd": 90804354,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3277,7 +3120,7 @@
         "price": 698.93,
         "value_usd": 90417079,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3288,7 +3131,7 @@
         "price": 701.05,
         "value_usd": 90148020,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3299,7 +3142,7 @@
         "price": 699.87,
         "value_usd": 89867507,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3310,7 +3153,7 @@
         "price": 708.4,
         "value_usd": 89704692,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3321,7 +3164,7 @@
         "price": 701.39,
         "value_usd": 89555579,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3332,7 +3175,7 @@
         "price": 695.51,
         "value_usd": 89508659,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3343,7 +3186,7 @@
         "price": 702.51,
         "value_usd": 89109178,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3354,7 +3197,7 @@
         "price": 701.95,
         "value_usd": 88963037,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3365,7 +3208,7 @@
         "price": 697.04,
         "value_usd": 88758982,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3376,7 +3219,7 @@
         "price": 696.31,
         "value_usd": 88707805,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3387,7 +3230,7 @@
         "price": 698.61,
         "value_usd": 88434245,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3398,7 +3241,7 @@
         "price": 702.96,
         "value_usd": 88123066,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3409,7 +3252,7 @@
         "price": 709.4,
         "value_usd": 88074848,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3420,7 +3263,7 @@
         "price": 699.52,
         "value_usd": 87938758,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3431,7 +3274,7 @@
         "price": 703.53,
         "value_usd": 87927883,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3442,7 +3285,7 @@
         "price": 700.84,
         "value_usd": 87381432,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3453,7 +3296,7 @@
         "price": 711.01,
         "value_usd": 87218886,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3464,7 +3307,7 @@
         "price": 710.37,
         "value_usd": 87168792,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "TMO",
@@ -3475,7 +3318,7 @@
         "price": 704.1,
         "value_usd": 87021831,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3486,7 +3329,7 @@
         "price": 704.62,
         "value_usd": 86993090,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3497,7 +3340,7 @@
         "price": 705.08,
         "value_usd": 86614848,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3508,7 +3351,7 @@
         "price": 705.77,
         "value_usd": 86576100,
         "date": "2026-12-04",
-        "days_ago": 17
+        "days_ago": 18
       },
       {
         "ticker": "TMO",
@@ -3519,7 +3362,7 @@
         "price": 701.79,
         "value_usd": 86573516,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3530,7 +3373,7 @@
         "price": 705.57,
         "value_usd": 86551566,
         "date": "2026-12-02",
-        "days_ago": 19
+        "days_ago": 20
       },
       {
         "ticker": "TMO",
@@ -3541,7 +3384,7 @@
         "price": 702.87,
         "value_usd": 86356014,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3552,7 +3395,7 @@
         "price": 703.72,
         "value_usd": 86324629,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "TMO",
@@ -3563,7 +3406,7 @@
         "price": 695.03,
         "value_usd": 85258635,
         "date": "2026-12-01",
-        "days_ago": 20
+        "days_ago": 21
       },
       {
         "ticker": "WMT",
@@ -3574,7 +3417,7 @@
         "price": 129.335,
         "value_usd": 76681816,
         "date": "2026-12-01",
-        "days_ago": 20
+        "days_ago": 21
       },
       {
         "ticker": "WMT",
@@ -3585,7 +3428,7 @@
         "price": 118.5656,
         "value_usd": 72151910,
         "date": "2026-12-17",
-        "days_ago": 4
+        "days_ago": 5
       },
       {
         "ticker": "WMT",
@@ -3596,7 +3439,7 @@
         "price": 118.5703,
         "value_usd": 66109226,
         "date": "2026-12-17",
-        "days_ago": 4
+        "days_ago": 5
       },
       {
         "ticker": "CRM",
@@ -3607,7 +3450,7 @@
         "price": 181.3274,
         "value_usd": 51595261,
         "date": "2026-12-08",
-        "days_ago": 13
+        "days_ago": 14
       },
       {
         "ticker": "META",
@@ -3618,7 +3461,7 @@
         "price": 686.82,
         "value_usd": 49822610,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AMD",
@@ -3629,7 +3472,7 @@
         "price": 422.79,
         "value_usd": 46705611,
         "date": "2026-12-11",
-        "days_ago": 10
+        "days_ago": 11
       },
       {
         "ticker": "META",
@@ -3640,7 +3483,7 @@
         "price": 638.48,
         "value_usd": 46576478,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "META",
@@ -3651,7 +3494,7 @@
         "price": 630.99,
         "value_usd": 46287533,
         "date": "2026-11-30",
-        "days_ago": 21
+        "days_ago": 22
       },
       {
         "ticker": "CRM",
@@ -3662,7 +3505,7 @@
         "price": 182.3502,
         "value_usd": 45579709,
         "date": "2026-12-08",
-        "days_ago": 13
+        "days_ago": 14
       },
       {
         "ticker": "META",
@@ -3673,7 +3516,7 @@
         "price": 600,
         "value_usd": 44259000,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "CRM",
@@ -3684,7 +3527,7 @@
         "price": 183.2276,
         "value_usd": 34133103,
         "date": "2026-12-08",
-        "days_ago": 13
+        "days_ago": 14
       },
       {
         "ticker": "CRM",
@@ -3695,7 +3538,7 @@
         "price": 183.9157,
         "value_usd": 31853464,
         "date": "2026-12-08",
-        "days_ago": 13
+        "days_ago": 14
       },
       {
         "ticker": "AMZN",
@@ -3706,7 +3549,7 @@
         "price": 261.52,
         "value_usd": 31324866,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "CRM",
@@ -3717,7 +3560,7 @@
         "price": 185.2269,
         "value_usd": 31181467,
         "date": "2026-12-08",
-        "days_ago": 13
+        "days_ago": 14
       },
       {
         "ticker": "AMZN",
@@ -3728,7 +3571,7 @@
         "price": 260.2,
         "value_usd": 31177164,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3739,7 +3582,7 @@
         "price": 259.77,
         "value_usd": 31136032,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3750,7 +3593,7 @@
         "price": 258.14,
         "value_usd": 31012940,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3761,7 +3604,7 @@
         "price": 256.87,
         "value_usd": 30901461,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3772,7 +3615,7 @@
         "price": 256.16,
         "value_usd": 30836541,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3783,7 +3626,7 @@
         "price": 260,
         "value_usd": 30800900,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "CRM",
@@ -3794,7 +3637,7 @@
         "price": 186.0036,
         "value_usd": 30777458,
         "date": "2026-12-08",
-        "days_ago": 13
+        "days_ago": 14
       },
       {
         "ticker": "AMZN",
@@ -3805,7 +3648,7 @@
         "price": 253.0627,
         "value_usd": 30752938,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3816,7 +3659,7 @@
         "price": 251.8025,
         "value_usd": 30710588,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3827,7 +3670,7 @@
         "price": 254.819,
         "value_usd": 30695497,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3838,7 +3681,7 @@
         "price": 253.9933,
         "value_usd": 30683153,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "HD",
@@ -3849,7 +3692,7 @@
         "price": 346.7,
         "value_usd": 25195729,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "COST",
@@ -3860,7 +3703,7 @@
         "price": 1037.535,
         "value_usd": 18997266,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "TSLA",
@@ -3871,7 +3714,7 @@
         "price": 363.701,
         "value_usd": 18195961,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "V",
@@ -3882,7 +3725,7 @@
         "price": 428.5,
         "value_usd": 17289118,
         "date": "2026-12-01",
-        "days_ago": 20
+        "days_ago": 21
       },
       {
         "ticker": "V",
@@ -3893,7 +3736,7 @@
         "price": 423.99,
         "value_usd": 14378773,
         "date": "2026-12-03",
-        "days_ago": 18
+        "days_ago": 19
       },
       {
         "ticker": "AMZN",
@@ -3904,7 +3747,7 @@
         "price": 252.3256,
         "value_usd": 14267499,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3915,7 +3758,7 @@
         "price": 253.3538,
         "value_usd": 14231896,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3926,7 +3769,7 @@
         "price": 254.3681,
         "value_usd": 14139814,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "V",
@@ -3937,7 +3780,7 @@
         "price": 405,
         "value_usd": 14079825,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3948,7 +3791,7 @@
         "price": 255.5106,
         "value_usd": 13909997,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "V",
@@ -3959,7 +3802,7 @@
         "price": 409,
         "value_usd": 13870417,
         "date": "2026-11-24",
-        "days_ago": 27
+        "days_ago": 28
       },
       {
         "ticker": "AMZN",
@@ -3970,7 +3813,7 @@
         "price": 256.6645,
         "value_usd": 13696901,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3981,7 +3824,7 @@
         "price": 260.2563,
         "value_usd": 13129410,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -3992,7 +3835,7 @@
         "price": 258.9664,
         "value_usd": 13102405,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -4003,7 +3846,7 @@
         "price": 257.4372,
         "value_usd": 13042798,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "TSLA",
@@ -4014,7 +3857,7 @@
         "price": 366.149,
         "value_usd": 12668755,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AAPL",
@@ -4025,7 +3868,7 @@
         "price": 326.64,
         "value_usd": 12506392,
         "date": "2026-12-16",
-        "days_ago": 5
+        "days_ago": 6
       },
       {
         "ticker": "COST",
@@ -4036,7 +3879,7 @@
         "price": 1021.28,
         "value_usd": 11684464,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "TSLA",
@@ -4047,7 +3890,7 @@
         "price": 364.722,
         "value_usd": 10800513,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "COST",
@@ -4058,7 +3901,7 @@
         "price": 1036.95,
         "value_usd": 10797760,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AMZN",
@@ -4069,7 +3912,7 @@
         "price": 252.23,
         "value_usd": 10389354,
         "date": "2026-11-24",
-        "days_ago": 27
+        "days_ago": 28
       },
       {
         "ticker": "KO",
@@ -4080,7 +3923,7 @@
         "price": 97.3928,
         "value_usd": 9807845,
         "date": "2026-11-27",
-        "days_ago": 24
+        "days_ago": 25
       },
       {
         "ticker": "KO",
@@ -4091,7 +3934,7 @@
         "price": 97.1277,
         "value_usd": 9781148,
         "date": "2026-11-27",
-        "days_ago": 24
+        "days_ago": 25
       },
       {
         "ticker": "AMZN",
@@ -4102,7 +3945,7 @@
         "price": 252.7204,
         "value_usd": 8979156,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -4113,7 +3956,7 @@
         "price": 253.5526,
         "value_usd": 8781794,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -4124,7 +3967,7 @@
         "price": 254.5492,
         "value_usd": 8489470,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AAPL",
@@ -4135,7 +3978,7 @@
         "price": 347.56,
         "value_usd": 7925063,
         "date": "2026-11-24",
-        "days_ago": 27
+        "days_ago": 28
       },
       {
         "ticker": "AMZN",
@@ -4146,7 +3989,7 @@
         "price": 255.6311,
         "value_usd": 7846341,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AAPL",
@@ -4157,7 +4000,7 @@
         "price": 350.93,
         "value_usd": 7160376,
         "date": "2026-12-01",
-        "days_ago": 20
+        "days_ago": 21
       },
       {
         "ticker": "AMZN",
@@ -4168,7 +4011,7 @@
         "price": 256.7651,
         "value_usd": 7075162,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AAPL",
@@ -4179,7 +4022,7 @@
         "price": 350.37,
         "value_usd": 6308762,
         "date": "2026-12-08",
-        "days_ago": 13
+        "days_ago": 14
       },
       {
         "ticker": "META",
@@ -4190,7 +4033,7 @@
         "price": 600,
         "value_usd": 6009600,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "META",
@@ -4201,7 +4044,7 @@
         "price": 630.99,
         "value_usd": 5791857,
         "date": "2026-11-30",
-        "days_ago": 21
+        "days_ago": 22
       },
       {
         "ticker": "COST",
@@ -4212,7 +4055,7 @@
         "price": 1034.5804,
         "value_usd": 5707780,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "AMZN",
@@ -4223,7 +4066,7 @@
         "price": 258.7133,
         "value_usd": 5701006,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -4234,7 +4077,7 @@
         "price": 257.4869,
         "value_usd": 5685053,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -4245,7 +4088,7 @@
         "price": 260.1289,
         "value_usd": 5642976,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "AMZN",
@@ -4256,7 +4099,7 @@
         "price": 260.68,
         "value_usd": 5586112,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "GOOGL",
@@ -4267,7 +4110,7 @@
         "price": 291.67,
         "value_usd": 5563605,
         "date": "2026-12-01",
-        "days_ago": 20
+        "days_ago": 21
       },
       {
         "ticker": "WMT",
@@ -4278,7 +4121,7 @@
         "price": 129.265,
         "value_usd": 5555680,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "WMT",
@@ -4289,7 +4132,7 @@
         "price": 131.933,
         "value_usd": 5421523,
         "date": "2026-11-24",
-        "days_ago": 27
+        "days_ago": 28
       },
       {
         "ticker": "META",
@@ -4300,7 +4143,7 @@
         "price": 638.48,
         "value_usd": 5326200,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "AAPL",
@@ -4311,7 +4154,7 @@
         "price": 332.42,
         "value_usd": 5188411,
         "date": "2026-12-15",
-        "days_ago": 6
+        "days_ago": 7
       },
       {
         "ticker": "META",
@@ -4322,7 +4165,7 @@
         "price": 686.82,
         "value_usd": 5154584,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "HD",
@@ -4333,7 +4176,7 @@
         "price": 355.26,
         "value_usd": 4341988,
         "date": "2026-11-25",
-        "days_ago": 26
+        "days_ago": 27
       },
       {
         "ticker": "HD",
@@ -4344,7 +4187,7 @@
         "price": 346.68,
         "value_usd": 3837401,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "META",
@@ -4355,7 +4198,7 @@
         "price": 686.82,
         "value_usd": 3443715,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "META",
@@ -4366,7 +4209,7 @@
         "price": 686.82,
         "value_usd": 3443715,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "META",
@@ -4377,7 +4220,7 @@
         "price": 630.99,
         "value_usd": 3267266,
         "date": "2026-11-30",
-        "days_ago": 21
+        "days_ago": 22
       },
       {
         "ticker": "META",
@@ -4388,7 +4231,7 @@
         "price": 630.99,
         "value_usd": 3267266,
         "date": "2026-11-30",
-        "days_ago": 21
+        "days_ago": 22
       },
       {
         "ticker": "META",
@@ -4399,7 +4242,7 @@
         "price": 638.48,
         "value_usd": 3253694,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "META",
@@ -4410,7 +4253,7 @@
         "price": 638.48,
         "value_usd": 3253694,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "CRM",
@@ -4421,7 +4264,7 @@
         "price": 166.27,
         "value_usd": 3232621,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       },
       {
         "ticker": "META",
@@ -4432,7 +4275,7 @@
         "price": 600,
         "value_usd": 3156000,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "META",
@@ -4443,7 +4286,7 @@
         "price": 600,
         "value_usd": 3156000,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "NVDA",
@@ -4454,7 +4297,7 @@
         "price": 129.72,
         "value_usd": 1937368,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "CVX",
@@ -4465,7 +4308,7 @@
         "price": 205.71,
         "value_usd": 1019293,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "META",
@@ -4476,7 +4319,7 @@
         "price": 600,
         "value_usd": 397200,
         "date": "2026-11-23",
-        "days_ago": 28
+        "days_ago": 29
       },
       {
         "ticker": "META",
@@ -4487,7 +4330,7 @@
         "price": 630.99,
         "value_usd": 381749,
         "date": "2026-11-30",
-        "days_ago": 21
+        "days_ago": 22
       },
       {
         "ticker": "META",
@@ -4498,7 +4341,7 @@
         "price": 638.48,
         "value_usd": 349887,
         "date": "2026-12-07",
-        "days_ago": 14
+        "days_ago": 15
       },
       {
         "ticker": "META",
@@ -4509,7 +4352,7 @@
         "price": 686.82,
         "value_usd": 337229,
         "date": "2026-12-14",
-        "days_ago": 7
+        "days_ago": 8
       }
     ],
     "fmp_institutional_holders": {},
@@ -4518,378 +4361,209 @@
       {
         "ticker": "NVDA",
         "type": "call",
-        "strike": 142.0,
-        "expiry": "2026-12-21",
-        "volume": 86523,
-        "open_interest": 5860,
-        "vol_oi_ratio": 14.8,
-        "implied_volatility": 0.0,
-        "in_the_money": true,
-        "last_price": 1.64,
+        "strike": 136.0,
+        "expiry": "2026-12-23",
+        "volume": 32633,
+        "open_interest": 1577,
+        "vol_oi_ratio": 20.7,
+        "implied_volatility": 41.1,
+        "in_the_money": false,
+        "last_price": 1.54,
         "signal": "bullish"
       },
       {
         "ticker": "NVDA",
         "type": "call",
-        "strike": 145.0,
-        "expiry": "2026-12-21",
-        "volume": 81418,
-        "open_interest": 15046,
-        "vol_oi_ratio": 5.4,
-        "implied_volatility": 24.2,
+        "strike": 140.0,
+        "expiry": "2026-12-23",
+        "volume": 29447,
+        "open_interest": 10722,
+        "vol_oi_ratio": 2.7,
+        "implied_volatility": 43.5,
         "in_the_money": false,
-        "last_price": 0.31,
+        "last_price": 0.4,
         "signal": "bullish"
       },
       {
         "ticker": "NVDA",
-        "type": "call",
-        "strike": 143.0,
-        "expiry": "2026-12-21",
-        "volume": 64838,
-        "open_interest": 6299,
-        "vol_oi_ratio": 10.3,
-        "implied_volatility": 11.8,
-        "in_the_money": true,
-        "last_price": 1.0,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AAPL",
-        "type": "call",
-        "strike": 342.5,
-        "expiry": "2026-12-21",
-        "volume": 60996,
-        "open_interest": 830,
-        "vol_oi_ratio": 73.5,
-        "implied_volatility": 15.2,
-        "in_the_money": false,
-        "last_price": 0.45,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 144.0,
-        "expiry": "2026-12-21",
-        "volume": 60026,
-        "open_interest": 5187,
-        "vol_oi_ratio": 11.6,
-        "implied_volatility": 20.9,
-        "in_the_money": false,
-        "last_price": 0.6,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 146.0,
-        "expiry": "2026-12-21",
-        "volume": 46899,
-        "open_interest": 3277,
-        "vol_oi_ratio": 14.3,
-        "implied_volatility": 27.5,
-        "in_the_money": false,
-        "last_price": 0.17,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AAPL",
-        "type": "call",
-        "strike": 345.0,
-        "expiry": "2026-12-21",
-        "volume": 30244,
-        "open_interest": 4298,
-        "vol_oi_ratio": 7.0,
-        "implied_volatility": 16.1,
-        "in_the_money": false,
-        "last_price": 0.1,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AAPL",
-        "type": "call",
-        "strike": 340.0,
-        "expiry": "2026-12-21",
-        "volume": 24814,
-        "open_interest": 3772,
-        "vol_oi_ratio": 6.6,
-        "implied_volatility": 15.6,
-        "in_the_money": true,
-        "last_price": 1.6,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 147.0,
-        "expiry": "2026-12-21",
-        "volume": 22916,
-        "open_interest": 5107,
-        "vol_oi_ratio": 4.5,
-        "implied_volatility": 31.1,
-        "in_the_money": false,
-        "last_price": 0.11,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "GOOGL",
-        "type": "call",
-        "strike": 300.0,
-        "expiry": "2026-12-21",
-        "volume": 22574,
-        "open_interest": 832,
-        "vol_oi_ratio": 27.1,
-        "implied_volatility": 21.8,
-        "in_the_money": false,
-        "last_price": 0.16,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 141.0,
-        "expiry": "2026-12-21",
-        "volume": 21178,
-        "open_interest": 5402,
-        "vol_oi_ratio": 3.9,
-        "implied_volatility": 0.0,
-        "in_the_money": true,
-        "last_price": 2.48,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AMZN",
-        "type": "call",
-        "strike": 270.0,
-        "expiry": "2026-12-21",
-        "volume": 18949,
-        "open_interest": 1008,
-        "vol_oi_ratio": 18.8,
-        "implied_volatility": 20.1,
-        "in_the_money": false,
-        "last_price": 0.38,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 148.0,
-        "expiry": "2026-12-21",
-        "volume": 15612,
-        "open_interest": 2273,
-        "vol_oi_ratio": 6.9,
-        "implied_volatility": 34.4,
-        "in_the_money": false,
-        "last_price": 0.07,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "GOOGL",
-        "type": "call",
-        "strike": 295.0,
-        "expiry": "2026-12-21",
-        "volume": 14873,
-        "open_interest": 706,
-        "vol_oi_ratio": 21.1,
-        "implied_volatility": 19.9,
-        "in_the_money": true,
-        "last_price": 1.63,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "GOOGL",
-        "type": "call",
-        "strike": 297.5,
-        "expiry": "2026-12-21",
-        "volume": 14469,
-        "open_interest": 245,
-        "vol_oi_ratio": 59.1,
-        "implied_volatility": 20.6,
-        "in_the_money": false,
-        "last_price": 0.59,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AMZN",
-        "type": "call",
-        "strike": 272.5,
-        "expiry": "2026-12-21",
-        "volume": 13670,
-        "open_interest": 143,
-        "vol_oi_ratio": 95.6,
-        "implied_volatility": 20.1,
-        "in_the_money": false,
-        "last_price": 0.07,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AAPL",
-        "type": "call",
-        "strike": 347.5,
-        "expiry": "2026-12-21",
-        "volume": 10897,
-        "open_interest": 371,
-        "vol_oi_ratio": 29.4,
-        "implied_volatility": 18.6,
-        "in_the_money": false,
-        "last_price": 0.03,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 149.0,
-        "expiry": "2026-12-21",
-        "volume": 8274,
-        "open_interest": 2786,
-        "vol_oi_ratio": 3.0,
-        "implied_volatility": 38.3,
-        "in_the_money": false,
-        "last_price": 0.05,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 152.5,
-        "expiry": "2026-12-21",
-        "volume": 6538,
-        "open_interest": 1989,
-        "vol_oi_ratio": 3.3,
-        "implied_volatility": 52.3,
-        "in_the_money": false,
-        "last_price": 0.02,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 180.0,
-        "expiry": "2026-12-21",
-        "volume": 6093,
-        "open_interest": 401,
-        "vol_oi_ratio": 15.2,
-        "implied_volatility": 143.8,
-        "in_the_money": false,
-        "last_price": 0.01,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AMZN",
-        "type": "call",
-        "strike": 275.0,
-        "expiry": "2026-12-21",
-        "volume": 5697,
-        "open_interest": 529,
-        "vol_oi_ratio": 10.8,
-        "implied_volatility": 23.0,
-        "in_the_money": false,
-        "last_price": 0.02,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AAPL",
-        "type": "call",
-        "strike": 350.0,
-        "expiry": "2026-12-21",
-        "volume": 4868,
-        "open_interest": 1154,
-        "vol_oi_ratio": 4.2,
-        "implied_volatility": 21.1,
-        "in_the_money": false,
-        "last_price": 0.01,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "GOOGL",
-        "type": "call",
-        "strike": 302.5,
-        "expiry": "2026-12-21",
-        "volume": 3454,
-        "open_interest": 297,
-        "vol_oi_ratio": 11.6,
-        "implied_volatility": 25.2,
-        "in_the_money": false,
-        "last_price": 0.03,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 172.5,
-        "expiry": "2026-12-21",
-        "volume": 3337,
-        "open_interest": 442,
-        "vol_oi_ratio": 7.5,
-        "implied_volatility": 118.8,
-        "in_the_money": false,
-        "last_price": 0.01,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "AMZN",
-        "type": "call",
-        "strike": 267.5,
-        "expiry": "2026-12-21",
-        "volume": 3272,
-        "open_interest": 513,
-        "vol_oi_ratio": 6.4,
-        "implied_volatility": 23.9,
-        "in_the_money": true,
-        "last_price": 1.56,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "NVDA",
-        "type": "call",
-        "strike": 175.0,
-        "expiry": "2026-12-21",
-        "volume": 3055,
-        "open_interest": 589,
-        "vol_oi_ratio": 5.2,
-        "implied_volatility": 125.0,
-        "in_the_money": false,
-        "last_price": 0.01,
-        "signal": "bullish"
-      },
-      {
-        "ticker": "INTC",
         "type": "put",
-        "strike": 56.0,
-        "expiry": "2026-12-24",
-        "volume": 2910,
-        "open_interest": 730,
-        "vol_oi_ratio": 4.0,
-        "implied_volatility": 63.5,
+        "strike": 135.0,
+        "expiry": "2026-12-23",
+        "volume": 24296,
+        "open_interest": 6947,
+        "vol_oi_ratio": 3.5,
+        "implied_volatility": 44.5,
         "in_the_money": false,
-        "last_price": 0.93,
+        "last_price": 1.4,
         "signal": "bearish"
       },
       {
-        "ticker": "GOOGL",
+        "ticker": "NVDA",
         "type": "call",
-        "strike": 292.5,
-        "expiry": "2026-12-21",
-        "volume": 2772,
-        "open_interest": 168,
-        "vol_oi_ratio": 16.5,
-        "implied_volatility": 14.1,
-        "in_the_money": true,
-        "last_price": 3.25,
+        "strike": 137.0,
+        "expiry": "2026-12-23",
+        "volume": 24256,
+        "open_interest": 887,
+        "vol_oi_ratio": 27.3,
+        "implied_volatility": 42.3,
+        "in_the_money": false,
+        "last_price": 1.17,
         "signal": "bullish"
       },
       {
-        "ticker": "GOOGL",
-        "type": "call",
-        "strike": 305.0,
-        "expiry": "2026-12-21",
-        "volume": 2638,
-        "open_interest": 36,
-        "vol_oi_ratio": 73.3,
-        "implied_volatility": 28.3,
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 134.0,
+        "expiry": "2026-12-23",
+        "volume": 23615,
+        "open_interest": 1388,
+        "vol_oi_ratio": 17.0,
+        "implied_volatility": 44.6,
         "in_the_money": false,
-        "last_price": 0.03,
+        "last_price": 1.01,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "call",
+        "strike": 135.0,
+        "expiry": "2026-12-23",
+        "volume": 22633,
+        "open_interest": 4924,
+        "vol_oi_ratio": 4.6,
+        "implied_volatility": 42.3,
+        "in_the_money": true,
+        "last_price": 2.14,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 130.0,
+        "expiry": "2026-12-23",
+        "volume": 21184,
+        "open_interest": 5453,
+        "vol_oi_ratio": 3.9,
+        "implied_volatility": 48.0,
+        "in_the_money": false,
+        "last_price": 0.25,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "call",
+        "strike": 138.0,
+        "expiry": "2026-12-23",
+        "volume": 20025,
+        "open_interest": 1631,
+        "vol_oi_ratio": 12.3,
+        "implied_volatility": 42.6,
+        "in_the_money": false,
+        "last_price": 0.81,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 133.0,
+        "expiry": "2026-12-23",
+        "volume": 14173,
+        "open_interest": 1743,
+        "vol_oi_ratio": 8.1,
+        "implied_volatility": 45.2,
+        "in_the_money": false,
+        "last_price": 0.7,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 136.0,
+        "expiry": "2026-12-23",
+        "volume": 12364,
+        "open_interest": 4111,
+        "vol_oi_ratio": 3.0,
+        "implied_volatility": 45.8,
+        "in_the_money": true,
+        "last_price": 1.94,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 132.0,
+        "expiry": "2026-12-23",
+        "volume": 12106,
+        "open_interest": 1304,
+        "vol_oi_ratio": 9.3,
+        "implied_volatility": 46.5,
+        "in_the_money": false,
+        "last_price": 0.52,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "call",
+        "strike": 139.0,
+        "expiry": "2026-12-23",
+        "volume": 11280,
+        "open_interest": 768,
+        "vol_oi_ratio": 14.7,
+        "implied_volatility": 42.6,
+        "in_the_money": false,
+        "last_price": 0.57,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "call",
+        "strike": 134.0,
+        "expiry": "2026-12-23",
+        "volume": 7846,
+        "open_interest": 446,
+        "vol_oi_ratio": 17.6,
+        "implied_volatility": 40.5,
+        "in_the_money": true,
+        "last_price": 2.69,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 131.0,
+        "expiry": "2026-12-23",
+        "volume": 7333,
+        "open_interest": 3095,
+        "vol_oi_ratio": 2.4,
+        "implied_volatility": 47.4,
+        "in_the_money": false,
+        "last_price": 0.35,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 128.0,
+        "expiry": "2026-12-23",
+        "volume": 4772,
+        "open_interest": 1494,
+        "vol_oi_ratio": 3.2,
+        "implied_volatility": 50.1,
+        "in_the_money": false,
+        "last_price": 0.11,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "INTC",
+        "type": "call",
+        "strike": 61.0,
+        "expiry": "2026-12-24",
+        "volume": 3598,
+        "open_interest": 1431,
+        "vol_oi_ratio": 2.5,
+        "implied_volatility": 63.9,
+        "in_the_money": false,
+        "last_price": 0.08,
         "signal": "bullish"
       },
       {
@@ -4897,12 +4571,181 @@
         "type": "call",
         "strike": 59.0,
         "expiry": "2026-12-24",
-        "volume": 2169,
+        "volume": 3473,
         "open_interest": 1077,
-        "vol_oi_ratio": 2.0,
-        "implied_volatility": 54.0,
+        "vol_oi_ratio": 3.2,
+        "implied_volatility": 61.7,
         "in_the_money": false,
-        "last_price": 0.66,
+        "last_price": 0.26,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "GOOGL",
+        "type": "call",
+        "strike": 295.0,
+        "expiry": "2026-12-23",
+        "volume": 2466,
+        "open_interest": 196,
+        "vol_oi_ratio": 12.6,
+        "implied_volatility": 27.3,
+        "in_the_money": false,
+        "last_price": 0.49,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "INTC",
+        "type": "put",
+        "strike": 56.0,
+        "expiry": "2026-12-24",
+        "volume": 2422,
+        "open_interest": 730,
+        "vol_oi_ratio": 3.3,
+        "implied_volatility": 51.7,
+        "in_the_money": true,
+        "last_price": 1.18,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "GOOGL",
+        "type": "call",
+        "strike": 290.0,
+        "expiry": "2026-12-23",
+        "volume": 2206,
+        "open_interest": 731,
+        "vol_oi_ratio": 3.0,
+        "implied_volatility": 26.5,
+        "in_the_money": false,
+        "last_price": 1.83,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 137.0,
+        "expiry": "2026-12-23",
+        "volume": 1982,
+        "open_interest": 509,
+        "vol_oi_ratio": 3.9,
+        "implied_volatility": 46.4,
+        "in_the_money": true,
+        "last_price": 2.42,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "GOOGL",
+        "type": "call",
+        "strike": 300.0,
+        "expiry": "2026-12-23",
+        "volume": 1887,
+        "open_interest": 250,
+        "vol_oi_ratio": 7.5,
+        "implied_volatility": 29.0,
+        "in_the_money": false,
+        "last_price": 0.1,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "AVGO",
+        "type": "call",
+        "strike": 390.0,
+        "expiry": "2026-12-23",
+        "volume": 1455,
+        "open_interest": 104,
+        "vol_oi_ratio": 14.0,
+        "implied_volatility": 40.7,
+        "in_the_money": false,
+        "last_price": 1.55,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "WMT",
+        "type": "call",
+        "strike": 124.0,
+        "expiry": "2026-12-24",
+        "volume": 1221,
+        "open_interest": 264,
+        "vol_oi_ratio": 4.6,
+        "implied_volatility": 21.6,
+        "in_the_money": false,
+        "last_price": 0.23,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "AVGO",
+        "type": "call",
+        "strike": 385.0,
+        "expiry": "2026-12-23",
+        "volume": 1072,
+        "open_interest": 94,
+        "vol_oi_ratio": 11.4,
+        "implied_volatility": 41.8,
+        "in_the_money": false,
+        "last_price": 3.14,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "AVGO",
+        "type": "call",
+        "strike": 382.5,
+        "expiry": "2026-12-23",
+        "volume": 862,
+        "open_interest": 76,
+        "vol_oi_ratio": 11.3,
+        "implied_volatility": 43.6,
+        "in_the_money": false,
+        "last_price": 4.2,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "WMT",
+        "type": "call",
+        "strike": 127.0,
+        "expiry": "2026-12-24",
+        "volume": 858,
+        "open_interest": 317,
+        "vol_oi_ratio": 2.7,
+        "implied_volatility": 24.2,
+        "in_the_money": false,
+        "last_price": 0.02,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "GOOGL",
+        "type": "call",
+        "strike": 287.5,
+        "expiry": "2026-12-23",
+        "volume": 709,
+        "open_interest": 347,
+        "vol_oi_ratio": 2.0,
+        "implied_volatility": 25.7,
+        "in_the_money": true,
+        "last_price": 3.05,
+        "signal": "bullish"
+      },
+      {
+        "ticker": "NVDA",
+        "type": "put",
+        "strike": 117.0,
+        "expiry": "2026-12-23",
+        "volume": 648,
+        "open_interest": 201,
+        "vol_oi_ratio": 3.2,
+        "implied_volatility": 71.9,
+        "in_the_money": false,
+        "last_price": 0.01,
+        "signal": "bearish"
+      },
+      {
+        "ticker": "AVGO",
+        "type": "call",
+        "strike": 395.0,
+        "expiry": "2026-12-23",
+        "volume": 636,
+        "open_interest": 174,
+        "vol_oi_ratio": 3.7,
+        "implied_volatility": 40.6,
+        "in_the_money": false,
+        "last_price": 0.72,
         "signal": "bullish"
       }
     ],
@@ -4914,7 +4757,7 @@
           "insider_selling"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 2.8,
+        "analyst_upside_pct": 2.1,
         "insider_net_usd": -771649787
       },
       "MSFT": {
@@ -4924,7 +4767,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 36.3,
+        "analyst_upside_pct": 37.6,
         "insider_net_usd": 0
       },
       "NVDA": {
@@ -4937,7 +4780,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 60.7,
+        "analyst_upside_pct": 70.4,
         "insider_net_usd": -2210564144
       },
       "GOOGL": {
@@ -4950,7 +4793,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 32.4,
+        "analyst_upside_pct": 35.4,
         "insider_net_usd": -5563605
       },
       "AMZN": {
@@ -4963,7 +4806,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 22.1,
+        "analyst_upside_pct": 20.6,
         "insider_net_usd": -7021981339
       },
       "META": {
@@ -4987,7 +4830,7 @@
           "insider_selling"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 2.5,
+        "analyst_upside_pct": 4.5,
         "insider_net_usd": -41665229
       },
       "JPM": {
@@ -4997,7 +4840,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 21.9,
+        "analyst_upside_pct": 20.6,
         "insider_net_usd": 0
       },
       "V": {
@@ -5008,7 +4851,7 @@
           "insider_selling"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 6.9,
+        "analyst_upside_pct": 5.0,
         "insider_net_usd": -551022372
       },
       "UNH": {
@@ -5018,7 +4861,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 35.3,
+        "analyst_upside_pct": 33.9,
         "insider_net_usd": 0
       },
       "XOM": {
@@ -5028,7 +4871,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 18.2,
+        "analyst_upside_pct": 15.3,
         "insider_net_usd": 0
       },
       "CVX": {
@@ -5041,7 +4884,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 19.2,
+        "analyst_upside_pct": 15.8,
         "insider_net_usd": -1019293
       },
       "LLY": {
@@ -5051,7 +4894,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 17.1,
+        "analyst_upside_pct": 16.2,
         "insider_net_usd": 0
       },
       "JNJ": {
@@ -5061,7 +4904,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 12.9,
+        "analyst_upside_pct": 12.1,
         "insider_net_usd": 0
       },
       "WMT": {
@@ -5074,7 +4917,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 14.1,
+        "analyst_upside_pct": 12.2,
         "insider_net_usd": -436758361
       },
       "PG": {
@@ -5084,7 +4927,7 @@
           "13F_holding"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 5.1,
+        "analyst_upside_pct": 4.1,
         "insider_net_usd": 0
       },
       "HD": {
@@ -5098,7 +4941,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 14.4,
+        "analyst_upside_pct": 14.6,
         "insider_net_usd": -33375118
       },
       "BAC": {
@@ -5108,18 +4951,17 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 31.4,
+        "analyst_upside_pct": 31.2,
         "insider_net_usd": 0
       },
       "MA": {
-        "level": "medium",
-        "sources_count": 2,
+        "level": "low",
+        "sources_count": 1,
         "sources": [
-          "13F_holding",
-          "analyst_consensus"
+          "13F_holding"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 11.6,
+        "analyst_upside_pct": 10.0,
         "insider_net_usd": 0
       },
       "AVGO": {
@@ -5132,7 +4974,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 27.8,
+        "analyst_upside_pct": 31.6,
         "insider_net_usd": -386184782773
       },
       "COST": {
@@ -5142,7 +4984,7 @@
           "insider_selling"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 9.0,
+        "analyst_upside_pct": 7.4,
         "insider_net_usd": -47187270
       },
       "MRK": {
@@ -5152,7 +4994,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 18.9,
+        "analyst_upside_pct": 17.7,
         "insider_net_usd": 0
       },
       "ABBV": {
@@ -5162,7 +5004,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 11.4,
+        "analyst_upside_pct": 10.3,
         "insider_net_usd": 0
       },
       "PEP": {
@@ -5170,7 +5012,7 @@
         "sources_count": 0,
         "sources": [],
         "conflicts": [],
-        "analyst_upside_pct": 3.4,
+        "analyst_upside_pct": 2.4,
         "insider_net_usd": 0
       },
       "KO": {
@@ -5180,7 +5022,7 @@
           "insider_selling"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 9.6,
+        "analyst_upside_pct": 8.7,
         "insider_net_usd": -19588993
       },
       "TMO": {
@@ -5190,7 +5032,7 @@
           "insider_selling"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 5.9,
+        "analyst_upside_pct": 6.9,
         "insider_net_usd": -3752548675
       },
       "ORCL": {
@@ -5200,7 +5042,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 67.4,
+        "analyst_upside_pct": 72.8,
         "insider_net_usd": 0
       },
       "CRM": {
@@ -5213,7 +5055,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 55.8,
+        "analyst_upside_pct": 58.9,
         "insider_net_usd": -228353083
       },
       "AMD": {
@@ -5226,7 +5068,7 @@
         "conflicts": [
           "Analyst says bullish but insider activity says bearish"
         ],
-        "analyst_upside_pct": 27.8,
+        "analyst_upside_pct": 37.1,
         "insider_net_usd": -3697179524
       },
       "INTC": {
@@ -5236,7 +5078,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 51.3,
+        "analyst_upside_pct": 55.9,
         "insider_net_usd": 0
       },
       "QCOM": {
@@ -5246,7 +5088,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 13.6,
+        "analyst_upside_pct": 16.4,
         "insider_net_usd": 0
       },
       "PLTR": {
@@ -5254,7 +5096,7 @@
         "sources_count": 0,
         "sources": [],
         "conflicts": [],
-        "analyst_upside_pct": 8.9,
+        "analyst_upside_pct": 9.3,
         "insider_net_usd": 0
       },
       "COIN": {
@@ -5265,7 +5107,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 79.8,
+        "analyst_upside_pct": 81.5,
         "insider_net_usd": 0
       },
       "GS": {
@@ -5276,7 +5118,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 23.3,
+        "analyst_upside_pct": 24.4,
         "insider_net_usd": 0
       },
       "MS": {
@@ -5287,7 +5129,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 24.0,
+        "analyst_upside_pct": 24.6,
         "insider_net_usd": 0
       },
       "C": {
@@ -5298,7 +5140,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 34.5,
+        "analyst_upside_pct": 33.9,
         "insider_net_usd": 0
       },
       "WFC": {
@@ -5308,7 +5150,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 24.7,
+        "analyst_upside_pct": 23.6,
         "insider_net_usd": 0
       },
       "RTX": {
@@ -5318,7 +5160,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 11.1,
+        "analyst_upside_pct": 10.4,
         "insider_net_usd": 0
       },
       "LMT": {
@@ -5326,27 +5168,23 @@
         "sources_count": 0,
         "sources": [],
         "conflicts": [],
-        "analyst_upside_pct": 8.7,
+        "analyst_upside_pct": 7.2,
         "insider_net_usd": 0
       },
       "NOC": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "analyst_consensus"
-        ],
+        "level": "no_signal",
+        "sources_count": 0,
+        "sources": [],
         "conflicts": [],
-        "analyst_upside_pct": 11.0,
+        "analyst_upside_pct": 10.0,
         "insider_net_usd": 0
       },
       "GD": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "analyst_consensus"
-        ],
+        "level": "no_signal",
+        "sources_count": 0,
+        "sources": [],
         "conflicts": [],
-        "analyst_upside_pct": 11.4,
+        "analyst_upside_pct": 9.9,
         "insider_net_usd": 0
       },
       "BA": {
@@ -5357,7 +5195,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 44.8,
+        "analyst_upside_pct": 43.1,
         "insider_net_usd": 0
       },
       "CAT": {
@@ -5367,7 +5205,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 33.8,
+        "analyst_upside_pct": 35.5,
         "insider_net_usd": 0
       },
       "DE": {
@@ -5378,7 +5216,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 12.3,
+        "analyst_upside_pct": 12.4,
         "insider_net_usd": 0
       },
       "UNP": {
@@ -5388,7 +5226,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 18.5,
+        "analyst_upside_pct": 16.7,
         "insider_net_usd": 0
       },
       "NEE": {
@@ -5398,7 +5236,7 @@
           "analyst_consensus"
         ],
         "conflicts": [],
-        "analyst_upside_pct": 16.0,
+        "analyst_upside_pct": 14.4,
         "insider_net_usd": 0
       },
       "DUK": {
@@ -5406,11 +5244,11 @@
         "sources_count": 0,
         "sources": [],
         "conflicts": [],
-        "analyst_upside_pct": 8.7,
+        "analyst_upside_pct": 7.0,
         "insider_net_usd": 0
       }
     },
-    "as_of": "2026-12-21 15:38 UTC"
+    "as_of": "2026-12-22 15:36 UTC"
   },
-  "generated_at": "2026-12-21T15:39:03.742881"
+  "generated_at": "2026-12-22T15:36:49.550215"
 }
