@@ -2,20 +2,18 @@
   "sentiment_analyses": [
     {
       "ticker": "NVDA",
-      "sentiment_score": 58,
+      "sentiment_score": 69,
       "direction": "LONG",
       "analyst_consensus": "Buy",
-      "price_target_upside_pct": 69.9,
-      "news_sentiment": "negative",
+      "price_target_upside_pct": 70.5,
+      "news_sentiment": "mixed",
       "short_interest_pct": 1.4,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
-      "analyst_targets_stale": false,
+      "analyst_targets_stale": true,
       "contrarian_signal": true,
       "sentiment_type": "lagging",
-      "data_conflicts": [
-        "analyst bullish but news catalysts net negative"
-      ],
+      "data_conflicts": [],
       "signal_confidence": {
         "level": "medium",
         "sources_count": 2,
@@ -23,12 +21,10 @@
           "analyst_consensus",
           "news_catalysts"
         ],
-        "conflicts": [
-          "analyst bullish but news catalysts net negative"
-        ],
-        "confidence_note": "2/3 sources confirming; conflicts: analyst bullish but news catalysts net negative"
+        "conflicts": [],
+        "confidence_note": "2/3 sources confirming; Reddit retail data unavailable"
       },
-      "sentiment_summary": "Analyst consensus remains strongly bullish, with a mean target of $231 implying roughly 70% upside and no recent rating changes, while the only news catalyst is a sector-wide selloff tied to an export bill rather than a company-specific problem. Current sentiment is lagging: it reacts to a price decline that has already occurred, so it carries less predictive weight. The candidate SHORT hint is overridden because the composite score of 58 and the large target upside favour a LONG, with the crowd's fear appearing to be a contrarian opportunity rather than a deteriorating fundamental picture. Analyst targets should still be monitored for revision, since the $135 low target sits at the current price.",
+      "sentiment_summary": "Analyst consensus is strongly Buy (yfinance 1.66, Finnhub 82% bullish) with a mean target of $231, implying about 70% upside from $135.6. Sentiment is lagging: the stock is far below its $350 high, yet targets have barely moved over the past month and quarter with zero upgrades or downgrades, so they may reflect pre-selloff assumptions. News is neutral to mixed (Schumer's Hugging Face criticism is regulatory noise rather than a structural threat), and short interest is low, so the SHORT hint is overridden in favour of LONG, with the stale-target risk discounted in the score.",
       "fmp_analyst_signals": {
         "available": true,
         "avg_target_price": 234.86,
@@ -52,46 +48,47 @@
       },
       "news_detail": {
         "found": true,
-        "long_weight": 0.0,
+        "long_weight": 1.0,
         "short_weight": 1.0,
-        "net_score": -1.0,
-        "total_catalysts": 1,
-        "top_catalyst": "Nvidia stock sinks as chip sector falls on export bill heading to Trump's desk"
+        "net_score": 0.0,
+        "total_catalysts": 2,
+        "top_catalyst": "Senator Schumer criticises $13B Hugging Face deal as anticompetitive; a separate analyst downgrade is referenced in market coverage"
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 136.07,
+        "current": 135.615,
         "mean": 231.21103,
         "high": 350.0,
         "low": 135.0,
-        "upside_pct": 69.9
+        "upside_pct": 70.5
       },
       "short_interest": {
         "ratio": 0.95,
         "pct_float": 0.014400001
       },
-      "candidate_score": 5.0,
+      "candidate_score": 6.25,
       "candidate_signals": [
+        "institutional_signal",
         "analyst_upgrade",
         "fresh_catalyst",
-        "unusual_puts(27.3x_vol_oi)",
+        "unusual_puts(20.8x_vol_oi)",
         "sector_momentum",
         "macro_tailwind"
       ]
     },
     {
-      "ticker": "BA",
-      "sentiment_score": 79,
+      "ticker": "COIN",
+      "sentiment_score": 74,
       "direction": "LONG",
-      "analyst_consensus": "Strong Buy",
-      "price_target_upside_pct": 43.1,
+      "analyst_consensus": "Buy (yfinance mean 1.82; Finnhub 69% bullish across 48 analysts)",
+      "price_target_upside_pct": 78.2,
       "news_sentiment": "positive",
-      "short_interest_pct": 0.0,
-      "short_squeeze_risk": "low",
+      "short_interest_pct": 12.7,
+      "short_squeeze_risk": "medium",
       "retail_euphoria_warning": false,
-      "analyst_targets_stale": false,
+      "analyst_targets_stale": true,
       "contrarian_signal": false,
-      "sentiment_type": "leading",
+      "sentiment_type": "mixed",
       "data_conflicts": [],
       "signal_confidence": {
         "level": "medium",
@@ -101,85 +98,9 @@
           "news_catalysts"
         ],
         "conflicts": [],
-        "confidence_note": "2/3 sources confirming"
+        "confidence_note": "2/3 sources confirming; Reddit unavailable; news rests on a single catalyst"
       },
-      "sentiment_summary": "Sentiment is bullish, with yfinance and Finnhub both signalling Strong Buy or bullish consensus and a mean target 43.1% above the current price of $160.85. Positive sentiment is largely forward-looking, anchored on the pending 777X certification tied to the GE engine fix, so it is leading rather than reacting to past price moves. Confidence is capped at medium because the news read rests on a single catalyst, the FMP data includes only one recent target ($153, the low end of the range), and Reddit sentiment is unavailable.",
-      "fmp_analyst_signals": {
-        "available": true,
-        "avg_target_price": 153.0,
-        "target_count": 1,
-        "last_quarter_avg_target": 233.25,
-        "last_year_avg_target": 256.56,
-        "upgrades_recent": 0,
-        "downgrades_recent": 0,
-        "initiations_recent": 0,
-        "upgrade_momentum": "stable"
-      },
-      "analyst_detail": {
-        "yf_label": "Strong Buy",
-        "yf_num_analysts": 28,
-        "fh_strong_buy": 13,
-        "fh_buy": 22,
-        "fh_hold": 3,
-        "fh_sell": 0,
-        "fh_strong_sell": 0,
-        "fh_period": "2026-12-01"
-      },
-      "news_detail": {
-        "found": true,
-        "long_weight": 1.0,
-        "short_weight": 0.0,
-        "net_score": 1.0,
-        "total_catalysts": 1,
-        "top_catalyst": "Boeing says GE engine fix is critical for 777X approval; testing at 75%"
-      },
-      "reddit_detail": null,
-      "price_targets": {
-        "current": 160.85,
-        "mean": 230.10715,
-        "high": 305.0,
-        "low": 153.0,
-        "upside_pct": 43.1
-      },
-      "short_interest": {
-        "ratio": 0.03,
-        "pct_float": 0.00029999999
-      },
-      "candidate_score": 4.5,
-      "candidate_signals": [
-        "institutional_signal",
-        "analyst_upgrade",
-        "fresh_catalyst",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "COIN",
-      "sentiment_score": 71,
-      "direction": "LONG",
-      "analyst_consensus": "Buy",
-      "price_target_upside_pct": 81.2,
-      "news_sentiment": "positive",
-      "short_interest_pct": 12.7,
-      "short_squeeze_risk": "medium",
-      "retail_euphoria_warning": false,
-      "analyst_targets_stale": true,
-      "contrarian_signal": false,
-      "sentiment_type": "mixed",
-      "data_conflicts": [
-        "FMP last-month average target ($118, 2 analysts) sits well below the yfinance mean target ($172.36), suggesting recent target revisions or stale pre-selloff targets in the broader consensus"
-      ],
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "analyst_consensus",
-          "news_catalysts"
-        ],
-        "conflicts": [],
-        "confidence_note": "2/3 sources confirming"
-      },
-      "sentiment_summary": "Analyst consensus is bullish, with a mean target implying 81% upside, and the single news catalyst (Wedbush's positive view on the exchange restructuring) is supportive. Sentiment is mixed in timing: forward-looking analyst bullishness is leading, but the wide target dispersion and the much lower recent FMP average target ($118) suggest the headline mean ($172) may be stale and partly reflect pre-selloff targets that have not been revised. Short interest of 12.7% is below the 20% threshold, so squeeze risk is medium rather than high, and with no retail sentiment data available, the score rests on analyst and news inputs alone.",
+      "sentiment_summary": "Sell-side consensus is strongly bullish, with a mean target of $172 implying 78% upside from $96.73, and the one identified news catalyst (Coinbase's quantum-readiness messaging) is positive. However, the FMP data shows the average target falling from $198 last quarter to $118 last month, which suggests the high-end targets (up to $280) may be stale and not yet revised after a selloff, so the upside is likely overstated. Sentiment is therefore best characterised as mixed: the analyst view is forward-looking (leading), but the target-revision trend indicates it is partly lagging price action, which lowers its predictive weight. Short interest at 12.7% is below the 20% threshold, so squeeze risk is moderate rather than acute.",
       "fmp_analyst_signals": {
         "available": true,
         "avg_target_price": 118.0,
@@ -207,36 +128,37 @@
         "short_weight": 0.0,
         "net_score": 1.0,
         "total_catalysts": 1,
-        "top_catalyst": "Wedbush sees Coinbase exchange restructuring as positive, maintains $127 target"
+        "top_catalyst": "Coinbase CEO says crypto is preparing for quantum computing threat faster than expected"
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 95.14,
+        "current": 96.73,
         "mean": 172.36171,
         "high": 280.0,
         "low": 85.0,
-        "upside_pct": 81.2
+        "upside_pct": 78.2
       },
       "short_interest": {
         "ratio": 2.92,
         "pct_float": 0.1267
       },
-      "candidate_score": 4.0,
+      "candidate_score": 5.25,
       "candidate_signals": [
         "institutional_signal",
         "analyst_upgrade",
         "fresh_catalyst",
+        "sector_momentum",
         "macro_tailwind"
       ]
     },
     {
-      "ticker": "CVX",
-      "sentiment_score": 74,
+      "ticker": "AAPL",
+      "sentiment_score": 68,
       "direction": "LONG",
       "analyst_consensus": "Buy",
-      "price_target_upside_pct": 16.0,
+      "price_target_upside_pct": 2.7,
       "news_sentiment": "positive",
-      "short_interest_pct": 1.4,
+      "short_interest_pct": 1.1,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
       "analyst_targets_stale": false,
@@ -251,82 +173,9 @@
           "news_catalysts"
         ],
         "conflicts": [],
-        "confidence_note": "2/3 sources confirming"
+        "confidence_note": "2/3 sources confirming; Reddit unavailable"
       },
-      "sentiment_summary": "Analyst consensus is Buy (yfinance mean 1.67; Finnhub 81% bullish) with a mean target of $241.52, implying 16.0% upside from $208.26. The only news catalyst is a geopolitical oil spike, which is a current event-driven move rather than a company-specific signal, so the news component is thin and partly lagging. Analyst targets are forward-looking, which makes the overall sentiment mixed-to-leading, with moderate confidence because retail data is unavailable and only one catalyst was found.",
-      "fmp_analyst_signals": {
-        "available": true,
-        "avg_target_price": 256.0,
-        "target_count": 1,
-        "last_quarter_avg_target": 229.45,
-        "last_year_avg_target": 210.93,
-        "upgrades_recent": 0,
-        "downgrades_recent": 0,
-        "initiations_recent": 0,
-        "upgrade_momentum": "stable"
-      },
-      "analyst_detail": {
-        "yf_label": "Buy",
-        "yf_num_analysts": 25,
-        "fh_strong_buy": 8,
-        "fh_buy": 18,
-        "fh_hold": 6,
-        "fh_sell": 0,
-        "fh_strong_sell": 0,
-        "fh_period": "2026-12-01"
-      },
-      "news_detail": {
-        "found": true,
-        "long_weight": 1.0,
-        "short_weight": 0.0,
-        "net_score": 1.0,
-        "total_catalysts": 1,
-        "top_catalyst": "Oil up 3% on Middle East attacks; energy supply disruption narrative"
-      },
-      "reddit_detail": null,
-      "price_targets": {
-        "current": 208.26,
-        "mean": 241.52,
-        "high": 272.0,
-        "low": 202.0,
-        "upside_pct": 16.0
-      },
-      "short_interest": {
-        "ratio": 3.06,
-        "pct_float": 0.014099999
-      },
-      "candidate_score": 3.25,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "AAPL",
-      "sentiment_score": 63,
-      "direction": "LONG",
-      "analyst_consensus": "Buy",
-      "price_target_upside_pct": 2.3,
-      "news_sentiment": "positive",
-      "short_interest_pct": 1.1,
-      "short_squeeze_risk": "low",
-      "retail_euphoria_warning": false,
-      "analyst_targets_stale": false,
-      "contrarian_signal": false,
-      "sentiment_type": "leading",
-      "data_conflicts": [],
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "analyst_consensus",
-          "news_catalysts"
-        ],
-        "conflicts": [],
-        "confidence_note": "2/3 sources confirming; Reddit retail sentiment unavailable, and the news signal rests on a single catalyst"
-      },
-      "sentiment_summary": "Analyst consensus is a moderate Buy (yfinance mean 2.16, Finnhub 65% bullish), and the price targets are consistent across FMP and yfinance at roughly $350. Upside is only 2.3% from $342.59, so the bullish case is modest rather than compelling. Sentiment is leading in nature because it reflects forward-looking analyst positioning rather than a reaction to recent price moves, but it rests on one positive news catalyst and no recent upgrades or downgrades, so conviction is medium.",
+      "sentiment_summary": "Analyst consensus is a Buy (yfinance mean 2.16, Finnhub 65% bullish), but the mean target of $350 implies only 2.7% upside, so the bullish case is modest rather than compelling. News is net positive, though it rests on a single catalyst, and short interest at 1.1% of float is low, so squeeze risk is minimal. Sentiment looks mixed in timing: analyst targets have been unchanged with no recent upgrades or downgrades, so it is neither clearly pricing in future events nor lagging a completed price move, which limits its predictive edge.",
       "fmp_analyst_signals": {
         "available": true,
         "avg_target_price": 350.87,
@@ -354,40 +203,41 @@
         "short_weight": 0.0,
         "net_score": 1.0,
         "total_catalysts": 1,
-        "top_catalyst": "Apple cited as beating Nvidia and Microsoft in recent performance; outlook discussion"
+        "top_catalyst": "Coverage of bullish outlook on Apple heading into 2027"
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 342.59,
+        "current": 341.28,
         "mean": 350.33212,
         "high": 425.0,
         "low": 250.0,
-        "upside_pct": 2.3
+        "upside_pct": 2.7
       },
       "short_interest": {
         "ratio": 3.23,
         "pct_float": 0.0114
       },
-      "candidate_score": 3.25,
+      "candidate_score": 4.25,
       "candidate_signals": [
         "fresh_catalyst",
+        "unusual_puts(16.7x_vol_oi)",
         "sector_momentum",
         "macro_tailwind"
       ]
     },
     {
-      "ticker": "QCOM",
-      "sentiment_score": 49,
-      "direction": "SHORT",
-      "analyst_consensus": "Hold",
-      "price_target_upside_pct": 16.0,
-      "news_sentiment": "negative",
-      "short_interest_pct": 3.6,
+      "ticker": "BA",
+      "sentiment_score": 71,
+      "direction": "LONG",
+      "analyst_consensus": "Strong Buy",
+      "price_target_upside_pct": 42.7,
+      "news_sentiment": "positive",
+      "short_interest_pct": 0.0,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
-      "analyst_targets_stale": false,
+      "analyst_targets_stale": true,
       "contrarian_signal": false,
-      "sentiment_type": "mixed",
+      "sentiment_type": "lagging",
       "data_conflicts": [],
       "signal_confidence": {
         "level": "medium",
@@ -397,142 +247,71 @@
           "news_catalysts"
         ],
         "conflicts": [],
-        "confidence_note": "2/3 sources confirming"
+        "confidence_note": "2/3 sources confirming; Reddit unavailable and news rests on a single catalyst"
       },
-      "sentiment_summary": "Sentiment is marginally bearish (score 49), driven by a single negative catalyst: a sector-wide semiconductor selloff on the US House AI export control bill, which is macro-driven rather than company-specific. Analyst consensus is a Hold with a 16% mean target upside, which partly offsets the news and suggests the bearish tilt is not yet deeply entrenched. Sentiment appears mixed, with the news reacting to a sector event that has already occurred, so its predictive value is limited; short interest is low at 3.6%, so squeeze risk is low.",
+      "sentiment_summary": "Analyst consensus is strongly bullish with a 42.7% implied upside to the $229.75 mean target, and the news scan is net positive, though it rests on a single catalyst (the China used-parts deal). Sentiment looks lagging: the stock has fallen from a last-quarter average target near $233 to $161, and the mean target has likely not been fully revised for that drop, so the upside may overstate current conviction. Short interest is negligible, so squeeze risk is low, and the contrarian signal is off because overall sentiment is already bullish rather than irrationally fearful.",
       "fmp_analyst_signals": {
         "available": true,
-        "avg_target_price": null,
-        "target_count": 0,
-        "last_quarter_avg_target": null,
-        "last_year_avg_target": null,
+        "avg_target_price": 153.0,
+        "target_count": 1,
+        "last_quarter_avg_target": 233.25,
+        "last_year_avg_target": 256.56,
         "upgrades_recent": 0,
         "downgrades_recent": 0,
         "initiations_recent": 0,
         "upgrade_momentum": "stable"
       },
       "analyst_detail": {
-        "yf_label": "Hold",
+        "yf_label": "Strong Buy",
         "yf_num_analysts": 28,
-        "fh_strong_buy": 6,
-        "fh_buy": 12,
-        "fh_hold": 25,
-        "fh_sell": 3,
+        "fh_strong_buy": 13,
+        "fh_buy": 22,
+        "fh_hold": 3,
+        "fh_sell": 0,
         "fh_strong_sell": 0,
         "fh_period": "2026-12-01"
       },
       "news_detail": {
         "found": true,
-        "long_weight": 0.0,
-        "short_weight": 1.0,
-        "net_score": -1.0,
-        "total_catalysts": 1,
-        "top_catalyst": "Semiconductor shares slide as US House clears AI export control bill"
-      },
-      "reddit_detail": null,
-      "price_targets": {
-        "current": 159.865,
-        "mean": 185.42857,
-        "high": 305.0,
-        "low": 100.0,
-        "upside_pct": 16.0
-      },
-      "short_interest": {
-        "ratio": 2.18,
-        "pct_float": 0.0365
-      },
-      "candidate_score": 2.75,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "GS",
-      "sentiment_score": 63,
-      "direction": "LONG",
-      "analyst_consensus": "Buy",
-      "price_target_upside_pct": 24.3,
-      "news_sentiment": "neutral",
-      "short_interest_pct": 2.0,
-      "short_squeeze_risk": "low",
-      "retail_euphoria_warning": false,
-      "analyst_targets_stale": false,
-      "contrarian_signal": false,
-      "sentiment_type": "mixed",
-      "data_conflicts": [],
-      "signal_confidence": {
-        "level": "low",
-        "sources_count": 1,
-        "sources": [
-          "analyst_consensus"
-        ],
-        "conflicts": [],
-        "confidence_note": "1/3 sources confirming"
-      },
-      "sentiment_summary": "Analyst consensus is a Buy (yfinance mean 2.27, Finnhub 55% bullish) with a mean price target of $1010.5, implying 24.3% upside, and FMP targets from the last month and quarter (~$1045 to $1055) corroborate that level. Sentiment is forward-looking in its target-setting but has no recent upgrades or downgrades and no news catalysts, so it is best described as mixed, with limited evidence of pre-event positioning. Short interest is low at 2.0% of float, so there is little squeeze risk and no warranted-skepticism signal, but with only one of three sources confirming, the LONG bias should be treated as low confidence.",
-      "fmp_analyst_signals": {
-        "available": true,
-        "avg_target_price": 1055.0,
-        "target_count": 2,
-        "last_quarter_avg_target": 1045.25,
-        "last_year_avg_target": 1073.83,
-        "upgrades_recent": 0,
-        "downgrades_recent": 0,
-        "initiations_recent": 0,
-        "upgrade_momentum": "stable"
-      },
-      "analyst_detail": {
-        "yf_label": "Buy",
-        "yf_num_analysts": 21,
-        "fh_strong_buy": 6,
-        "fh_buy": 12,
-        "fh_hold": 14,
-        "fh_sell": 0,
-        "fh_strong_sell": 1,
-        "fh_period": "2026-12-01"
-      },
-      "news_detail": {
-        "found": false,
-        "long_weight": 0.0,
+        "long_weight": 1.0,
         "short_weight": 0.0,
-        "net_score": 0.0,
-        "total_catalysts": 0,
-        "top_catalyst": null
+        "net_score": 1.0,
+        "total_catalysts": 1,
+        "top_catalyst": "Boeing signs China parts deal for certified used material programs"
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 813.2,
-        "mean": 1010.5238,
-        "high": 1250.0,
-        "low": 730.0,
-        "upside_pct": 24.3
+        "current": 160.99,
+        "mean": 229.75,
+        "high": 305.0,
+        "low": 153.0,
+        "upside_pct": 42.7
       },
       "short_interest": {
-        "ratio": 2.27,
-        "pct_float": 0.0199
+        "ratio": 0.03,
+        "pct_float": 0.00029999999
       },
-      "candidate_score": 2.75,
+      "candidate_score": 4.25,
       "candidate_signals": [
         "institutional_signal",
         "analyst_upgrade",
+        "fresh_catalyst",
         "macro_tailwind"
       ]
     },
     {
       "ticker": "C",
-      "sentiment_score": 67,
+      "sentiment_score": 71,
       "direction": "LONG",
       "analyst_consensus": "Strong Buy",
-      "price_target_upside_pct": 33.7,
+      "price_target_upside_pct": 34.1,
       "news_sentiment": "neutral",
       "short_interest_pct": 0.0,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
       "analyst_targets_stale": false,
       "contrarian_signal": false,
-      "sentiment_type": "mixed",
+      "sentiment_type": "leading",
       "data_conflicts": [],
       "signal_confidence": {
         "level": "low",
@@ -543,7 +322,7 @@
         "conflicts": [],
         "confidence_note": "1/3 sources confirming"
       },
-      "sentiment_summary": "Analyst consensus is strongly bullish (yfinance Strong Buy at 1.48; Finnhub 83% bullish across 30 analysts), with a mean target of $147.60 implying 33.7% upside from $110.38. Sentiment is forward-looking, since targets price in future earnings, but there are no recent upgrades or downgrades (momentum is stable) and no news catalysts were found, so the signal is not yet confirmed by price action or events. Short interest is negligible, so squeeze risk is low, and no retail sentiment data is available. Targets are not clearly stale, but the single-analyst FMP reading and low signal confidence warrant caution. The sentiment is not fearful enough to qualify as a contrarian setup.",
+      "sentiment_summary": "Analyst consensus is strongly bullish, with yfinance at Strong Buy (mean 1.48) and Finnhub at 83% bullish, and the mean target of $147.60 implies 34.1% upside from $110.08. This is leading sentiment: forward-looking target and rating positioning rather than a reaction to a recent price collapse, though the targets are not clearly stale and the single FMP target ($156) adds thin support. Confidence is low because only one of three sources is confirming, news catalysts are neutral with none found, and Reddit data is unavailable, so the LONG direction rests mainly on analyst expectations.",
       "fmp_analyst_signals": {
         "available": true,
         "avg_target_price": 156.0,
@@ -575,20 +354,95 @@
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 110.375,
+        "current": 110.08,
         "mean": 147.60417,
         "high": 170.0,
         "low": 127.0,
-        "upside_pct": 33.7
+        "upside_pct": 34.1
       },
       "short_interest": {
         "ratio": 0.04,
         "pct_float": 0.00029999999
       },
-      "candidate_score": 2.75,
+      "candidate_score": 4.0,
       "candidate_signals": [
         "institutional_signal",
         "analyst_upgrade",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "GS",
+      "sentiment_score": 67,
+      "direction": "LONG",
+      "analyst_consensus": "Buy",
+      "price_target_upside_pct": 25.2,
+      "news_sentiment": "positive",
+      "short_interest_pct": 2.0,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": true,
+      "contrarian_signal": false,
+      "sentiment_type": "mixed",
+      "data_conflicts": [],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [],
+        "confidence_note": "2/3 sources confirming"
+      },
+      "sentiment_summary": "Analyst consensus is a Buy with a $1,010 mean target implying about 25% upside, and the news signal is mildly positive (net +0.2) on a single catalyst. Sentiment is partly leading, since targets look forward, but partly lagging: the quarterly average target of $1,045 sits well above the current $807 price, which suggests targets may predate a recent selloff and have not been fully revised. Short interest is low at 2.0% of float, so squeeze risk is minimal and the LONG direction rests mainly on analyst support rather than on a crowded-short dynamic.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 1010.0,
+        "target_count": 1,
+        "last_quarter_avg_target": 1045.25,
+        "last_year_avg_target": 1073.83,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 21,
+        "fh_strong_buy": 6,
+        "fh_buy": 12,
+        "fh_hold": 14,
+        "fh_sell": 0,
+        "fh_strong_sell": 1,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 0.2,
+        "short_weight": 0.0,
+        "net_score": 0.2,
+        "total_catalysts": 1,
+        "top_catalyst": "GM gained 10% in a week on Goldman Sachs and Nasdaq-100 debut"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 807.305,
+        "mean": 1010.5238,
+        "high": 1250.0,
+        "low": 730.0,
+        "upside_pct": 25.2
+      },
+      "short_interest": {
+        "ratio": 2.27,
+        "pct_float": 0.0199
+      },
+      "candidate_score": 4.0,
+      "candidate_signals": [
+        "institutional_signal",
+        "analyst_upgrade",
+        "sector_momentum",
         "macro_tailwind"
       ]
     },
@@ -596,15 +450,15 @@
       "ticker": "MS",
       "sentiment_score": 64,
       "direction": "LONG",
-      "analyst_consensus": "Buy",
-      "price_target_upside_pct": 24.5,
+      "analyst_consensus": "buy",
+      "price_target_upside_pct": 25.8,
       "news_sentiment": "neutral",
       "short_interest_pct": null,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
       "analyst_targets_stale": false,
       "contrarian_signal": false,
-      "sentiment_type": "leading",
+      "sentiment_type": "mixed",
       "data_conflicts": [],
       "signal_confidence": {
         "level": "low",
@@ -615,7 +469,7 @@
         "conflicts": [],
         "confidence_note": "1/3 sources confirming"
       },
-      "sentiment_summary": "Analyst consensus is a Buy (yfinance mean 2.23 across 22 analysts; Finnhub 62% bullish across 34) with a mean target of $208.91, implying 24.5% upside from $167.82. This sentiment is leading rather than lagging, since it reflects forward-looking valuation views rather than a reaction to recent price moves. Confidence is low: no news catalysts were found, short interest and FMP data are unavailable, and Reddit sentiment is disabled, so the bullish signal rests on analyst positioning alone.",
+      "sentiment_summary": "Analyst consensus is moderately bullish, with yfinance (mean 2.23) and Finnhub (62% bullish) agreeing on a buy stance and a mean target about 26% above the $166.12 price. The sentiment is forward-looking in its target-based component, but the absence of recent upgrades or downgrades and neutral news flow means there is no fresh catalyst confirming it, so it is best treated as mixed rather than clearly leading. Signal confidence is low because only one of three sources is available, and short interest and retail sentiment data are missing, so the LONG direction rests mainly on analyst positioning.",
       "fmp_analyst_signals": {
         "available": true,
         "avg_target_price": null,
@@ -647,36 +501,37 @@
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 167.82,
+        "current": 166.12,
         "mean": 208.90909,
         "high": 262.0,
         "low": 185.0,
-        "upside_pct": 24.5
+        "upside_pct": 25.8
       },
       "short_interest": {
         "ratio": 0.0,
         "pct_float": 0.0
       },
-      "candidate_score": 2.75,
+      "candidate_score": 4.0,
       "candidate_signals": [
         "institutional_signal",
         "analyst_upgrade",
+        "sector_momentum",
         "macro_tailwind"
       ]
     },
     {
-      "ticker": "GOOGL",
-      "sentiment_score": 79,
+      "ticker": "CRM",
+      "sentiment_score": 72,
       "direction": "LONG",
-      "analyst_consensus": "Strong Buy",
-      "price_target_upside_pct": 35.3,
+      "analyst_consensus": "Buy (bullish consensus; yfinance mean 1.69, Finnhub bullish 0.73)",
+      "price_target_upside_pct": 59.7,
       "news_sentiment": "positive",
-      "short_interest_pct": 1.5,
+      "short_interest_pct": 3.3,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
-      "analyst_targets_stale": false,
+      "analyst_targets_stale": true,
       "contrarian_signal": false,
-      "sentiment_type": "leading",
+      "sentiment_type": "mixed",
       "data_conflicts": [],
       "signal_confidence": {
         "level": "medium",
@@ -686,9 +541,243 @@
           "news_catalysts"
         ],
         "conflicts": [],
-        "confidence_note": "2/3 sources confirming"
+        "confidence_note": "2/3 sources confirming; FMP analyst data unavailable (0 analysts), and Reddit sentiment disabled"
       },
-      "sentiment_summary": "Analyst consensus is Strong Buy across both yfinance (mean 1.41, 56 analysts) and Finnhub (87% bullish), with a mean target of $391.76 implying 35.3% upside from $289.58. Sentiment is forward-looking and rests on a single positive catalyst (the Opera search distribution renewal), so the news signal is thin. FMP targets are unchanged quarter over quarter with no rating changes, so some targets may be stale, though no evidence of a recent price collapse suggests they are outdated. Because sentiment is bullish rather than fearful, this is leading sentiment with no contrarian setup, and short interest at 1.5% gives low squeeze risk.",
+      "sentiment_summary": "Analyst consensus is a Buy with a mean target of $244.93, implying roughly 60% upside from $153.40, and the single news catalyst (a 2027 outlook favouring software over AI) is supportive. The high target of $475 against a $145 low suggests many targets predate the recent price decline and may not yet be revised, so the upside is probably overstated and the sentiment is partly lagging. Short interest is low at 3.3%, so squeeze risk is limited, and no contrarian signal is present because there is no evidence of crowd fear.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": null,
+        "target_count": 0,
+        "last_quarter_avg_target": null,
+        "last_year_avg_target": null,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 54,
+        "fh_strong_buy": 15,
+        "fh_buy": 26,
+        "fh_hold": 14,
+        "fh_sell": 0,
+        "fh_strong_sell": 1,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 1.0,
+        "short_weight": 0.0,
+        "net_score": 1.0,
+        "total_catalysts": 1,
+        "top_catalyst": "2027 outlook calls for continued rotation away from AI, favouring software stocks"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 153.4,
+        "mean": 244.93388,
+        "high": 475.0,
+        "low": 145.0,
+        "upside_pct": 59.7
+      },
+      "short_interest": {
+        "ratio": 3.08,
+        "pct_float": 0.032899998
+      },
+      "candidate_score": 3.75,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "sentiment_score": 68,
+      "direction": "LONG",
+      "analyst_consensus": "Strong Buy",
+      "price_target_upside_pct": 39.4,
+      "news_sentiment": "negative",
+      "short_interest_pct": 1.1,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "mixed",
+      "data_conflicts": [
+        "analyst bullish but news catalysts net negative"
+      ],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [
+          "analyst bullish but news catalysts net negative"
+        ],
+        "confidence_note": "2/3 sources confirming; conflicts: analyst bullish but news catalysts net negative"
+      },
+      "sentiment_summary": "Analyst sentiment is strongly bullish (Strong Buy consensus across 54 yfinance and 64 Finnhub analysts, mean target $635 implying 39% upside), and FMP's quarterly target average of $642 corroborates that the targets are current rather than stale. The sole news catalyst is a bearish CEO warning about AI-driven 'permanent tax' risks, which is a forward-looking structural concern rather than a pure price-driven reaction, so the sentiment is mixed: analyst positioning looks leading, while the narrative risk is still being priced. Short interest is negligible at 1.1% of float, so squeeze risk is low and the bullish case rests on fundamentals and target upside rather than positioning.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 710.0,
+        "target_count": 1,
+        "last_quarter_avg_target": 642.29,
+        "last_year_avg_target": 586.06,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Strong Buy",
+        "yf_num_analysts": 54,
+        "fh_strong_buy": 22,
+        "fh_buy": 40,
+        "fh_hold": 2,
+        "fh_sell": 0,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 0.0,
+        "short_weight": 1.0,
+        "net_score": -1.0,
+        "total_catalysts": 1,
+        "top_catalyst": "CEO warns AI advances risk a 'permanent tax' on businesses"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 455.808,
+        "mean": 635.32465,
+        "high": 870.0,
+        "low": 440.0,
+        "upside_pct": 39.4
+      },
+      "short_interest": {
+        "ratio": 2.69,
+        "pct_float": 0.0108
+      },
+      "candidate_score": 3.5,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "AMD",
+      "sentiment_score": 64,
+      "direction": "LONG",
+      "analyst_consensus": "Strong Buy",
+      "price_target_upside_pct": 35.4,
+      "news_sentiment": "negative",
+      "short_interest_pct": 2.7,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": true,
+      "contrarian_signal": true,
+      "sentiment_type": "lagging",
+      "data_conflicts": [
+        "analyst bullish but news catalysts net negative"
+      ],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [
+          "analyst bullish but news catalysts net negative"
+        ],
+        "confidence_note": "2/3 sources confirming; conflicts: analyst bullish but news catalysts net negative"
+      },
+      "sentiment_summary": "Analyst sentiment is strongly bullish (Strong Buy consensus, 35% implied upside to a $643 mean target), but news flow is net negative, driven by a single sector-wide study on AI chip stocks shedding value since October. Sentiment is lagging: it reflects the drawdown that has already occurred, and the analyst targets have not been revised in the last quarter (zero upgrades or downgrades), so they may predate the selloff and overstate upside. Short interest is low at 2.7% of float, so squeeze risk is limited; the contrarian LONG case rests on fear being sector-driven rather than company-specific, which should be validated against updated targets.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 648.82,
+        "target_count": 22,
+        "last_quarter_avg_target": 648.82,
+        "last_year_avg_target": 547.17,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Strong Buy",
+        "yf_num_analysts": 49,
+        "fh_strong_buy": 17,
+        "fh_buy": 34,
+        "fh_hold": 8,
+        "fh_sell": 0,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 0.0,
+        "short_weight": 1.0,
+        "net_score": -1.0,
+        "total_catalysts": 1,
+        "top_catalyst": "Study shows AI chip stocks have shed up to half their value since October"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 475.045,
+        "mean": 643.3347,
+        "high": 1250.0,
+        "low": 500.0,
+        "upside_pct": 35.4
+      },
+      "short_interest": {
+        "ratio": 0.97,
+        "pct_float": 0.0273
+      },
+      "candidate_score": 3.5,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "sentiment_score": 63,
+      "direction": "LONG",
+      "analyst_consensus": "Strong Buy",
+      "price_target_upside_pct": 36.2,
+      "news_sentiment": "negative",
+      "short_interest_pct": 1.5,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "mixed",
+      "data_conflicts": [
+        "analyst bullish but news catalysts net negative"
+      ],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [
+          "analyst bullish but news catalysts net negative"
+        ],
+        "confidence_note": "2/3 sources confirming; conflicts: analyst bullish but news catalysts net negative"
+      },
+      "sentiment_summary": "Analyst sentiment is strongly bullish, with a Strong Buy consensus from 56 yfinance analysts, a bullish Finnhub reading, and a mean target implying 36.2% upside. The only news catalyst is a Meta-focused story about profit-taking in AI stocks, which is weakly relevant to GOOGL and carries little weight. Because the analyst view is forward-looking while the news reflects a sector move that has already happened, sentiment is best classed as mixed; the analyst signal is the leading component and drives the LONG bias, though targets have not been revised recently (no upgrades or downgrades, flat FMP target), so the upside should be treated with some caution.",
       "fmp_analyst_signals": {
         "available": true,
         "avg_target_price": 387.88,
@@ -712,120 +801,44 @@
       },
       "news_detail": {
         "found": true,
-        "long_weight": 1.0,
-        "short_weight": 0.0,
-        "net_score": 1.0,
+        "long_weight": 0.0,
+        "short_weight": 1.0,
+        "net_score": -1.0,
         "total_catalysts": 1,
-        "top_catalyst": "Opera and Google renew search distribution agreement"
+        "top_catalyst": "Meta gained 11% in a week as AI stocks bounced, raising the question of taking profits"
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 289.575,
+        "current": 287.6223,
         "mean": 391.76465,
         "high": 500.0,
         "low": 300.0,
-        "upside_pct": 35.3
+        "upside_pct": 36.2
       },
       "short_interest": {
         "ratio": 2.13,
         "pct_float": 0.0149
       },
-      "candidate_score": 2.75,
+      "candidate_score": 3.5,
       "candidate_signals": [
+        "analyst_upgrade",
         "fresh_catalyst",
         "sector_momentum",
         "macro_tailwind"
       ]
     },
     {
-      "ticker": "PLTR",
-      "sentiment_score": 52,
+      "ticker": "UNH",
+      "sentiment_score": 61,
       "direction": "LONG",
-      "analyst_consensus": "Buy",
-      "price_target_upside_pct": 8.8,
+      "analyst_consensus": "Buy (yfinance mean 1.52 across 26 analysts; Finnhub bullish 0.85 across 33 analysts)",
+      "price_target_upside_pct": 33.4,
       "news_sentiment": "negative",
-      "short_interest_pct": 2.5,
+      "short_interest_pct": 1.6,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
-      "analyst_targets_stale": false,
-      "contrarian_signal": false,
-      "sentiment_type": "mixed",
-      "data_conflicts": [
-        "analyst bullish but news catalysts net negative"
-      ],
-      "signal_confidence": {
-        "level": "medium",
-        "sources_count": 2,
-        "sources": [
-          "analyst_consensus",
-          "news_catalysts"
-        ],
-        "conflicts": [
-          "analyst bullish but news catalysts net negative"
-        ],
-        "confidence_note": "2/3 sources confirming; conflicts: analyst bullish but news catalysts net negative"
-      },
-      "sentiment_summary": "Overall sentiment is near neutral with a modest bullish tilt (score 52): analyst consensus is Buy (yfinance mean 1.73, Finnhub 76% bullish) with about 8.8% upside to the mean target, while the only news catalyst is a single bearish headline (Michael Burry reportedly shorting again). The direction is overridden from the SHORT hint to LONG because the analyst signal dominates and the news rests on one unconfirmed item, but conviction is low. Sentiment is mixed rather than clearly leading or lagging: the Burry short is a forward-looking, rumour-type signal, while the analyst consensus reflects prior views, and the FMP target of $238 suggests targets are not stale.",
-      "fmp_analyst_signals": {
-        "available": true,
-        "avg_target_price": 238.17,
-        "target_count": 18,
-        "last_quarter_avg_target": 238.17,
-        "last_year_avg_target": 207.6,
-        "upgrades_recent": 0,
-        "downgrades_recent": 0,
-        "initiations_recent": 0,
-        "upgrade_momentum": "stable"
-      },
-      "analyst_detail": {
-        "yf_label": "Buy",
-        "yf_num_analysts": 32,
-        "fh_strong_buy": 12,
-        "fh_buy": 20,
-        "fh_hold": 8,
-        "fh_sell": 1,
-        "fh_strong_sell": 1,
-        "fh_period": "2026-12-01"
-      },
-      "news_detail": {
-        "found": true,
-        "long_weight": 0.0,
-        "short_weight": 1.0,
-        "net_score": -1.0,
-        "total_catalysts": 1,
-        "top_catalyst": "Michael Burry reportedly shorting Palantir again"
-      },
-      "reddit_detail": null,
-      "price_targets": {
-        "current": 205.99,
-        "mean": 224.05844,
-        "high": 274.0,
-        "low": 80.0,
-        "upside_pct": 8.8
-      },
-      "short_interest": {
-        "ratio": 2.04,
-        "pct_float": 0.024500001
-      },
-      "candidate_score": 2.75,
-      "candidate_signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ]
-    },
-    {
-      "ticker": "TSLA",
-      "sentiment_score": 44,
-      "direction": "SHORT",
-      "analyst_consensus": "Buy",
-      "price_target_upside_pct": 4.4,
-      "news_sentiment": "negative",
-      "short_interest_pct": 1.9,
-      "short_squeeze_risk": "low",
-      "retail_euphoria_warning": false,
-      "analyst_targets_stale": false,
-      "contrarian_signal": false,
+      "analyst_targets_stale": true,
+      "contrarian_signal": true,
       "sentiment_type": "lagging",
       "data_conflicts": [
         "analyst bullish but news catalysts net negative"
@@ -842,13 +855,13 @@
         ],
         "confidence_note": "2/3 sources confirming; conflicts: analyst bullish but news catalysts net negative"
       },
-      "sentiment_summary": "Analyst consensus is Buy, but the mean price target implies only 4.4% upside, which is too thin to offset the net-negative news tone and supports a modestly bearish score of 44. The one catalyst found, a 19% SpaceX-driven gain prompting profit-taking, is a reaction to a move that has already happened, so current sentiment is lagging and carries limited predictive weight. Short interest is low at 1.9% of float, so squeeze risk is low and the SHORT lean rests on sentiment rather than positioning; Reddit data is unavailable, so retail sentiment cannot be checked.",
+      "sentiment_summary": "Sell-side consensus is strongly bullish, with a mean target implying roughly 33% upside, but the only news catalyst is a single critical comment from Mark Cuban, which carries little fundamental weight. Current sentiment appears lagging: the price has already fallen well below the high target of $531, and the FMP target data (one recent analyst at $500, quarterly average $478) suggests the targets may not yet reflect the recent selloff. Short interest is low at 1.6% of float, so squeeze risk is minimal, and the mix points to a moderate LONG bias with limited predictive weight from the sentiment signal alone.",
       "fmp_analyst_signals": {
         "available": true,
-        "avg_target_price": 405.25,
-        "target_count": 4,
-        "last_quarter_avg_target": 407.06,
-        "last_year_avg_target": 440.28,
+        "avg_target_price": 500.0,
+        "target_count": 1,
+        "last_quarter_avg_target": 478.14,
+        "last_year_avg_target": 450.47,
         "upgrades_recent": 0,
         "downgrades_recent": 0,
         "initiations_recent": 0,
@@ -856,11 +869,11 @@
       },
       "analyst_detail": {
         "yf_label": "Buy",
-        "yf_num_analysts": 43,
-        "fh_strong_buy": 9,
-        "fh_buy": 21,
-        "fh_hold": 23,
-        "fh_sell": 1,
+        "yf_num_analysts": 26,
+        "fh_strong_buy": 8,
+        "fh_buy": 20,
+        "fh_hold": 5,
+        "fh_sell": 0,
         "fh_strong_sell": 0,
         "fh_period": "2026-12-01"
       },
@@ -870,32 +883,34 @@
         "short_weight": 1.0,
         "net_score": -1.0,
         "total_catalysts": 1,
-        "top_catalyst": "SpaceX gained 19% in a month, raising take-profit vs buy-more debate"
+        "top_catalyst": "Mark Cuban criticises health insurers, describing hospitals as turned into 'subprime lenders'"
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 389.87,
-        "mean": 406.90814,
-        "high": 600.0,
-        "low": 128.11,
-        "upside_pct": 4.4
+        "current": 348.23,
+        "mean": 464.69345,
+        "high": 531.0,
+        "low": 354.03,
+        "upside_pct": 33.4
       },
       "short_interest": {
-        "ratio": 1.74,
-        "pct_float": 0.0195
+        "ratio": 1.65,
+        "pct_float": 0.0155
       },
-      "candidate_score": 2.5,
+      "candidate_score": 3.5,
       "candidate_signals": [
+        "analyst_upgrade",
         "fresh_catalyst",
+        "sector_momentum",
         "macro_tailwind"
       ]
     },
     {
       "ticker": "AVGO",
-      "sentiment_score": 71,
+      "sentiment_score": 72,
       "direction": "LONG",
       "analyst_consensus": "Strong Buy",
-      "price_target_upside_pct": 30.6,
+      "price_target_upside_pct": 27.1,
       "news_sentiment": "neutral",
       "short_interest_pct": 1.3,
       "short_squeeze_risk": "low",
@@ -913,7 +928,7 @@
         "conflicts": [],
         "confidence_note": "1/3 sources confirming"
       },
-      "sentiment_summary": "Analyst sentiment is strongly bullish, with yfinance at Strong Buy (mean 1.27 across 47 analysts), Finnhub at 0.93 bullish across 57 analysts, and a mean target of $502 implying roughly 31% upside from $384.29. This is forward-looking positioning rather than a reaction to a completed price move, so it is leading in nature. Confidence is low because no news catalysts were found, FMP shows no recent rating changes, and Reddit data is unavailable, so the signal rests on a single source family. Short interest at 1.3% of float is too low to be a meaningful squeeze factor, and there is no evidence of irrational fear that would support a contrarian reading.",
+      "sentiment_summary": "Analyst consensus is strongly bullish (yfinance Strong Buy, mean 1.27; Finnhub 93% bullish across 57 analysts), implying a 27.1% upside to the $502 mean target from $394.93. News flow is neutral with no catalysts detected, and short interest is low at 1.3% of float, so squeeze risk is low. Sentiment is leading in nature because it reflects forward-looking analyst views rather than reaction to price moves, but the signal rests on a single confirming source with FMP and Reddit data unavailable, so confidence is low.",
       "fmp_analyst_signals": {
         "available": true,
         "avg_target_price": null,
@@ -945,38 +960,112 @@
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 384.29,
+        "current": 394.925,
         "mean": 502.06512,
         "high": 690.0,
         "low": 350.0,
-        "upside_pct": 30.6
+        "upside_pct": 27.1
       },
       "short_interest": {
         "ratio": 1.86,
         "pct_float": 0.0128999995
       },
-      "candidate_score": 2.5,
+      "candidate_score": 3.25,
       "candidate_signals": [
+        "analyst_upgrade",
         "insider_buying",
         "sector_momentum",
         "macro_tailwind"
       ]
     },
     {
-      "ticker": "JNJ",
-      "sentiment_score": 57,
+      "ticker": "LLY",
+      "sentiment_score": 72,
       "direction": "LONG",
       "analyst_consensus": "Buy",
-      "price_target_upside_pct": 12.2,
+      "price_target_upside_pct": 15.3,
       "news_sentiment": "mixed",
-      "short_interest_pct": 1.1,
+      "short_interest_pct": 0.9,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
       "analyst_targets_stale": false,
       "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "data_conflicts": [],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [],
+        "confidence_note": "2/3 sources confirming"
+      },
+      "sentiment_summary": "Analyst consensus is clearly bullish (yfinance mean 1.625 across 30 analysts, Finnhub 0.81 bullish across 37), with a mean target implying 15.3% upside to $1,531. Short interest is low at 0.9% of float, so squeeze risk is low and the short base is not a meaningful bearish signal. Sentiment is leading rather than lagging because the ratings and targets are forward-looking, but the single news catalyst (oral GLP-1 competition questioning Lilly's investor implications) is only mildly positive and reflects a forward competitive risk that the market has not yet resolved. Reddit data is unavailable, and there is no evidence of a fear-driven selloff, so the contrarian signal is not triggered.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": null,
+        "target_count": 0,
+        "last_quarter_avg_target": null,
+        "last_year_avg_target": null,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 30,
+        "fh_strong_buy": 11,
+        "fh_buy": 19,
+        "fh_hold": 6,
+        "fh_sell": 1,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 1.0,
+        "short_weight": 0.0,
+        "net_score": 1.0,
+        "total_catalysts": 1,
+        "top_catalyst": "Oral GLP-1 approval coverage questioning Eli Lilly's investor implications"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 1328.62,
+        "mean": 1531.4257,
+        "high": 1795.0,
+        "low": 960.0,
+        "upside_pct": 15.3
+      },
+      "short_interest": {
+        "ratio": 2.42,
+        "pct_float": 0.0089
+      },
+      "candidate_score": 3.25,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "ORCL",
+      "sentiment_score": 73,
+      "direction": "LONG",
+      "analyst_consensus": "Strong Buy",
+      "price_target_upside_pct": 74.7,
+      "news_sentiment": "positive",
+      "short_interest_pct": 2.6,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": true,
+      "contrarian_signal": false,
       "sentiment_type": "mixed",
       "data_conflicts": [
-        "analyst bullish but news catalysts net negative"
+        "FMP reports 0 price-target analysts while yfinance reports 41, so FMP target coverage is missing rather than conflicting"
       ],
       "signal_confidence": {
         "level": "medium",
@@ -985,18 +1074,89 @@
           "analyst_consensus",
           "news_catalysts"
         ],
-        "conflicts": [
-          "analyst bullish but news catalysts net negative"
-        ],
-        "confidence_note": "2/3 sources confirming; conflicts: analyst bullish but news catalysts net negative"
+        "conflicts": [],
+        "confidence_note": "2/3 sources confirming"
       },
-      "sentiment_summary": "Analyst sentiment is moderately bullish, with a Buy consensus (yfinance mean 1.96, Finnhub 0.7 bullish) and a mean target of $286 implying 12.2% upside, though upside is below the 15% contrarian threshold. The single news catalyst (Gilead's competing FDA-approved cell therapy) is mildly negative and short-weighted, but it is one item and does not signal a structural company-specific problem. Sentiment is therefore mixed: forward-looking analyst views lean long, while the news flow leans slightly short, and the SHORT hint is overridden because the aggregate score is above 50. Short interest is low at 1.1% of float, so squeeze risk is minimal, and the FMP target ($281, one analyst) is close to consensus, so targets do not appear stale.",
+      "sentiment_summary": "Analyst consensus is strongly bullish, with a mean target of $204 implying 74.7% upside from $116.89, and the single news catalyst is modestly positive. Because the $400 high target and wide dispersion suggest some targets predate the price decline, the upside may be overstated, and the sentiment is best read as mixed: partly leading (analysts looking through to future cash flow) and partly lagging (ratings anchored to earlier prices). Short interest is low at 2.6%, so squeeze risk is minimal and the LONG bias rests on fundamentals rather than positioning.",
       "fmp_analyst_signals": {
         "available": true,
-        "avg_target_price": 281.0,
-        "target_count": 1,
-        "last_quarter_avg_target": 280.3,
-        "last_year_avg_target": 268.6,
+        "avg_target_price": null,
+        "target_count": 0,
+        "last_quarter_avg_target": null,
+        "last_year_avg_target": null,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Strong Buy",
+        "yf_num_analysts": 41,
+        "fh_strong_buy": 15,
+        "fh_buy": 25,
+        "fh_hold": 6,
+        "fh_sell": 1,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 0.2,
+        "short_weight": 0.0,
+        "net_score": 0.2,
+        "total_catalysts": 1,
+        "top_catalyst": "Oracle targets $30B cash flow as stock trades at a discount"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 116.89,
+        "mean": 204.25269,
+        "high": 400.0,
+        "low": 100.0,
+        "upside_pct": 74.7
+      },
+      "short_interest": {
+        "ratio": 1.31,
+        "pct_float": 0.025999999
+      },
+      "candidate_score": 2.75,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "sentiment_score": 71,
+      "direction": "LONG",
+      "analyst_consensus": "Buy",
+      "price_target_upside_pct": 12.0,
+      "news_sentiment": "positive",
+      "short_interest_pct": 1.1,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "data_conflicts": [],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [],
+        "confidence_note": "2/3 sources confirming"
+      },
+      "sentiment_summary": "Analyst consensus is a Buy (yfinance mean 1.96, Finnhub 70% bullish across 30 analysts) with a mean target of $285.76, implying 12.0% upside from $255.19. The single news catalyst (a reported $1.1B AI cancer deal and myeloma trial data) is positive, and short interest is low at 1.1% of float, so squeeze risk is minimal. Sentiment is leading rather than lagging because it reflects forward-looking pipeline and deal developments, not a reaction to a price move; the FMP target trend has drifted down from $277.73 to $266.50 over the last quarter to month, so the mean target should be treated as slightly soft and the upside as moderate rather than compelling.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 266.5,
+        "target_count": 2,
+        "last_quarter_avg_target": 277.73,
+        "last_year_avg_target": 268.27,
         "upgrades_recent": 0,
         "downgrades_recent": 0,
         "initiations_recent": 0,
@@ -1014,38 +1174,404 @@
       },
       "news_detail": {
         "found": true,
-        "long_weight": 0.0,
-        "short_weight": 1.0,
-        "net_score": -1.0,
+        "long_weight": 1.0,
+        "short_weight": 0.0,
+        "net_score": 1.0,
         "total_catalysts": 1,
-        "top_catalyst": "Gilead's newly FDA-approved blood cancer cell therapy enters crowded race"
+        "top_catalyst": "Reported $1.1B AI cancer deal, alongside myeloma trial data and a broad-market note on J&J leading a new blood cancer drug class"
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 255.0775,
-        "mean": 286.12,
+        "current": 255.185,
+        "mean": 285.75635,
         "high": 320.0,
         "low": 220.0,
-        "upside_pct": 12.2
+        "upside_pct": 12.0
       },
       "short_interest": {
         "ratio": 2.74,
         "pct_float": 0.0107
       },
-      "candidate_score": 2.0,
+      "candidate_score": 2.75,
       "candidate_signals": [
         "fresh_catalyst",
+        "sector_momentum",
         "macro_tailwind"
       ]
     },
     {
-      "ticker": "AMZN",
-      "sentiment_score": 75,
+      "ticker": "BAC",
+      "sentiment_score": 72,
       "direction": "LONG",
-      "analyst_consensus": "Strong Buy",
-      "price_target_upside_pct": 20.51,
-      "news_sentiment": "positive",
+      "analyst_consensus": "Buy",
+      "price_target_upside_pct": 31.2,
+      "news_sentiment": "neutral",
+      "short_interest_pct": null,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "data_conflicts": [],
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "analyst_consensus"
+        ],
+        "conflicts": [],
+        "confidence_note": "1/3 sources confirming"
+      },
+      "sentiment_summary": "Analyst sentiment is strongly bullish, with yfinance (mean 1.58, 23 analysts) and Finnhub (80% bullish, 30 analysts) agreeing, and a mean target of $61.20 implying 31.2% upside. This sentiment is leading rather than lagging, since forward-looking price targets are pricing in expected earnings and valuation recovery rather than reacting to a recent price move. Confidence is low because news catalysts are absent, short interest and retail data are unavailable, and only one of three sources is confirmed, so the LONG bias rests mainly on analyst positioning.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 63.64,
+        "target_count": 11,
+        "last_quarter_avg_target": 63.64,
+        "last_year_avg_target": 63.91,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 23,
+        "fh_strong_buy": 7,
+        "fh_buy": 17,
+        "fh_hold": 6,
+        "fh_sell": 0,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": false,
+        "long_weight": 0.0,
+        "short_weight": 0.0,
+        "net_score": 0.0,
+        "total_catalysts": 0,
+        "top_catalyst": null
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 46.635,
+        "mean": 61.19565,
+        "high": 71.0,
+        "low": 54.0,
+        "upside_pct": 31.2
+      },
+      "short_interest": {
+        "ratio": 0.0,
+        "pct_float": 0.0
+      },
+      "candidate_score": 2.5,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "WFC",
+      "sentiment_score": 68,
+      "direction": "LONG",
+      "analyst_consensus": "Buy",
+      "price_target_upside_pct": 23.3,
+      "news_sentiment": "neutral",
+      "short_interest_pct": null,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "data_conflicts": [],
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "analyst_consensus"
+        ],
+        "conflicts": [],
+        "confidence_note": "1/3 sources confirming"
+      },
+      "sentiment_summary": "Analyst consensus is Buy across yfinance (mean 1.71, 26 analysts) and Finnhub (69% bullish, 32 analysts), with a mean target of $96.96 implying 23.3% upside from $78.62. Current sentiment is leading rather than lagging: it reflects forward-looking target revisions rather than a reaction to a recent price collapse, and no downgrades or negative catalysts have been recorded. Signal confidence is low because only one source is confirmed, news is neutral with no catalysts found, and short interest and retail data are unavailable.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 92.75,
+        "target_count": 4,
+        "last_quarter_avg_target": 97.79,
+        "last_year_avg_target": 98.21,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 26,
+        "fh_strong_buy": 6,
+        "fh_buy": 16,
+        "fh_hold": 10,
+        "fh_sell": 0,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": false,
+        "long_weight": 0.0,
+        "short_weight": 0.0,
+        "net_score": 0.0,
+        "total_catalysts": 0,
+        "top_catalyst": null
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 78.62,
+        "mean": 96.96154,
+        "high": 108.0,
+        "low": 79.0,
+        "upside_pct": 23.3
+      },
+      "short_interest": {
+        "ratio": 0.0,
+        "pct_float": 0.0
+      },
+      "candidate_score": 2.5,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "sentiment_score": 68,
+      "direction": "LONG",
+      "analyst_consensus": "Buy",
+      "price_target_upside_pct": 20.4,
+      "news_sentiment": "neutral",
       "short_interest_pct": 1.0,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "mixed",
+      "data_conflicts": [],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [],
+        "confidence_note": "2/3 sources confirming"
+      },
+      "sentiment_summary": "Analyst consensus is a Buy (yfinance mean 2.0, Finnhub 59% bullish) with a mean target about 20% above the $307.27 price, and FMP's 7-analyst target of $373.14 is consistent with that view. Sentiment is forward-looking in that targets imply future upside, but there were no recent upgrades or downgrades, so it is not clearly pricing in a specific catalyst. The only news item is a generic Zacks blog mention, which gives a weak positive net score of 0.2, and short interest is low at 1.0% of float, so squeeze risk is minimal. Crowd fear does not appear to be depressing the price, so this is not a contrarian setup.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 373.14,
+        "target_count": 7,
+        "last_quarter_avg_target": 373.14,
+        "last_year_avg_target": 354.74,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 24,
+        "fh_strong_buy": 3,
+        "fh_buy": 16,
+        "fh_hold": 13,
+        "fh_sell": 0,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 0.2,
+        "short_weight": 0.0,
+        "net_score": 0.2,
+        "total_catalysts": 1,
+        "top_catalyst": "Zacks analyst blog highlights JPMorgan, Palantir, Caterpillar and others"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 307.27,
+        "mean": 369.95834,
+        "high": 425.0,
+        "low": 312.0,
+        "upside_pct": 20.4
+      },
+      "short_interest": {
+        "ratio": 3.52,
+        "pct_float": 0.0098
+      },
+      "candidate_score": 2.5,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "MRK",
+      "sentiment_score": 68,
+      "direction": "LONG",
+      "analyst_consensus": "Buy",
+      "price_target_upside_pct": 17.4,
+      "news_sentiment": "neutral",
+      "short_interest_pct": 1.2,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "data_conflicts": [],
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "analyst_consensus"
+        ],
+        "conflicts": [],
+        "confidence_note": "1/3 sources confirming"
+      },
+      "sentiment_summary": "Analyst consensus is a Buy (mean rating 1.82, 26 analysts; Finnhub 66% bullish across 35 analysts), with a mean target of $161.38 implying 17.4% upside from $137.41. Sentiment is leading in nature because it rests on forward-looking ratings rather than reaction to recent price moves, though no news catalysts were found (neutral) and FMP data is unavailable, so confidence is low. Short interest is minimal at 1.2% of float, so squeeze risk is low, and the absence of retail sentiment data means no euphoria check was possible. The contrarian condition is not met because there is no evidence of irrational fear in the crowd; the bullish stance is aligned with analysts, not against them.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": null,
+        "target_count": 0,
+        "last_quarter_avg_target": null,
+        "last_year_avg_target": null,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 26,
+        "fh_strong_buy": 7,
+        "fh_buy": 16,
+        "fh_hold": 12,
+        "fh_sell": 0,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": false,
+        "long_weight": 0.0,
+        "short_weight": 0.0,
+        "net_score": 0.0,
+        "total_catalysts": 0,
+        "top_catalyst": null
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 137.41,
+        "mean": 161.38461,
+        "high": 186.0,
+        "low": 105.0,
+        "upside_pct": 17.4
+      },
+      "short_interest": {
+        "ratio": 2.76,
+        "pct_float": 0.0117
+      },
+      "candidate_score": 2.25,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "INTC",
+      "sentiment_score": 63,
+      "direction": "LONG",
+      "analyst_consensus": "Moderate Buy",
+      "price_target_upside_pct": 54.5,
+      "news_sentiment": "neutral",
+      "short_interest_pct": 3.4,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": true,
+      "contrarian_signal": false,
+      "sentiment_type": "mixed",
+      "data_conflicts": [
+        "Top news catalyst (TSMC down 25% with 190% upside forecast) is misattributed to INTC and should be excluded from INTC-specific news weighting",
+        "Mean price target ($86.81, Finnhub/yfinance aggregate) differs from FMP average ($102.24); targets are unrevised for a full quarter with zero upgrades or downgrades"
+      ],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [],
+        "confidence_note": "2/3 sources confirming; news catalyst is weak and partly misattributed, so the directional signal rests mainly on analyst consensus and price-target upside"
+      },
+      "sentiment_summary": "Analyst consensus is moderately bullish (yfinance mean 2.5, Finnhub bullish 0.31) with a mean target implying about 54.5% upside, but the targets appear stale: no upgrades or downgrades in the past quarter and a $50\u2013$160 target range suggest they may not reflect the recent selloff. News flow provides little INTC-specific signal, since the only catalyst is a misattributed TSMC item, and short interest of 3.4% gives low squeeze risk. Sentiment looks more lagging than leading, so the LONG bias carries moderate conviction, weighted toward analyst valuation rather than fresh catalysts.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 102.24,
+        "target_count": 17,
+        "last_quarter_avg_target": 102.24,
+        "last_year_avg_target": 91.84,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 42,
+        "fh_strong_buy": 4,
+        "fh_buy": 13,
+        "fh_hold": 36,
+        "fh_sell": 1,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 0.2,
+        "short_weight": 0.0,
+        "net_score": 0.2,
+        "total_catalysts": 1,
+        "top_catalyst": "TSMC down 25% over 3 months, with 190% upside forecast (misattributed to INTC)"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 56.195,
+        "mean": 86.80952,
+        "high": 160.0,
+        "low": 50.0,
+        "upside_pct": 54.5
+      },
+      "short_interest": {
+        "ratio": 1.14,
+        "pct_float": 0.0337
+      },
+      "candidate_score": 2.25,
+      "candidate_signals": [
+        "analyst_upgrade",
+        "sector_momentum",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "RTX",
+      "sentiment_score": 67,
+      "direction": "LONG",
+      "analyst_consensus": "Buy",
+      "price_target_upside_pct": 9.3,
+      "news_sentiment": "positive",
+      "short_interest_pct": 1.3,
       "short_squeeze_risk": "low",
       "retail_euphoria_warning": false,
       "analyst_targets_stale": false,
@@ -1062,26 +1588,26 @@
         "conflicts": [],
         "confidence_note": "2/3 sources confirming"
       },
-      "sentiment_summary": "Analyst consensus is strongly bullish, with 61 yfinance analysts at Strong Buy, 70 Finnhub analysts at 0.94 bullish, and a mean target about 20.5% above the $271.51 price. Targets are unchanged month over month with no recent upgrades or downgrades, so they do not look stale, though the news base is thin with a single catalyst (the Amazon-Vistra power deal). Sentiment is leading rather than lagging because it reflects forward earnings and growth expectations, not a recent price move, and short interest at 1.0% of float leaves little squeeze risk in either direction.",
+      "sentiment_summary": "Analyst consensus is constructive (yfinance mean 1.96 and Finnhub 66% bullish) with a mean target 9.3% above the current price, which points to forward-looking expectations rather than a reaction to recent price moves, so the sentiment is leading. The only news signal is a single positive catalyst (European defense contracts), which is thin support, and FMP shows no recent analystActions, so the case rests mainly on consensus. Short interest is low at 1.3% of float, so squeeze risk is limited and the LONG bias reflects moderate, not extreme, bullishness.",
       "fmp_analyst_signals": {
         "available": true,
-        "avg_target_price": 330.78,
-        "target_count": 18,
-        "last_quarter_avg_target": 330.78,
-        "last_year_avg_target": 313.74,
+        "avg_target_price": null,
+        "target_count": 0,
+        "last_quarter_avg_target": null,
+        "last_year_avg_target": null,
         "upgrades_recent": 0,
         "downgrades_recent": 0,
         "initiations_recent": 0,
         "upgrade_momentum": "stable"
       },
       "analyst_detail": {
-        "yf_label": "Strong Buy",
-        "yf_num_analysts": 61,
-        "fh_strong_buy": 19,
-        "fh_buy": 47,
-        "fh_hold": 4,
+        "yf_label": "Buy",
+        "yf_num_analysts": 24,
+        "fh_strong_buy": 7,
+        "fh_buy": 14,
+        "fh_hold": 10,
         "fh_sell": 0,
-        "fh_strong_sell": 0,
+        "fh_strong_sell": 1,
         "fh_period": "2026-12-01"
       },
       "news_detail": {
@@ -1090,19 +1616,166 @@
         "short_weight": 0.0,
         "net_score": 1.0,
         "total_catalysts": 1,
-        "top_catalyst": "Amazon-Vistra nuclear power deal referenced as power-price catalyst"
+        "top_catalyst": "Europe defense contracts reported as shareholder-relevant"
       },
       "reddit_detail": null,
       "price_targets": {
-        "current": 271.51,
-        "mean": 327.2036,
-        "high": 405.0,
-        "low": 230.0,
-        "upside_pct": 20.5
+        "current": 208.395,
+        "mean": 227.83333,
+        "high": 250.0,
+        "low": 200.0,
+        "upside_pct": 9.3
       },
       "short_interest": {
-        "ratio": 1.95,
-        "pct_float": 0.010299999
+        "ratio": 3.83,
+        "pct_float": 0.0134000005
+      },
+      "candidate_score": 2.0,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "sentiment_score": 61,
+      "direction": "LONG",
+      "analyst_consensus": "moderate buy (sources split: yfinance bullish, Finnhub neutral)",
+      "price_target_upside_pct": 15.4,
+      "news_sentiment": "positive",
+      "short_interest_pct": 1.2,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "data_conflicts": [
+        "yfinance analyst direction (bullish) conflicts with Finnhub (neutral)"
+      ],
+      "signal_confidence": {
+        "level": "low",
+        "sources_count": 1,
+        "sources": [
+          "news_catalysts"
+        ],
+        "conflicts": [
+          "yfinance analyst direction (bullish) conflicts with Finnhub (neutral)"
+        ],
+        "confidence_note": "1/3 sources confirming; conflicts: yfinance analyst direction (bullish) conflicts with Finnhub (neutral)"
+      },
+      "sentiment_summary": "Sentiment is moderately bullish, with a mean analyst target of about $183.57 implying roughly 15% upside and positive net news flow led by the Papua LNG approval. Sentiment appears leading rather than lagging, since analyst targets and catalyst attention are looking forward, not reacting to a recent price drop. Confidence is low because Finnhub's neutral consensus conflicts with yfinance's buy rating and Reddit data is unavailable.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 189.5,
+        "target_count": 2,
+        "last_quarter_avg_target": 171.6,
+        "last_year_avg_target": 165.26,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 23,
+        "fh_strong_buy": 5,
+        "fh_buy": 8,
+        "fh_hold": 18,
+        "fh_sell": 0,
+        "fh_strong_sell": 1,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 1.4,
+        "short_weight": 0.0,
+        "net_score": 0.47,
+        "total_catalysts": 3,
+        "top_catalyst": "Papua LNG approval reported as drawing investor attention"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 159.06,
+        "mean": 183.56522,
+        "high": 213.0,
+        "low": 162.0,
+        "upside_pct": 15.4
+      },
+      "short_interest": {
+        "ratio": 2.72,
+        "pct_float": 0.0119
+      },
+      "candidate_score": 2.0,
+      "candidate_signals": [
+        "fresh_catalyst",
+        "macro_tailwind"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "sentiment_score": 72,
+      "direction": "LONG",
+      "analyst_consensus": "Buy",
+      "price_target_upside_pct": 15.9,
+      "news_sentiment": "positive",
+      "short_interest_pct": 1.4,
+      "short_squeeze_risk": "low",
+      "retail_euphoria_warning": false,
+      "analyst_targets_stale": false,
+      "contrarian_signal": false,
+      "sentiment_type": "leading",
+      "data_conflicts": [],
+      "signal_confidence": {
+        "level": "medium",
+        "sources_count": 2,
+        "sources": [
+          "analyst_consensus",
+          "news_catalysts"
+        ],
+        "conflicts": [],
+        "confidence_note": "2/3 sources confirming"
+      },
+      "sentiment_summary": "Sentiment is moderately bullish, with yfinance (mean 1.67) and Finnhub (81% bullish across 32 analysts) in agreement and a mean target implying about 15.9% upside. Net news sentiment is positive (+0.6), led by a Kazakhstan gas exploration deal, and short interest is low at 1.4% of float, so squeeze risk is minimal. Sentiment is leading rather than lagging: analyst targets and buy ratings look forward to earnings power and project growth rather than reacting to recent price moves. Reddit data is unavailable and the FMP target sample is thin (one analyst), so confidence stays at medium.",
+      "fmp_analyst_signals": {
+        "available": true,
+        "avg_target_price": 256.0,
+        "target_count": 1,
+        "last_quarter_avg_target": 229.45,
+        "last_year_avg_target": 210.93,
+        "upgrades_recent": 0,
+        "downgrades_recent": 0,
+        "initiations_recent": 0,
+        "upgrade_momentum": "stable"
+      },
+      "analyst_detail": {
+        "yf_label": "Buy",
+        "yf_num_analysts": 25,
+        "fh_strong_buy": 8,
+        "fh_buy": 18,
+        "fh_hold": 6,
+        "fh_sell": 0,
+        "fh_strong_sell": 0,
+        "fh_period": "2026-12-01"
+      },
+      "news_detail": {
+        "found": true,
+        "long_weight": 1.2,
+        "short_weight": 0.0,
+        "net_score": 0.6,
+        "total_catalysts": 2,
+        "top_catalyst": "Chevron, Shell and Chinese firms signing Kazakhstan gas exploration deal"
+      },
+      "reddit_detail": null,
+      "price_targets": {
+        "current": 208.365,
+        "mean": 241.52,
+        "high": 272.0,
+        "low": 202.0,
+        "upside_pct": 15.9
+      },
+      "short_interest": {
+        "ratio": 3.06,
+        "pct_float": 0.014099999
       },
       "candidate_score": 2.0,
       "candidate_signals": [
@@ -1111,8 +1784,8 @@
       ]
     }
   ],
-  "total_analysed": 15,
+  "total_analysed": 24,
   "macro_regime": "NEUTRAL",
   "reddit_enabled": false,
-  "generated_at": "2026-12-22 15:50 UTC"
+  "generated_at": "2026-12-23 15:58 UTC"
 }

@@ -3,22 +3,24 @@
   "interest_rate_direction": "stable",
   "inflation_trend": "falling",
   "favoured_themes": [
-    "Short-duration US Treasuries and cash-equivalents, given the 10Y yield of 4.98% and 2Y of 4.81% offering elevated carry without long-duration exposure",
-    "Energy and oil-linked assets, as oil prices jumped more than 3% on escalating Middle East attacks and tanker strikes off Iraq and UAE",
-    "Defensive quality equities with strong balance sheets, given the inverted-to-flat curve (10Y-2Y at 0.17%) and mixed growth signals"
+    "Short-duration US Treasuries and cash equivalents, given 10Y at 5.02% and 2Y at 4.86%",
+    "Quality US large-cap equities with low leverage, given VIX at 16.88 indicating contained fear",
+    "Energy-transition and energy-security plays, given IEA commentary on a profound shift in energy markets following the US-Iran conflict",
+    "Gold as a geopolitical and inflation hedge, given gold holding steady ahead of US inflation data"
   ],
   "avoid_themes": [
-    "Long-duration government bonds, with TLT down 1.38% over one month and the 10Y yield near 5%",
-    "High-yield credit, where HYG is only up 0.54% over one month while spreads are sensitive to the geopolitical and rate backdrop",
-    "Gulf-exposed shipping and insurance, given tanker hits off Iraq and UAE and Iran's stated intent to retaliate"
+    "Long-duration bonds, given TLT down 1.4% over one month and a 10Y yield at 5.02%",
+    "Leveraged high-yield credit, given HYG only +0.51% over one month despite a stable VIX, suggesting limited spread compression",
+    "Dollar-sensitive emerging market equities and commodities, given DXY at 106.45 near a 21-month high",
+    "Cybersecurity and fintech names exposed to bank-fraud and cyberattack headlines without clear earnings support"
   ],
   "geopolitical_risks": [
-    "Iran-Iraq-Gulf escalation: Iran says an attack that killed Iranians in Iraq will not go unanswered, and several tankers were hit off Iraq and UAE. Market implication: upside risk to oil and freight insurance costs, which feeds back into headline inflation and could delay rate cuts.",
-    "Middle East energy supply disruption: oil up more than 3% on escalating attacks, with Iran's energy crisis as winter sets in. Market implication: energy sector outperformance but broader risk-off pressure on cyclical and consumer equities if crude keeps rising.",
-    "Israel-Gaza-West Bank and Lebanon tensions: UN force exiting south Lebanon and sweeping West Bank movement restrictions. Market implication: regional spillover risk that could widen the oil risk premium and increase safe-haven demand for USD and Treasuries.",
-    "Cyber and AI-infrastructure risk: Bangladeshi banks suspended digital services after a cyberattack, and India's bank cyberattack recovery is ongoing. Market implication: operational risk premium for financials and cybersecurity-exposed names, with potential sector-specific drawdowns."
+    "US-Iran conflict: Trump ruled out immediate military action and oil fell, but IEA says the war has triggered a profound energy market shift. Risk of renewed escalation could lift crude and inflation expectations, hurting long-duration bonds and airlines.",
+    "Middle East escalation (Hezbollah protests in Lebanon, Israel-Hamas and Syria developments): raises risk premia in oil and defence names, and could weigh on risk assets if it spreads.",
+    "Cyber risk to banking: reports of 818 fake banking websites targeting more than 170 US banks and Bangladeshi bank digital suspensions. Implication: operational and reputational risk for financial institutions and cybersecurity-adjacent sectors.",
+    "Israel political transition and US policy alignment: a Trump-Israeli PM meeting may affect US policy on Middle East energy and defence spending, a secondary driver for oil and defence equities."
   ],
-  "macro_summary": "The macro picture is mixed. CPI is falling (337.2 vs 337.48 prior) and GDP grew 1.51% quarter-on-quarter, but the Fed Funds rate of 3.88% sits well below the 10Y yield of 4.98%, and the 10Y-2Y spread of 0.17% remains only marginally positive, so the curve is still close to inverted. Sources conflict: FRED signals NEUTRAL, yfinance market data signals NEUTRAL (VIX 17.63, a calm reading, while DXY strengthened and TLT fell 1.38%), and the newsapi_finnhub headline feed signals RISK-OFF on Gulf escalation and oil spikes. The Reuters headline that the Fed signals further rate increases conflicts with the falling CPI trend and the stable rate reading, and should be verified before acting on it.",
+  "macro_summary": "The Fed Funds rate is 3.88% while the 10Y (5.02%) sits above the 2Y (4.86%), leaving the 10Y-2Y spread at +0.16%, which is positive but very flat and historically a late-cycle warning rather than a clear signal. CPI has dipped slightly (337.2 vs 337.48 prior), supporting a falling inflation trend, while the Q GDP reading of +1.55% quarter-on-quarter shows continued growth. VIX at 16.88 signals contained fear, but DXY near 21-month highs, TLT down 1.4%, and a Fed headline pointing to further rate increases conflict with the falling-inflation read and the benign VIX, so the sources do not agree on direction. Newsapi/Finnhub headlines skew risk-off on geopolitics, while FRED and market data read neutral, and this conflict caps the confidence reading.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -32,59 +34,60 @@
       "FRED signals NEUTRAL but newsapi_finnhub signals RISK-OFF",
       "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL"
     ],
-    "confidence_note": "Three sources disagree with no cross-source agreement, and the central bank headline about further rate increases conflicts with the falling CPI trend, so downstream agents should treat this regime as low-conviction and size positions conservatively."
+    "confidence_note": "Sources are split with no agreements, so downstream agents should treat the NEUTRAL regime as tentative and size positions conservatively until the Fed-rate-increase headline and the falling CPI read are reconciled."
   },
   "confidence": 45,
   "raw_data": {
     "fed_funds_rate": 3.88,
-    "us_10y_yield": 4.98,
-    "us_2y_yield": 4.81,
-    "yield_curve_spread": 0.17,
+    "us_10y_yield": 5.02,
+    "us_2y_yield": 4.86,
+    "yield_curve_spread": 0.16,
     "cpi_latest": 337.2,
     "cpi_prev": 337.48,
     "cpi_trend": "falling",
-    "pce_latest": 132.703,
-    "gdp_latest": 33056.2,
+    "pce_latest": 132.847,
+    "gdp_latest": 33067.8,
     "gdp_prev": 32563.0,
-    "gdp_growth": 1.51,
-    "dxy_current": 106.07,
+    "gdp_growth": 1.55,
+    "dxy_current": 106.45,
     "dxy_1m_ago": 104.32,
     "dxy_trend": "strengthening",
-    "vix": 17.63,
-    "tlt_1m_change_pct": -1.38,
-    "hyg_1m_change_pct": 0.54,
+    "vix": 16.88,
+    "tlt_1m_change_pct": -1.4,
+    "hyg_1m_change_pct": 0.51,
     "macro_headlines": [
-      "Iran says attack that killed Iranians in Iraq will not go unanswered - Reuters",
-      "Several tankers hit off Iraq and UAE in latest Gulf escalation - Reuters",
-      "Trump, Israel's Eisenkot to meet for first time, with Iran and Gaza on agenda - Reuters",
-      "Jim Cramer's top 10 things to watch in the stock market Tuesday",
-      "AI giants seek to shape US rules ahead of Democratic takeover of Congress - Reuters",
-      "Oil prices jump more than 3% on escalating Middle East attacks - Reuters",
-      "Inflation, AI and debt will test central bankers' mettle in 2027 - Reuters",
-      "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
-      "Four investing themes emerging on Wall Street for 2027",
-      "Israeli-occupied south Lebanon on edge as UN force exits after decades - Reuters"
+      "Oil prices fall after Trump rules out immediate military action against Iran - Reuters",
+      "OpenAI\u2019s poetry-writing agents just proved that bots aren\u2019t superior to us in this small way",
+      "Our top 10 things to watch in the stock market Wednesday",
+      "Hezbollah steps up anti-government protests in Lebanon - Reuters",
+      "Trump backs Israel against Hamas, expects Israeli pullback from Syria - Reuters",
+      "US-Iran war triggers profound shift in energy markets, IEA chief tells FT - Reuters",
+      "Gold holds steady ahead of key US inflation data - Reuters",
+      "Spain boycotts 2027 Eurovision contest over Israel's presence - Reuters",
+      "Global shares rise ahead of US inflation data as AI doubts linger - Reuters",
+      "Dollar sits near 21-month high before last US inflation data of the year - Reuters"
     ],
     "geopolitical_headlines": [
       "Multiple Bangladeshi banks suspend digital services to address cyberattack risks",
+      "Apple Pay Adds Installment Plans in the UAE",
+      "Banks eye cuts to analyst hiring as Wall Street embraces AI",
+      "818 fake banking websites target more than 170 US banks",
       "The Scariest Thing About an AI Bank Hack",
-      "I asked an AI bot to make my phone calls. Here's what happened",
       "Israel's new leader heads to Florida for Trump meeting amid protests at home",
+      "Iran undergoes another shutdown amid energy woes, flu outbreak",
+      "What to do if your flight is delayed or canceled this Christmas",
       "Beavers return to Castle Howard estate",
-      "India cricket board says funds recovered after bank cyberattack",
-      "Israel imposes sweeping movement restrictions across West Bank",
-      "100-hour workweeks and a $263 billion gamble. Inside Oracle's AI blitz",
-      "\"No Bank Would Give Her A Loan\": Older Women Are Sharing How Sneakily Oppressive Life Was For Them In The '50s, '60s, '70s, And '80s, And Whoa, We Take So Many Basic Rights For Granted These Days",
-      "How severe is Iran\u2019s energy crisis as winter sets in?"
+      "Trump to have first face-to-face meeting with new Israeli PM Eisenkot"
     ],
     "central_bank_headlines": [
       "Gold Prices Fall for Second Consecutive Week as Federal Reserve Signals Further Rate Increases",
-      "Algorithm Addiction: Stop Pretending and Start Living",
+      "Finders Keepers",
+      "Inflation, AI and debt will test central bankers' mettle in 2027",
+      "Inflation, AI and debt will test central bankers' mettle in 2027",
       "Private equity's zombie crisis now threatens cybersecurity industry",
-      "Bullion outlook hinges on US inflation data, Fed signals, crude next week",
       "Futures Extend AI Rebound As Google's Gemini Helium Wows, Anthropic Stumbles Into Nasdaq 100"
     ],
-    "as_of": "2026-12-22 15:30 UTC"
+    "as_of": "2026-12-23 15:30 UTC"
   },
-  "generated_at": "2026-12-22T15:30:55.680280"
+  "generated_at": "2026-12-23T15:31:02.448600"
 }
