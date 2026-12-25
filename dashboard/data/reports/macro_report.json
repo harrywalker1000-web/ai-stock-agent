@@ -3,26 +3,26 @@
   "interest_rate_direction": "rising",
   "inflation_trend": "stable",
   "favoured_themes": [
-    "Credit and high-yield carry, supported by HYG up 0.88% over one month",
-    "Energy and oil producers, given tanker attacks and the highest pre-Christmas US fuel prices since Y2K",
-    "Cash-generative, quality equities that can absorb a possible January Fed hike",
-    "Low-volatility equity exposure, with VIX at 15.08 signalling little market fear"
+    "Short-duration US Treasuries and cash-equivalents while long-bond prices fall (TLT -2.34% over 1 month)",
+    "US domestic growth and cyclicals, supported by GDP growth of 1.55% quarter over quarter",
+    "High-yield credit with carry, given HYG +0.88% over 1 month and low VIX of 14.82",
+    "Dollar-denominated assets, as DXY rose to 106.06 over the past month"
   ],
   "avoid_themes": [
-    "Long-duration government bonds, with TLT down 1.28% as the 10Y yield sits at 5.02%",
-    "Rate-sensitive growth and unprofitable technology, exposed to a Fed hike",
-    "Fuel-cost-sensitive consumer and transport names, with US fuel at multi-decade pre-Christmas highs"
+    "Long-duration government bonds and rate-sensitive growth equities, given the 10Y yield of 5.02% and a possible January Fed hike",
+    "Energy-importing and fuel-dependent exposures, given Kyrgyzstan's fuel crisis and Russian oil supply headlines",
+    "Shipping and logistics exposed to Red Sea and Middle East routes, given the Yemen Ras Isa port strike and Iraq militia attack on a US base in Kuwait"
   ],
   "geopolitical_risks": [
-    "Middle East escalation (Houthi missile attacks on Saudi Arabia, Bahrain security alert, Iran tanker attacks): an oil supply shock would lift energy prices and reignite inflation, pushing yields higher and hurting rate-sensitive equities",
-    "Israel-West Bank tensions (intensified raids, new Israeli PM meeting with Trump): a regional flashpoint that could add to oil-risk premia and broader risk-off flows",
-    "Iran domestic instability (shutdown amid energy woes, flu outbreak): limited direct market impact, but a signal of stress in a key oil producer that could affect supply reliability",
-    "Hotter-than-expected inflation and a likely January Fed hike: the main domestic macro risk, which could tighten financial conditions and widen credit spreads from current tight levels",
-    "Cyber and fraud risk (818 fake banking websites targeting 170+ US banks): operational and reputational risk for financial sector names, a modest risk to bank equities"
+    "Iran-backed Iraqi militia attack on a US base in Kuwait: raises risk premia in oil and defence names and could push oil prices higher, feeding inflation and rate-hike expectations.",
+    "Vessel struck at Yemen's Ras Isa port: threatens Red Sea and Gulf shipping routes, which raises freight costs and supply-chain inflation risk and could widen energy spreads.",
+    "Kyrgyzstan curbing economic activity and power use over a fuel 'crisis': signals regional energy stress that could affect Central Asian commodity flows and emerging-market risk sentiment.",
+    "Sheikh Hasina's planned return to Bangladesh despite a death sentence: a domestic political risk with limited direct market transmission, though it adds to South Asian political uncertainty for frontier-market allocations.",
+    "Israeli West Bank raids and EU-Israel ties reset: a moderate headline risk for regional equities and sovereign spreads, with limited direct impact on US macro variables."
   ],
-  "macro_summary": "The Fed funds rate of 3.88% sits below the 2Y yield of 4.85% and the 10Y yield of 5.02%, while the 10Y-2Y spread of +0.17% is positive, so the curve is not inverted. FRED shows CPI slipping from 337.48 to 337.2, which points to falling inflation, but news headlines describe a hotter-than-expected inflation report and a likely January Fed hike, a direct conflict that keeps the inflation trend at stable. GDP growth of 1.55% and a low VIX of 15.08 support a neutral regime, while TLT falling and DXY strengthening point to tighter conditions. The pre-computed block reports no conflicts, but this analysis identifies a FRED-versus-news conflict on inflation, which is why confidence is held below the preliminary high rating.",
+  "macro_summary": "The data show a growth-resilient but rate-pressured environment: GDP rose 1.55% quarter over quarter, the 10Y yield is 5.02% against a 3.88% Fed Funds rate, and TLT fell 2.34% over the month. CPI dipped slightly (337.48 to 337.2), but a hotter-than-expected inflation report and headlines on a likely January Fed hike conflict with that reading, so we classify inflation as stable rather than falling. The sources disagree: FRED signals NEUTRAL, yfinance_market signals RISK-ON (VIX 14.82, HYG up), and newsapi_finnhub signals RISK-OFF on Middle East escalation, so the regime is set to NEUTRAL. The stated 10Y-2Y spread of 0.17% is positive, which contradicts the 'inverted' label in the input and should be verified before any curve-based recession call.",
   "signal_confidence": {
-    "level": "medium",
+    "level": "low",
     "sources_count": 3,
     "sources": [
       "FRED",
@@ -30,17 +30,16 @@
       "newsapi_finnhub"
     ],
     "agreements": [
-      "All 3 sources agree: NEUTRAL (pre-computed)",
-      "Yield curve is positive (+0.17%), so there is no inversion signal from FRED",
-      "Market fear is low (VIX 15.08) and high-yield credit is firm (HYG +0.88%), consistent with a neutral-to-constructive backdrop"
+      "Both FRED and yfinance_market point to a resilient economy: positive GDP growth and low volatility (VIX 14.82) support the view that there is no acute stress."
     ],
     "conflicts": [
-      "FRED CPI index shows falling inflation (337.48 to 337.2), but NewsAPI/Finnhub headlines describe a hotter-than-expected inflation report and a likely January Fed hike. This conflict was not flagged in the pre-computed block, which reports no conflicts.",
-      "Fed funds at 3.88% sits well below the 2Y yield at 4.85%, implying the market prices in further tightening, while the CPI trend points to easing pressure"
+      "FRED signals NEUTRAL but yfinance_market signals RISK-ON",
+      "FRED signals NEUTRAL but newsapi_finnhub signals RISK-OFF",
+      "newsapi_finnhub signals RISK-OFF but yfinance_market signals RISK-ON"
     ],
-    "confidence_note": "Confidence is medium rather than high because FRED inflation data conflicts with news reporting of a hotter inflation print and a likely Fed hike, so downstream agents should treat the rate and inflation signals as unresolved until the next CPI release."
+    "confidence_note": "Sources conflict directly on regime direction, and the 10Y-2Y spread is labelled inverted but reported as positive, so downstream agents should treat this macro view as low confidence and avoid sizing up on it."
   },
-  "confidence": 60,
+  "confidence": 45,
   "raw_data": {
     "fed_funds_rate": 3.88,
     "us_10y_yield": 5.02,
@@ -53,42 +52,40 @@
     "gdp_latest": 33067.8,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.55,
-    "dxy_current": 105.99,
-    "dxy_1m_ago": 103.81,
+    "dxy_current": 106.06,
+    "dxy_1m_ago": 103.67,
     "dxy_trend": "strengthening",
-    "vix": 15.08,
-    "tlt_1m_change_pct": -1.28,
+    "vix": 14.82,
+    "tlt_1m_change_pct": -2.34,
     "hyg_1m_change_pct": 0.88,
     "macro_headlines": [
-      "Our top 10 things to watch in the stock market Thursday",
-      "Business is booming in the year-round Christmas town",
-      "Oil steadies as Trump eases Iran fears amid tanker attacks - Reuters",
-      "12 anonymous executives predict the events that will shake up sports and media in 2027",
-      "Hezbollah suspends Lebanon protests for Christmas holiday - Reuters",
-      "South African rand inches up in thin holiday trade - Reuters",
-      "Saudi-led coalition intercepts Houthi missile as group claims attacks on kingdom - Reuters",
-      "Trump signs first US farm bill since 2018 as growers struggle with high costs - Reuters",
-      "Bahrain says threat has passed after issuing security alert - Reuters",
-      "US drivers face highest pre-Christmas fuel prices since Y2K, data shows - Reuters"
+      "Iran-backed Iraq militia says it attacked US base in Kuwait - Reuters",
+      "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say - Reuters",
+      "Ousted Bangladeshi PM Sheikh Hasina plans to return on Monday despite risks - Reuters",
+      "King Charles warns AI must not eclipse humanity in Christmas message - Reuters",
+      "Sheikh Hasina, Bangladesh's ousted PM, plans to return home despite death sentence - Reuters",
+      "Why is Sheikh Hasina's planned return to Bangladesh contentious? - Reuters",
+      "Russian government says new equipment at oil plants will boost fuel supply - Reuters",
+      "China's central bank vows to maintain financial market stability - Reuters",
+      "Japan agrees record $10 bln in US troop hosting payment - Reuters",
+      "Kyrgyzstan curbs economic activity and power use to tackle fuel 'crisis' - Reuters"
     ],
     "geopolitical_headlines": [
-      "Apple Pay Adds Installment Plans in the UAE",
-      "Banks eye cuts to analyst hiring as Wall Street embraces AI",
-      "818 fake banking websites target more than 170 US banks",
-      "Iran undergoes another shutdown amid energy woes, flu outbreak",
+      "Kevin Warsh's Fed report card is in and there's one grade he can't fix alone",
+      "Ask HN: Books where one page holds what took you years to learn?",
+      "Serbia\u2019s ex-central bank chief Dejan Soskic asked to form next government",
+      "Grotto believed to be birthplace of Jesus gets first makeover for 600 years",
+      "Farage taxes not being investigated by HMRC, Reform UK says",
       "Hotter-than-expected inflation report makes a January rate hike by the Fed likely",
-      "Making money in the stock market will be tougher in 2027",
-      "What to do if your flight is delayed or canceled this Christmas",
+      "Bank of Canada saw 'clear consensus' for December interest-rate hike despite falling gas prices",
+      "\u2018New wine in old bottles\u2019: EU, Israel agree to reset ties under Eisenkot",
       "Israeli forces intensify occupied West Bank raids, arrest dozens",
-      "Trump to have first face-to-face meeting with new Israeli PM Eisenkot",
-      "Jerusalem Daily: Israeli teens chant \u2018Death to Arabs\u2019 outside pharmacy"
+      "Settler raids and demolitions mount as Israel pushes \u2018Greater Jerusalem\u2019"
     ],
     "central_bank_headlines": [
-      "Inflation, AI and debt will test central bankers' mettle in 2027",
-      "Inflation, AI and debt will test central bankers' mettle in 2027",
       "GLP-1 obesity drugs in India 2026: sales, prices and risks"
     ],
-    "as_of": "2026-12-24 15:30 UTC"
+    "as_of": "2026-12-25 21:03 UTC"
   },
-  "generated_at": "2026-12-24T15:31:09.172399"
+  "generated_at": "2026-12-25T21:03:57.774227"
 }
