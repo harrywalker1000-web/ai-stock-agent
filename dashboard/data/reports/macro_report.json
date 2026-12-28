@@ -1,26 +1,25 @@
 {
-  "regime": "NEUTRAL",
-  "interest_rate_direction": "rising",
-  "inflation_trend": "stable",
+  "regime": "RISK-OFF",
+  "interest_rate_direction": "stable",
+  "inflation_trend": "falling",
   "favoured_themes": [
-    "Short-duration US Treasuries and cash-equivalents while long-bond prices fall (TLT -2.34% over 1 month)",
-    "US domestic growth and cyclicals, supported by GDP growth of 1.55% quarter over quarter",
-    "High-yield credit with carry, given HYG +0.88% over 1 month and low VIX of 14.82",
-    "Dollar-denominated assets, as DXY rose to 106.06 over the past month"
+    "Short-duration US Treasuries and cash-equivalents, given the 10Y-2Y spread of 0.17% and TLT down 1.46% over one month",
+    "Defensive US equities with stable earnings, supported by GDP growth of 1.55% QoQ and VIX at 16.14 (below elevated-fear threshold of 25)",
+    "USD exposure, as DXY at 106.41 is strengthening versus one month ago and the Cuba strikes boosted the dollar per headlines"
   ],
   "avoid_themes": [
-    "Long-duration government bonds and rate-sensitive growth equities, given the 10Y yield of 5.02% and a possible January Fed hike",
-    "Energy-importing and fuel-dependent exposures, given Kyrgyzstan's fuel crisis and Russian oil supply headlines",
-    "Shipping and logistics exposed to Red Sea and Middle East routes, given the Yemen Ras Isa port strike and Iraq militia attack on a US base in Kuwait"
+    "Long-duration government bonds, with TLT down 1.46% over one month as 10Y yield sits at 5.02% against a 3.88% Fed Funds rate",
+    "High-yield credit, with HYG up only 0.73% over one month while geopolitical risk is rising",
+    "Non-USD risk assets exposed to Chinese or Russian escalation, given China's condemnation of the US strike on Cuba"
   ],
   "geopolitical_risks": [
-    "Iran-backed Iraqi militia attack on a US base in Kuwait: raises risk premia in oil and defence names and could push oil prices higher, feeding inflation and rate-hike expectations.",
-    "Vessel struck at Yemen's Ras Isa port: threatens Red Sea and Gulf shipping routes, which raises freight costs and supply-chain inflation risk and could widen energy spreads.",
-    "Kyrgyzstan curbing economic activity and power use over a fuel 'crisis': signals regional energy stress that could affect Central Asian commodity flows and emerging-market risk sentiment.",
-    "Sheikh Hasina's planned return to Bangladesh despite a death sentence: a domestic political risk with limited direct market transmission, though it adds to South Asian political uncertainty for frontier-market allocations.",
-    "Israeli West Bank raids and EU-Israel ties reset: a moderate headline risk for regional equities and sovereign spreads, with limited direct impact on US macro variables."
+    "US military strikes on Cuban targets and US closure of Cuban airspace: risk of wider Latin American or great-power escalation, with Russia denouncing the action as unprovoked aggression; implications include higher oil and defence-sector volatility and a bid for USD and safe havens",
+    "Iran refuses talks unless sanctions are lifted and its naval blockade is ended: risk of Strait of Hormuz disruption, with direct implications for crude prices, energy-sector equities and inflation expectations",
+    "Russia hitting Kyiv after truce ended and Finland probing a suspected Russian airspace breach: risk of NATO-Russia escalation, implying European equity and EUR weakness and elevated defence spending",
+    "Proposed 50% tariff on Canadian vehicles and auto parts from 1 January: risk to North American auto supply chains and automaker margins, and potential retaliation affecting US industrial exports",
+    "Chip-sector worries cited in headlines: risk of semiconductor drawdown that could weigh on index concentration and AI-linked capex expectations"
   ],
-  "macro_summary": "The data show a growth-resilient but rate-pressured environment: GDP rose 1.55% quarter over quarter, the 10Y yield is 5.02% against a 3.88% Fed Funds rate, and TLT fell 2.34% over the month. CPI dipped slightly (337.48 to 337.2), but a hotter-than-expected inflation report and headlines on a likely January Fed hike conflict with that reading, so we classify inflation as stable rather than falling. The sources disagree: FRED signals NEUTRAL, yfinance_market signals RISK-ON (VIX 14.82, HYG up), and newsapi_finnhub signals RISK-OFF on Middle East escalation, so the regime is set to NEUTRAL. The stated 10Y-2Y spread of 0.17% is positive, which contradicts the 'inverted' label in the input and should be verified before any curve-based recession call.",
+  "macro_summary": "The FRED data shows CPI drifting lower (337.2 vs 337.48 prior) and GDP growing 1.55% quarter-on-quarter, which points to a stable-to-softening inflation backdrop with no acute growth stress. However, the yield curve remains inverted-adjacent at only +0.17% (10Y 5.02% vs 2Y 4.85%), and TLT is down 1.46% over one month, signalling bond-market pressure. Market signals are neutral (VIX 16.14, HYG +0.73%), while the newsflow is RISK-OFF driven by the US strike on Cuba, Iranian blockade tensions, and Russian escalation. The three sources conflict: FRED and yfinance read NEUTRAL, while newsapi_finnhub reads RISK-OFF, so the overall regime is classified RISK-OFF with low conviction on the geopolitical leg.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -29,17 +28,14 @@
       "yfinance_market",
       "newsapi_finnhub"
     ],
-    "agreements": [
-      "Both FRED and yfinance_market point to a resilient economy: positive GDP growth and low volatility (VIX 14.82) support the view that there is no acute stress."
-    ],
+    "agreements": [],
     "conflicts": [
-      "FRED signals NEUTRAL but yfinance_market signals RISK-ON",
       "FRED signals NEUTRAL but newsapi_finnhub signals RISK-OFF",
-      "newsapi_finnhub signals RISK-OFF but yfinance_market signals RISK-ON"
+      "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL"
     ],
-    "confidence_note": "Sources conflict directly on regime direction, and the 10Y-2Y spread is labelled inverted but reported as positive, so downstream agents should treat this macro view as low confidence and avoid sizing up on it."
+    "confidence_note": "Three sources conflict with no agreements, so the RISK-OFF call rests mainly on headline risk and should be treated as low-confidence for downstream sizing."
   },
-  "confidence": 45,
+  "confidence": 55,
   "raw_data": {
     "fed_funds_rate": 3.88,
     "us_10y_yield": 5.02,
@@ -52,40 +48,40 @@
     "gdp_latest": 33067.8,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.55,
-    "dxy_current": 106.06,
-    "dxy_1m_ago": 103.67,
+    "dxy_current": 106.41,
+    "dxy_1m_ago": 104.39,
     "dxy_trend": "strengthening",
-    "vix": 14.82,
-    "tlt_1m_change_pct": -2.34,
-    "hyg_1m_change_pct": 0.88,
+    "vix": 16.14,
+    "tlt_1m_change_pct": -1.46,
+    "hyg_1m_change_pct": 0.73,
     "macro_headlines": [
-      "Iran-backed Iraq militia says it attacked US base in Kuwait - Reuters",
-      "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say - Reuters",
-      "Ousted Bangladeshi PM Sheikh Hasina plans to return on Monday despite risks - Reuters",
-      "King Charles warns AI must not eclipse humanity in Christmas message - Reuters",
-      "Sheikh Hasina, Bangladesh's ousted PM, plans to return home despite death sentence - Reuters",
-      "Why is Sheikh Hasina's planned return to Bangladesh contentious? - Reuters",
-      "Russian government says new equipment at oil plants will boost fuel supply - Reuters",
-      "China's central bank vows to maintain financial market stability - Reuters",
-      "Japan agrees record $10 bln in US troop hosting payment - Reuters",
-      "Kyrgyzstan curbs economic activity and power use to tackle fuel 'crisis' - Reuters"
+      "Our top 10 things to watch in the stock market Monday",
+      "Russia denounces US strike on Cuba as 'act of unprovoked aggression' - Reuters",
+      "US launches long-threatened attack on Cuban military targets - Reuters",
+      "Stocks dip on chip worries; US attack on Cuba boosts dollar - Reuters",
+      "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+      "Spain's Air Europa cancels Monday, Tuesday flights to Cuba - Reuters",
+      "World reacts to US military strikes on Cuba - Reuters",
+      "U.S. closes Cuba airspace to commercial flights after attack",
+      "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations - Reuters",
+      "Iran says no talks with US unless sanctions lifted, naval blockade ended - Reuters"
     ],
     "geopolitical_headlines": [
-      "Kevin Warsh's Fed report card is in and there's one grade he can't fix alone",
-      "Ask HN: Books where one page holds what took you years to learn?",
-      "Serbia\u2019s ex-central bank chief Dejan Soskic asked to form next government",
-      "Grotto believed to be birthplace of Jesus gets first makeover for 600 years",
-      "Farage taxes not being investigated by HMRC, Reform UK says",
-      "Hotter-than-expected inflation report makes a January rate hike by the Fed likely",
-      "Bank of Canada saw 'clear consensus' for December interest-rate hike despite falling gas prices",
-      "\u2018New wine in old bottles\u2019: EU, Israel agree to reset ties under Eisenkot",
-      "Israeli forces intensify occupied West Bank raids, arrest dozens",
-      "Settler raids and demolitions mount as Israel pushes \u2018Greater Jerusalem\u2019"
+      "Kim Jong Un's teenage daughter hits the slopes as North Korea courts tourists",
+      "An investment bank flags 9 tech stocks to buy in a \u2018make-or-break year\u2019 for the AI trade",
+      "Today\u2019s NYT Mini Crossword Answers for Saturday, Dec. 26",
+      "Offline 2026 IRS Schedule C bank CSV categorizer (MIT Python, zero deps)",
+      "Portable 64 is Getting Real Hardware",
+      "America\u2019s aging population is becoming a major concern for economic forecasters",
+      "Hands-on: Belkin\u2019s new semi solid state batteries make for a much lighter carry",
+      "Russia hits Kyiv after truce ends; Finland probes suspected Russian airspace breach",
+      "What Americans Ate This Year",
+      "5 Best Everyday Carry Upgrades for 2027"
     ],
     "central_bank_headlines": [
-      "GLP-1 obesity drugs in India 2026: sales, prices and risks"
+      "Riyadh Braces for Surge in Land Development as White Land Fee Deadline Nears"
     ],
-    "as_of": "2026-12-25 21:03 UTC"
+    "as_of": "2026-12-28 15:31 UTC"
   },
-  "generated_at": "2026-12-25T21:03:57.774227"
+  "generated_at": "2026-12-28T15:31:08.030032"
 }
