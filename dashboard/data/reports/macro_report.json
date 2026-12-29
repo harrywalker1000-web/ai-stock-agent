@@ -1,25 +1,22 @@
 {
-  "regime": "RISK-OFF",
+  "regime": "NEUTRAL",
   "interest_rate_direction": "stable",
   "inflation_trend": "falling",
   "favoured_themes": [
-    "Short-duration US Treasuries and cash-equivalents, given the 10Y-2Y spread of 0.17% and TLT down 1.46% over one month",
-    "Defensive US equities with stable earnings, supported by GDP growth of 1.55% QoQ and VIX at 16.14 (below elevated-fear threshold of 25)",
-    "USD exposure, as DXY at 106.41 is strengthening versus one month ago and the Cuba strikes boosted the dollar per headlines"
+    "defensive stocks",
+    "high-quality bonds",
+    "consumer staples"
   ],
   "avoid_themes": [
-    "Long-duration government bonds, with TLT down 1.46% over one month as 10Y yield sits at 5.02% against a 3.88% Fed Funds rate",
-    "High-yield credit, with HYG up only 0.73% over one month while geopolitical risk is rising",
-    "Non-USD risk assets exposed to Chinese or Russian escalation, given China's condemnation of the US strike on Cuba"
+    "high-yield bonds",
+    "cyclical stocks",
+    "emerging markets"
   ],
   "geopolitical_risks": [
-    "US military strikes on Cuban targets and US closure of Cuban airspace: risk of wider Latin American or great-power escalation, with Russia denouncing the action as unprovoked aggression; implications include higher oil and defence-sector volatility and a bid for USD and safe havens",
-    "Iran refuses talks unless sanctions are lifted and its naval blockade is ended: risk of Strait of Hormuz disruption, with direct implications for crude prices, energy-sector equities and inflation expectations",
-    "Russia hitting Kyiv after truce ended and Finland probing a suspected Russian airspace breach: risk of NATO-Russia escalation, implying European equity and EUR weakness and elevated defence spending",
-    "Proposed 50% tariff on Canadian vehicles and auto parts from 1 January: risk to North American auto supply chains and automaker margins, and potential retaliation affecting US industrial exports",
-    "Chip-sector worries cited in headlines: risk of semiconductor drawdown that could weigh on index concentration and AI-linked capex expectations"
+    "US military actions in Cuba affecting market sentiment",
+    "potential escalation of tensions with North Korea"
   ],
-  "macro_summary": "The FRED data shows CPI drifting lower (337.2 vs 337.48 prior) and GDP growing 1.55% quarter-on-quarter, which points to a stable-to-softening inflation backdrop with no acute growth stress. However, the yield curve remains inverted-adjacent at only +0.17% (10Y 5.02% vs 2Y 4.85%), and TLT is down 1.46% over one month, signalling bond-market pressure. Market signals are neutral (VIX 16.14, HYG +0.73%), while the newsflow is RISK-OFF driven by the US strike on Cuba, Iranian blockade tensions, and Russian escalation. The three sources conflict: FRED and yfinance read NEUTRAL, while newsapi_finnhub reads RISK-OFF, so the overall regime is classified RISK-OFF with low conviction on the geopolitical leg.",
+  "macro_summary": "The current macro environment is characterized by a stable interest rate at 3.88% and a falling inflation trend indicated by a decrease in CPI. However, there is a conflict in signals with FRED and yfinance_market indicating a NEUTRAL stance, while newsapi_finnhub suggests a RISK-OFF sentiment due to geopolitical tensions, particularly related to US actions in Cuba. This divergence leads to a low confidence level in the overall market assessment.",
   "signal_confidence": {
     "level": "low",
     "sources_count": 3,
@@ -33,14 +30,14 @@
       "FRED signals NEUTRAL but newsapi_finnhub signals RISK-OFF",
       "newsapi_finnhub signals RISK-OFF but yfinance_market signals NEUTRAL"
     ],
-    "confidence_note": "Three sources conflict with no agreements, so the RISK-OFF call rests mainly on headline risk and should be treated as low-confidence for downstream sizing."
+    "confidence_note": "The conflicting signals from multiple sources contribute to a low confidence level for downstream agents."
   },
-  "confidence": 55,
+  "confidence": 50,
   "raw_data": {
     "fed_funds_rate": 3.88,
-    "us_10y_yield": 5.02,
+    "us_10y_yield": 5.04,
     "us_2y_yield": 4.85,
-    "yield_curve_spread": 0.17,
+    "yield_curve_spread": 0.19,
     "cpi_latest": 337.2,
     "cpi_prev": 337.48,
     "cpi_trend": "falling",
@@ -48,40 +45,40 @@
     "gdp_latest": 33067.8,
     "gdp_prev": 32563.0,
     "gdp_growth": 1.55,
-    "dxy_current": 106.41,
+    "dxy_current": 106.42,
     "dxy_1m_ago": 104.39,
     "dxy_trend": "strengthening",
-    "vix": 16.14,
-    "tlt_1m_change_pct": -1.46,
-    "hyg_1m_change_pct": 0.73,
+    "vix": 15.43,
+    "tlt_1m_change_pct": -1.47,
+    "hyg_1m_change_pct": 0.64,
     "macro_headlines": [
-      "Our top 10 things to watch in the stock market Monday",
-      "Russia denounces US strike on Cuba as 'act of unprovoked aggression' - Reuters",
-      "US launches long-threatened attack on Cuban military targets - Reuters",
-      "Stocks dip on chip worries; US attack on Cuba boosts dollar - Reuters",
-      "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
-      "Spain's Air Europa cancels Monday, Tuesday flights to Cuba - Reuters",
-      "World reacts to US military strikes on Cuba - Reuters",
-      "U.S. closes Cuba airspace to commercial flights after attack",
-      "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations - Reuters",
-      "Iran says no talks with US unless sanctions lifted, naval blockade ended - Reuters"
+      "US prepared for Cuba retaliation that never came - Reuters",
+      "Trump calls Cuba 'direct threat' to US after ordering overnight strikes on Havana - Reuters",
+      "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba - Reuters",
+      "US stock bull market under pressure as 2027 kicks off - Reuters",
+      "One dead, five wounded, after shooting at Sikh temple in California - Reuters",
+      "World stocks under pressure, dollar gains after US strike on Cuba - Reuters",
+      "Cuba strikes spur Democrats to seek limits on Trump's war powers - Reuters",
+      "Oil prices settle lower, shaking off US strike on Cuba - Reuters",
+      "Macron calls US strikes on Cuba a violation of international law - Reuters",
+      "The housing market is still struggling, but prices keep rising. Here's why"
     ],
     "geopolitical_headlines": [
       "Kim Jong Un's teenage daughter hits the slopes as North Korea courts tourists",
       "An investment bank flags 9 tech stocks to buy in a \u2018make-or-break year\u2019 for the AI trade",
       "Today\u2019s NYT Mini Crossword Answers for Saturday, Dec. 26",
       "Offline 2026 IRS Schedule C bank CSV categorizer (MIT Python, zero deps)",
+      "Serbia\u2019s student-backed Saicic projected to win presidential election",
+      "Wartime budget leaves Iranian workers facing runaway inflation",
       "Portable 64 is Getting Real Hardware",
       "America\u2019s aging population is becoming a major concern for economic forecasters",
-      "Hands-on: Belkin\u2019s new semi solid state batteries make for a much lighter carry",
-      "Russia hits Kyiv after truce ends; Finland probes suspected Russian airspace breach",
-      "What Americans Ate This Year",
-      "5 Best Everyday Carry Upgrades for 2027"
+      "Google restricts cryptography research on Gemini, joining Anthropic and OpenAI",
+      "Hands-on: Belkin\u2019s new semi solid state batteries make for a much lighter carry"
     ],
     "central_bank_headlines": [
       "Riyadh Braces for Surge in Land Development as White Land Fee Deadline Nears"
     ],
-    "as_of": "2026-12-28 15:31 UTC"
+    "as_of": "2026-12-29 00:24 UTC"
   },
-  "generated_at": "2026-12-28T15:31:08.030032"
+  "generated_at": "2026-12-29T00:24:55.558245"
 }
