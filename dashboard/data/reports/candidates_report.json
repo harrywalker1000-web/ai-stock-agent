@@ -2,15 +2,15 @@
   "candidates": [
     {
       "ticker": "NVDA",
-      "score": 6.25,
-      "raw_score": 5.75,
+      "score": 6.5,
+      "raw_score": 6.0,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
       "signals": [
         "institutional_signal",
         "analyst_upgrade",
-        "unusual_calls(6.7x_vol_oi)",
+        "unusual_calls(20.8x_vol_oi)",
         "sector_momentum",
         "macro_tailwind"
       ],
@@ -23,15 +23,15 @@
     },
     {
       "ticker": "AAPL",
-      "score": 6.0,
-      "raw_score": 5.5,
+      "score": 6.25,
+      "raw_score": 5.75,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
       "signals": [
         "institutional_signal",
         "analyst_upgrade",
-        "unusual_calls(13.4x_vol_oi)",
+        "unusual_calls(13.2x_vol_oi)",
         "sector_momentum",
         "macro_tailwind"
       ],
@@ -44,65 +44,27 @@
     },
     {
       "ticker": "AMZN",
-      "score": 3.75,
-      "raw_score": 3.25,
+      "score": 4.5,
+      "raw_score": 4.0,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
       "signals": [
-        "unusual_calls(12.8x_vol_oi)",
-        "sector_momentum",
+        "fresh_catalyst",
+        "unusual_calls(27.2x_vol_oi)",
         "macro_tailwind"
       ],
       "direction_hint": "LONG",
       "sector_etf": "XLY",
-      "catalyst_type": "",
-      "catalyst_freshness": "",
+      "catalyst_type": "regulatory_risk",
+      "catalyst_freshness": "today",
       "name": "Amazon",
       "in_sp500": true
     },
     {
-      "ticker": "META",
-      "score": 3.25,
-      "raw_score": 2.75,
-      "freshness_penalty": 0,
-      "momentum_decay_penalty": 0.0,
-      "recency_bonus": 0.5,
-      "signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ],
-      "direction_hint": "LONG",
-      "sector_etf": "XLC",
-      "catalyst_type": "earnings",
-      "catalyst_freshness": "today",
-      "name": "Meta Platforms",
-      "in_sp500": true
-    },
-    {
-      "ticker": "TSLA",
-      "score": 3.25,
-      "raw_score": 2.75,
-      "freshness_penalty": 0,
-      "momentum_decay_penalty": 0.0,
-      "recency_bonus": 0.5,
-      "signals": [
-        "fresh_catalyst",
-        "sector_momentum",
-        "macro_tailwind"
-      ],
-      "direction_hint": "SHORT",
-      "sector_etf": "XLY",
-      "catalyst_type": "FDA/regulatory",
-      "catalyst_freshness": "today",
-      "name": "Tesla, Inc.",
-      "in_sp500": true
-    },
-    {
       "ticker": "MS",
-      "score": 3.25,
-      "raw_score": 2.75,
+      "score": 3.5,
+      "raw_score": 3.0,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
@@ -120,8 +82,8 @@
     },
     {
       "ticker": "COIN",
-      "score": 3.25,
-      "raw_score": 2.75,
+      "score": 3.5,
+      "raw_score": 3.0,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
@@ -154,62 +116,35 @@
       "catalyst_freshness": "",
       "name": "Boeing",
       "in_sp500": true
-    },
-    {
-      "ticker": "V",
-      "direction_hint": "LONG",
-      "score": null,
-      "signals": [
-        "pending_reentry_review"
-      ],
-      "freshness_penalty": 0,
-      "confidence_adjustment": 1.0
-    },
-    {
-      "ticker": "ORCL",
-      "direction_hint": "LONG",
-      "score": null,
-      "signals": [
-        "pending_reentry_review"
-      ],
-      "freshness_penalty": 0,
-      "confidence_adjustment": 1.0
     }
   ],
-  "total_candidates": 10,
-  "generation_summary": "Today's stock candidate screening identified 10 candidates within a neutral macro regime, with a focus on sectors such as technology, financials, and energy. The top selections, led by NVDA and AAPL, were primarily driven by strong institutional signals and analyst upgrades, alongside notable unusual call activity indicating heightened investor interest. A common theme among the candidates is the presence of sector momentum and macro tailwinds, suggesting favorable conditions for growth in these stocks.",
+  "total_candidates": 6,
+  "generation_summary": "Today's screening results, driven by a neutral macro regime, highlighted candidates primarily from the technology, financial, and energy sectors. The top selections, NVDA and AAPL, exhibited strong institutional signals and analyst upgrades, alongside notable unusual call activity, indicating bullish sentiment. Overall, the themes of sector momentum and macro tailwinds were prevalent among the selected candidates, suggesting a favorable outlook in their respective sectors.",
   "scoring_metadata": {
     "macro_regime": "NEUTRAL",
     "top_sectors": [
-      "XLU",
+      "XLE",
+      "XLRE",
       "XLF",
-      "XLC",
-      "XLK",
-      "XLY",
-      "ITA",
-      "XLB",
-      "XLE"
+      "XLK"
     ],
     "avoid_sectors": [
-      "BOTZ",
-      "XLP",
-      "XLRE",
       "XLV",
-      "ARKK",
+      "XLP",
       "XLI"
     ],
     "signal_counts": {
       "analyst_upgrades": 2,
       "institutional_top": 5,
-      "catalyst_tickers": 2,
+      "catalyst_tickers": 1,
       "insider_buys": 0
     },
     "threshold_used": 3,
     "universe_size": 950,
     "freshness_penalised": 0,
     "momentum_decay_applied": 0,
-    "recency_bonus_applied": 8,
+    "recency_bonus_applied": 6,
     "new_tickers_pct": 100.0
   },
-  "generated_at": "2026-12-29 15:38 UTC"
+  "generated_at": "2026-12-30 15:36 UTC"
 }
