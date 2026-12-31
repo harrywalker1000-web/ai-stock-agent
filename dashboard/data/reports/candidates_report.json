@@ -2,15 +2,16 @@
   "candidates": [
     {
       "ticker": "NVDA",
-      "score": 6.5,
-      "raw_score": 6.0,
+      "score": 8.0,
+      "raw_score": 7.5,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
       "signals": [
         "institutional_signal",
         "analyst_upgrade",
-        "unusual_calls(20.8x_vol_oi)",
+        "activist_13g",
+        "unusual_calls(6.8x_vol_oi)",
         "sector_momentum",
         "macro_tailwind"
       ],
@@ -22,16 +23,34 @@
       "in_sp500": true
     },
     {
-      "ticker": "AAPL",
-      "score": 6.25,
-      "raw_score": 5.75,
+      "ticker": "TSLA",
+      "score": 6.0,
+      "raw_score": 5.5,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
       "signals": [
         "institutional_signal",
-        "analyst_upgrade",
-        "unusual_calls(13.2x_vol_oi)",
+        "activist_13g",
+        "unusual_calls(5.2x_vol_oi)",
+        "macro_tailwind"
+      ],
+      "direction_hint": "LONG",
+      "sector_etf": "XLY",
+      "catalyst_type": "",
+      "catalyst_freshness": "",
+      "name": "Tesla, Inc.",
+      "in_sp500": true
+    },
+    {
+      "ticker": "CRM",
+      "score": 3.5,
+      "raw_score": 3.0,
+      "freshness_penalty": 0,
+      "momentum_decay_penalty": 0.0,
+      "recency_bonus": 0.5,
+      "signals": [
+        "dislocation_screen(-22%_1m)",
         "sector_momentum",
         "macro_tailwind"
       ],
@@ -39,45 +58,45 @@
       "sector_etf": "XLK",
       "catalyst_type": "",
       "catalyst_freshness": "",
-      "name": "Apple Inc.",
+      "name": "Salesforce",
       "in_sp500": true
     },
     {
-      "ticker": "AMZN",
-      "score": 4.5,
-      "raw_score": 4.0,
-      "freshness_penalty": 0,
-      "momentum_decay_penalty": 0.0,
-      "recency_bonus": 0.5,
-      "signals": [
-        "fresh_catalyst",
-        "unusual_calls(27.2x_vol_oi)",
-        "macro_tailwind"
-      ],
-      "direction_hint": "LONG",
-      "sector_etf": "XLY",
-      "catalyst_type": "regulatory_risk",
-      "catalyst_freshness": "today",
-      "name": "Amazon",
-      "in_sp500": true
-    },
-    {
-      "ticker": "MS",
+      "ticker": "JPM",
       "score": 3.5,
       "raw_score": 3.0,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
       "signals": [
-        "institutional_signal",
+        "fresh_catalyst",
         "sector_momentum",
         "macro_tailwind"
       ],
       "direction_hint": "LONG",
       "sector_etf": "XLF",
-      "catalyst_type": "",
-      "catalyst_freshness": "",
-      "name": "Morgan Stanley",
+      "catalyst_type": "management_change",
+      "catalyst_freshness": "today",
+      "name": "JPMorgan Chase",
+      "in_sp500": true
+    },
+    {
+      "ticker": "V",
+      "score": 3.5,
+      "raw_score": 3.0,
+      "freshness_penalty": 0,
+      "momentum_decay_penalty": 0.0,
+      "recency_bonus": 0.5,
+      "signals": [
+        "fresh_catalyst",
+        "sector_momentum",
+        "macro_tailwind"
+      ],
+      "direction_hint": "LONG",
+      "sector_etf": "XLF",
+      "catalyst_type": "earnings",
+      "catalyst_freshness": "today",
+      "name": "Visa Inc.",
       "in_sp500": true
     },
     {
@@ -101,13 +120,14 @@
     },
     {
       "ticker": "BA",
-      "score": 2.0,
-      "raw_score": 1.5,
+      "score": 3.5,
+      "raw_score": 3.0,
       "freshness_penalty": 0,
       "momentum_decay_penalty": 0.0,
       "recency_bonus": 0.5,
       "signals": [
         "institutional_signal",
+        "sector_momentum",
         "macro_tailwind"
       ],
       "direction_hint": "LONG",
@@ -116,35 +136,72 @@
       "catalyst_freshness": "",
       "name": "Boeing",
       "in_sp500": true
+    },
+    {
+      "ticker": "MS",
+      "score": 3.5,
+      "raw_score": 3.0,
+      "freshness_penalty": 0,
+      "momentum_decay_penalty": 0.0,
+      "recency_bonus": 0.5,
+      "signals": [
+        "institutional_signal",
+        "sector_momentum",
+        "macro_tailwind"
+      ],
+      "direction_hint": "LONG",
+      "sector_etf": "XLF",
+      "catalyst_type": "",
+      "catalyst_freshness": "",
+      "name": "Morgan Stanley",
+      "in_sp500": true
+    },
+    {
+      "ticker": "UNH",
+      "score": 2.0,
+      "raw_score": 1.5,
+      "freshness_penalty": 0,
+      "momentum_decay_penalty": 0.0,
+      "recency_bonus": 0.5,
+      "signals": [
+        "fresh_catalyst",
+        "macro_tailwind"
+      ],
+      "direction_hint": "LONG",
+      "sector_etf": "XLV",
+      "catalyst_type": "earnings",
+      "catalyst_freshness": "today",
+      "name": "UnitedHealth Group",
+      "in_sp500": true
     }
   ],
-  "total_candidates": 6,
-  "generation_summary": "Today's screening results, driven by a neutral macro regime, highlighted candidates primarily from the technology, financial, and energy sectors. The top selections, NVDA and AAPL, exhibited strong institutional signals and analyst upgrades, alongside notable unusual call activity, indicating bullish sentiment. Overall, the themes of sector momentum and macro tailwinds were prevalent among the selected candidates, suggesting a favorable outlook in their respective sectors.",
+  "total_candidates": 9,
+  "generation_summary": "Today's stock screening results reflect a neutral macro regime, with candidates primarily selected from the technology, financial, energy, and industrial sectors. The top candidates, led by NVDA, were driven by strong institutional signals, analyst upgrades, and unusual call activity, indicating significant market interest and momentum. Notably, all top candidates exhibit macro tailwinds, suggesting favorable broader economic conditions supporting their potential for growth.",
   "scoring_metadata": {
     "macro_regime": "NEUTRAL",
     "top_sectors": [
-      "XLE",
-      "XLRE",
       "XLF",
-      "XLK"
-    ],
-    "avoid_sectors": [
-      "XLV",
-      "XLP",
+      "XLK",
+      "XLE",
       "XLI"
     ],
+    "avoid_sectors": [
+      "XLP",
+      "XLV",
+      "ARKK"
+    ],
     "signal_counts": {
-      "analyst_upgrades": 2,
+      "analyst_upgrades": 1,
       "institutional_top": 5,
-      "catalyst_tickers": 1,
+      "catalyst_tickers": 3,
       "insider_buys": 0
     },
     "threshold_used": 3,
     "universe_size": 950,
     "freshness_penalised": 0,
     "momentum_decay_applied": 0,
-    "recency_bonus_applied": 6,
+    "recency_bonus_applied": 9,
     "new_tickers_pct": 100.0
   },
-  "generated_at": "2026-12-30 15:36 UTC"
+  "generated_at": "2026-12-31 15:38 UTC"
 }
